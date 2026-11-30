@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { MAILTO } from '../data/site';
+const links = [
+  { href: '#build', n: '01', label: 'What we build' },
+  { href: '#start', n: '02', label: 'Where to start' },
+  { href: '#services', n: '03', label: 'Services' },
+  { href: '#process', n: '04', label: 'How we work' },
+];
+---
+<header class="nav">
+  <div class="w nav__row">
+    <a class="logo" href="#main" aria-label="LogicHuddle, home"><Logo />LogicHuddle</a>
+    <nav class="links m" aria-label="Main">
+      {links.map((l) => <a href={l.href}><b>{l.n}</b>{l.label}</a>)}
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+      </button>
+      <a class="cta cta--or m nav__cta" href={MAILTO}>Book a one-week prototype</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 14h14"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu">
+    <div class="w">
+      {links.map((l) => <a href={l.href} data-menu-link>{l.label}</a>)}
+      <a class="cta cta--or m" href={MAILTO}>Book a one-week prototype</a>
+    </div>
+  </div>
+</header>

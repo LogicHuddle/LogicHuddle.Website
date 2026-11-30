@@ -1,0 +1,22 @@
+---
+import { EMAIL, MAILTO } from '../data/site';
+const words = 'Every business deserves the edge the best tech companies have.'.split(' ');
+const n = words.length;
+---
+<footer class="close" id="contact">
+  <div class="w">
+    <p class="m mute" style="margin-bottom:32px">06 / Contact</p>
+    <h2 class="state">{words.map((t, i) => (<><span style={`animation-range: cover ${Math.round(5 + (i / n) * 30)}% cover ${Math.round(15 + (i / n) * 30)}%`}>{t}</span>{' '}</>))}</h2>
+    <a class="go" href={MAILTO}>
+      <span>Tell us about one workflow.<small>We'll show you working software in a week.</small></span>
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg>
+    </a>
+    <div class="foot m">
+      <div><b>Studio</b>LogicHuddle, Bengaluru</div>
+      <div><b>Write</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+      <div><b>Start</b>One-week prototype</div>
+      <div><b>©</b>{new Date().getFullYear()} LogicHuddle</div>
+    </div>
+    <p class="mark" aria-hidden="true">LogicHuddle</p>
+  </div>
+</footer>
