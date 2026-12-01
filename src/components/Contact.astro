@@ -1,14 +1,15 @@
 ---
 import { site } from '../data/site';
 
-interface Props { options: { value: string; label: string }[] }
-const { options } = Astro.props;
+interface Props { options: { value: string; label: string }[]; placeholder?: string; h1?: boolean }
+const { options, placeholder = 'Pick one', h1 = false } = Astro.props;
+const Heading = h1 ? 'h1' : 'h2';
 ---
 <section class="ct" id="contact" aria-labelledby="contact-h">
   <div class="w ct__in">
     <div class="ct__l">
       <span class="eye m mute"><i></i>Contact</span>
-      <h2 id="contact-h">Tell us what's slowing you down.</h2>
+      <Heading id="contact-h">Tell us what's slowing you down.</Heading>
       <p class="ct__lede">Write a few lines about the problem. We reply within a day, and the first call is free.</p>
       <form class="ct__f" data-contact-form data-email={site.email} action={site.mailto}>
         <label>Name
@@ -23,7 +24,7 @@ const { options } = Astro.props;
         <label>The problem
           <span class="ct__sel">
             <select name="problem">
-              <option value="">Pick one</option>
+              <option value="">{placeholder}</option>
               {options.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>

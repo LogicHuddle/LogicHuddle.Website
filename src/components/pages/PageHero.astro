@@ -1,0 +1,10 @@
+---
+interface Props { eyebrow: string; title: string; lede: string }
+const { eyebrow, title, lede } = Astro.props;
+---
+<header class="pg__hero">
+  <p class="m">{eyebrow}</p>
+  <h1>{title}</h1>
+  <p class="pg__lede">{lede}</p>
+  <slot />
+</header>

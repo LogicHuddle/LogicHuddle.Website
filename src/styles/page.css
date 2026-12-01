@@ -39,7 +39,24 @@
 .faq summary { cursor: pointer; font-weight: 500; }
 .faq p { color: var(--mute); margin-top: 8px; }
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.path { padding-bottom: 24px; }
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.path article, .rules article { padding: 22px; border-radius: 18px; background: var(--raise); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.path .m { color: var(--or-text); }
+.path h3, .rules h3 { font-size: 22px; letter-spacing: -0.03em; line-height: 1.1; }
+.path p, .rules p { color: var(--mute); }
+.rules .rules__note { color: var(--or-text); font-size: 12.5px; }
+.tl { padding-bottom: 56px; }
+.tl .m { color: var(--or-text); }
+.tl h2 { font-size: 28px; letter-spacing: -0.04em; line-height: 1.05; }
+.tl p { color: var(--mute); }
+.pg .faq { padding-bottom: 0; }
+.ct h1 { font-size: clamp(40px, 4.2vw, 60px); line-height: 0.95; letter-spacing: -0.055em; }
+.inv { display: grid; gap: 8px; }
+.inv ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; font-size: 14px; }
+.inv em { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); }
+.inv em.chk { color: var(--or-text); border-color: var(--or); }
+.inv__btn { justify-self: start; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: var(--or); color: #121210; }
 .beliefs { display: grid; gap: 12px; padding-bottom: 48px; }
 .beliefs article { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
 .studio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 48px; }
@@ -48,11 +65,12 @@
 .studio .m { color: var(--or-text); }
 .studio article:nth-child(2) .m { color: var(--or); }
 .studio pre { margin: 0; font: 400 13px/1.6 'Geist Mono', ui-monospace, monospace; color: #ededea; white-space: pre-wrap; }
-.hours { display: grid; gap: 8px; padding-bottom: 24px; max-width: 520px; color: var(--mute); }
+.hours { display: grid; gap: 8px; padding-bottom: 72px; max-width: 520px; color: var(--mute); }
 
 @media (max-width: 800px) {
-  .wk, .rel, .cards, .svc ul, .rules, .studio { grid-template-columns: 1fr; }
+  .wk, .rel, .cards, .svc ul, .rules, .studio, .path { grid-template-columns: 1fr; }
   .list a, .beliefs article { grid-template-columns: 1fr; }
 }
 .steps { display: grid; gap: 12px; }
 .pg .block .pg__lede { margin-top: -8px; }
+@media (max-width: 1100px) and (min-width: 801px) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

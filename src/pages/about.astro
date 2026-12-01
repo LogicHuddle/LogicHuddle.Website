@@ -1,0 +1,88 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import Clock from '../components/Clock.astro';
+import PageHero from '../components/pages/PageHero.astro';
+import { problems } from '../data/problems';
+import { beliefs } from '../data/pages';
+
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
+const invoices = [
+  { who: 'Northline Freight', amt: '₹57,230', state: 'Matched' },
+  { who: 'Shree Packaging', amt: '₹18,400', state: 'Matched' },
+  { who: 'Apex Tools', amt: '₹9,120', state: 'Check' },
+];
+const oneStudio = [
+  { title: 'One contact', text: 'From first call to launch' },
+  { title: 'Fast decisions', text: 'Nobody to wait on' },
+  { title: 'Built with AI', text: 'The way we build for you' },
+];
+---
+<Base title="About | LogicHuddle" description="An AI and design studio in Bengaluru. We help companies put AI into the work they already do.">
+  <Nav />
+  <main id="main" class="pg">
+    <div class="w">
+      <PageHero
+        eyebrow="About"
+        title="An AI and design studio in Bengaluru."
+        lede="We help companies put AI into the work they already do, working inside your team from the first week."
+      />
+      <div class="studio">
+        <article>
+          <span class="m">1 · Design</span>
+          <h2>The screen your team will use</h2>
+          <div class="inv" aria-label="Sample invoice list">
+            <p class="m">Invoices · Today</p>
+            <ul>
+              {invoices.map((i) => (
+                <li><span>{i.who}</span><b>{i.amt}</b><em class:list={{ chk: i.state === 'Check' }}>{i.state}</em></li>
+              ))}
+            </ul>
+            <span class="inv__btn">Approve 2</span>
+          </div>
+        </article>
+        <article>
+          <span class="m">2 · Build</span>
+          <h2>The agent behind it, tested</h2>
+          <pre><code>agent.read(invoice_pdf)
+agent.match(purchase_order)
+evals.run(cases=240)
+✓ 240 / 240 passed</code></pre>
+        </article>
+        <article>
+          <span class="m">3 · Ship</span>
+          <h2>Live in your team.</h2>
+          <p>38 invoices handled today.</p>
+        </article>
+      </div>
+      <section class="block" aria-labelledby="bel-h">
+        <span class="m">What we believe</span>
+        <h2 id="bel-h">How we think about AI.</h2>
+        <div class="beliefs">
+          {beliefs.map((b) => (
+            <article><span class="m">{b.n}</span><div><h3>{b.title}</h3><p>{b.text}</p></div></article>
+          ))}
+        </div>
+      </section>
+      <section class="block" aria-labelledby="one-h">
+        <span class="m">Working with us</span>
+        <h2 id="one-h">One studio, start to finish.</h2>
+        <p class="pg__lede">No account managers and no handoffs. The studio you talk to is the studio that builds your prototype, with AI doing the heavy lifting.</p>
+        <div class="cards">
+          {oneStudio.map((o) => <article><h3>{o.title}</h3><p>{o.text}</p></article>)}
+        </div>
+      </section>
+      <section class="block hours" aria-labelledby="hrs-h">
+        <h2 id="hrs-h">Studio time, Bengaluru</h2>
+        <Clock />
+        <p>Working with teams in India and abroad.</p>
+        <p>Our hours overlap with India, the Gulf and Europe, and we keep a few hours for US mornings.</p>
+      </section>
+    </div>
+    <Contact options={options} />
+  </main>
+  <Footer />
+</Base>

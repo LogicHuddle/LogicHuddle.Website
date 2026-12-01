@@ -1,0 +1,88 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import Offers from '../components/Offers.astro';
+import PageHero from '../components/pages/PageHero.astro';
+import { problems } from '../data/problems';
+import { howBoxes } from '../data/home';
+import { howFaq, week } from '../data/pages';
+
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
+const timeline = [
+  { k: 'W1', when: 'Week one', title: 'A working prototype', text: 'Real software on one problem, built on your data. You judge it before you commit.' },
+  { k: 'W2', when: 'Weeks two to six', title: 'A fixed-scope project', text: 'If it works, we take it to production with a clear scope and price.' },
+  { k: 'M3', when: 'Months three to six', title: 'A monthly retainer', text: 'We stay, add the next problem and keep everything accurate.' },
+];
+const rules = [
+  { title: 'Tested before it ships', text: 'Every agent has a test set from your own work. It ships only when it passes, and we keep testing after launch.', note: 'run evals: 240 cases · accuracy 96.2% · target 95% · ✓ passed, safe to ship' },
+  { title: 'Your team approves what matters', text: 'Agents do the routine work. Anything with money, customers or risk waits for a person to approve it.', note: 'Refund over ₹50,000: needs you · Supplier change: needs you' },
+  { title: 'Your data stays yours', text: 'We work inside your accounts with the access you give us. Nothing is used to train models.', note: '' },
+];
+---
+<Base title="How we work | LogicHuddle" description="Every engagement starts with one problem and one week. You see working software before you sign anything bigger.">
+  <Nav />
+  <main id="main" class="pg">
+    <div class="w">
+      <PageHero
+        eyebrow="How we work"
+        title="Start small. Grow when it works."
+        lede="Every engagement starts with one problem and one week. You see working software before you sign anything bigger."
+      >
+        <div class="pg__acts"><a class="cta cta--or" href="/contact">Book a one-week prototype</a></div>
+      </PageHero>
+      <div class="cards tl">
+        {timeline.map((t) => (
+          <article>
+            <span class="m">{t.k} · {t.when}</span>
+            <h2>{t.title}</h2>
+            <p>{t.text}</p>
+          </article>
+        ))}
+      </div>
+      <section class="block" aria-labelledby="week-h">
+        <h2 id="week-h">Your first week</h2>
+        <p class="pg__lede">What the first week looks like.</p>
+        <div class="wk">
+          {week.map((d) => <article><span class="m">{d.day}</span><h3>{d.title}</h3><p>{d.text}</p></article>)}
+        </div>
+      </section>
+      <section class="block" aria-labelledby="path-h">
+        <span class="m">The path</span>
+        <h2 id="path-h">From one problem to a team that works differently.</h2>
+        <div class="path">
+          {howBoxes.map((b) => (
+            <article><span class="m">{b.tag}</span><h3>{b.title}</h3><p>{b.text}</p></article>
+          ))}
+        </div>
+      </section>
+      <section class="block" aria-labelledby="rules-h">
+        <span class="m">How we build</span>
+        <h2 id="rules-h">Three rules on every project.</h2>
+        <div class="rules">
+          {rules.map((r) => (
+            <article>
+              {r.note && <p class="m rules__note">{r.note}</p>}
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Offers />
+    <div class="w">
+      <section class="block" aria-labelledby="faq-h">
+        <span class="m">Questions</span>
+        <h2 id="faq-h">Before you ask.</h2>
+        <div class="faq">
+          {howFaq.map((f) => <details open><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </section>
+    </div>
+    <Contact options={options} />
+  </main>
+  <Footer />
+</Base>
