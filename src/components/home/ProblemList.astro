@@ -1,5 +1,5 @@
 ---
-import { heroProblems } from '../../data/home';
+import { problems } from '../../data/problems';
 ---
 <section class="pl" id="problems" aria-labelledby="prob-title">
   <div class="dots" aria-hidden="true"></div>
@@ -11,10 +11,10 @@ import { heroProblems } from '../../data/home';
       <div><a class="cta cta--dk" href="/problems">See all 11 problems</a></div>
     </div>
     <div class="pl__stage">
-      {heroProblems.map((p, i) => (
+      {problems.map((p, i) => (
         <a class="pl__fc" href={p.href} style={`--i:${i}`}>
-          <span class="sc__tag">P/0{i + 1} · {p.tag}</span>
-          <p>{p.text}</p>
+          <span class="sc__tag">P/{p.n} · {p.group}</span>
+          <p>{p.title}</p>
           <span class="hx__fx">{p.fix}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </span>
