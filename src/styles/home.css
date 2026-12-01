@@ -188,8 +188,8 @@
 
 .hwk__left h2 { margin: 18px 0 20px; }
 .hwk__boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.hwk__bx { border-radius: 22px; background: var(--raise); border: 1px solid var(--line); overflow: hidden; padding: 0 26px 26px; display: flex; flex-direction: column; gap: 8px; animation: rise 6s var(--e) infinite; animation-delay: calc(var(--i) * 0.15s); }
-@keyframes rise { 0% { opacity: 0; transform: translateY(40px); } 12%, 90% { opacity: 1; transform: none; } 100% { opacity: 1; } }
+.hwk__bx { border-radius: 22px; background: var(--raise); border: 1px solid var(--line); overflow: hidden; padding: 0 26px 26px; display: flex; flex-direction: column; gap: 8px; animation: hwk-rise 0.8s var(--e) both; animation-delay: calc(var(--i) * 0.15s); }
+@keyframes hwk-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 .hwk__art { height: 120px; margin: 0 -26px 14px; position: relative; }
 .g1 { background: radial-gradient(circle at 30% 120%, rgba(247, 147, 30, 0.55), transparent 60%), linear-gradient(180deg, #fff3e4, #fff); }
 .g2 { background: radial-gradient(circle at 70% 120%, rgba(247, 147, 30, 0.45), transparent 55%), linear-gradient(180deg, #fbf0e6, #fff); }
