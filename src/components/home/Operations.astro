@@ -9,7 +9,7 @@ const stats = [
   ['Your team', 'Your team', 'approves what matters'],
 ];
 ---
-<section class="wf" aria-labelledby="ops-title">
+<section class:list={['wf', { 'wf--vis': visualOnly }]} aria-labelledby={visualOnly ? undefined : 'ops-title'}>
   <div class="w wf__in">
     {!visualOnly && (
       <div class="pt">

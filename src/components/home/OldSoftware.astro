@@ -4,7 +4,7 @@ interface Props { visualOnly?: boolean }
 const { visualOnly = false } = Astro.props;
 const check = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>`;
 ---
-<section class="lg" aria-labelledby="old-title">
+<section class:list={['lg', { 'lg--vis': visualOnly }]} aria-labelledby={visualOnly ? undefined : 'old-title'}>
   <div class="lg__card">
     <div class="lg__in">
       {!visualOnly && (

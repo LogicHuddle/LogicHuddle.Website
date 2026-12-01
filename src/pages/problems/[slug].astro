@@ -1,0 +1,14 @@
+---
+import '../../styles/home.css';
+import '../../styles/page.css';
+import ProblemPage from '../../components/problems/ProblemPage.astro';
+import { problems, type Problem } from '../../data/problems';
+
+export function getStaticPaths() {
+  return problems.map((problem) => ({ params: { slug: problem.slug }, props: { problem } }));
+}
+
+interface Props { problem: Problem }
+const { problem } = Astro.props;
+---
+<ProblemPage problem={problem} />

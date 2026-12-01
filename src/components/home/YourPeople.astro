@@ -17,7 +17,7 @@ const lines = [
   ['✓', 'evals and guardrails passed'],
 ];
 ---
-<section class="pd" aria-labelledby="people-title">
+<section class:list={['pd', { 'pd--vis': visualOnly }]} aria-labelledby={visualOnly ? undefined : 'people-title'}>
   <div class="w pd__in">
     {!visualOnly && (
       <div class="pd__hd">
