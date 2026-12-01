@@ -1,0 +1,32 @@
+---
+import { layers } from '../../data/services';
+import { stackBlurbs } from '../../data/home';
+const shown = [...layers].reverse();
+---
+<section class="sk" aria-labelledby="stack-title">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="w sk__grid">
+    <div class="sk__left">
+      <span class="sc__tag"><i></i>02 · The stack</span>
+      <h2 id="stack-title">Four layers under every fix.</h2>
+      <div class="sk__dsw">
+        {stackBlurbs.map((b, i) => (
+          <div class="sk__ds" style={`--i:${i}`}><b>{b.name}</b><p>{b.text}</p></div>
+        ))}
+      </div>
+      <div class="sk__prog" aria-hidden="true">
+        {stackBlurbs.map((_, i) => <span style={`--i:${i}`}></span>)}
+      </div>
+    </div>
+    <div class="sk__bands">
+      {shown.map((l) => (
+        <div class:list={['sk__band', { 'sk__band--dk': l.code === 'L2' }]} style={`--i:${Number(l.code.slice(1)) - 1}`}>
+          <div><span class="sc__tag">{l.code}</span><b>{l.name.replace(' & ', ' and ')}</b></div>
+          <ul>
+            {l.items.map((item) => <li>{item.name.replace(' & ', ' and ')}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

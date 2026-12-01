@@ -1,0 +1,46 @@
+---
+import { flowSteps } from '../../data/home';
+interface Props { visualOnly?: boolean }
+const { visualOnly = false } = Astro.props;
+const gaps = [0, 1, 2, 3];
+const stats = [
+  ['5 people', '1 person', 'touch each order'],
+  ['4 handoffs', '0 handoffs', 'chased by email'],
+  ['Your team', 'Your team', 'approves what matters'],
+];
+---
+<section class="wf" aria-labelledby="ops-title">
+  <div class="w wf__in">
+    {!visualOnly && (
+      <div class="pt">
+        <span class="sc__tag"><i></i>03 · Operations</span>
+        <h2 id="ops-title">Work stuck between teams?</h2>
+        <p>We map how work moves through your business, redesign the slow parts and put agents on the repetitive handoffs. Operations run with less chasing.</p>
+        <div><a class="cta cta--dk" href="/problems/operations">Map my workflow</a></div>
+      </div>
+    )}
+    <div class="wf__vis">
+      <div class="wf__lane"><span class="sc__tag">Before</span><span class="sc__tag">After</span></div>
+      <div class="wf__row">
+        {flowSteps.map((s, i) => (
+          <div class="wf__node" style={`--i:${i}`}><span class="sc__tag">{s.n}</span><b>{s.name}</b></div>
+        ))}
+        <div class="wf__line" aria-hidden="true">
+          {gaps.slice(0, 3).map((k) => <i class="wf__tok" style={`--k:${k}`}></i>)}
+        </div>
+        {gaps.map((i) => (
+          <div class="wf__gap" style={`--i:${i};left:calc((100% - 80px) * ${(i + 1) * 0.2} + ${10 + i * 20}px - 75px)`}>
+            <span class="wf__wait">Waits on email</span>
+            <span class="wf__auto">Agent hands off</span>
+          </div>
+        ))}
+      </div>
+      <div class="wf__stats">
+        {stats.map(([a, b, label]) => (
+          <div><b class="wf__sw"><span class="a">{a}</span><span class="b">{b}</span></b><span>{label}</span></div>
+        ))}
+      </div>
+      <p class="wf__note">Sample workflow. We map yours first.</p>
+    </div>
+  </div>
+</section>
