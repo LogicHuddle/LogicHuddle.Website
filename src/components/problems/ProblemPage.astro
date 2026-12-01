@@ -7,6 +7,7 @@ import OldSoftware from '../home/OldSoftware.astro';
 import CompanyBrain from '../home/CompanyBrain.astro';
 import Operations from '../home/Operations.astro';
 import YourPeople from '../home/YourPeople.astro';
+import WeekBlock from './WeekBlock.astro';
 import { problems, problemBySlug, type Problem } from '../../data/problems';
 import { brainFaq, week } from '../../data/pages';
 import { brainAsk, brainSteps, brainWeek, familiar, outcomes, thread } from '../../data/brain';
@@ -28,6 +29,7 @@ const days = problem.slug === 'company-brain' ? brainWeek : week;
       <header class="pg__hero">
         <p class="m pg__crumb"><a href="/problems">Problems</a> / {problem.group}</p>
         <h1>{problem.title}</h1>
+        <p class="m pg__fix">{problem.fix}</p>
         <p class="pg__lede">{problem.lede}</p>
         <div class="pg__acts">
           <a class="cta cta--or" href="/contact">Book a call</a>
@@ -74,6 +76,7 @@ const days = problem.slug === 'company-brain' ? brainWeek : week;
               </article>
             </div>
           </section>
+          <WeekBlock days={days} lede="Working answers by Friday." />
           <section class="block">
             <h2>What you get</h2>
             <p class="pg__lede">Built for how your company already works.</p>
@@ -93,15 +96,7 @@ const days = problem.slug === 'company-brain' ? brainWeek : week;
           </section>
         </>
       )}
-      <section class="block">
-        <h2>Your first week</h2>
-        {problem.slug === 'company-brain' && <p class="pg__lede">Working answers by Friday.</p>}
-        <div class="wk">
-          {days.map((d) => (
-            <article><span class="m">{d.day}</span><h3>{d.title}</h3><p>{d.text}</p></article>
-          ))}
-        </div>
-      </section>
+      {problem.slug !== 'company-brain' && <WeekBlock days={days} />}
       <section class="block">
         <h2>Related problems</h2>
         {problem.slug === 'company-brain' && <p class="pg__lede">Often comes with.</p>}

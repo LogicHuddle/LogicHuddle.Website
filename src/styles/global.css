@@ -260,9 +260,11 @@ button { font: inherit; }
   .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
 }
 
-/* offers, narrow layout: stacked open cards */
+/* offers, narrow or touch layout: stacked open cards */
 @media (max-width: 799px) {
   .of__hd { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+@media (max-width: 799px), (hover: none) {
   .of__row { flex-direction: column; height: auto; }
   .of__ac, .of__ac:first-child, .of__ac:hover, .of__ac:focus-within { flex: none; min-height: 0; }
   .of__vl { display: none; }

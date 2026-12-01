@@ -1,0 +1,14 @@
+---
+interface Day { day: string; title: string; text: string }
+interface Props { days: Day[]; lede?: string }
+const { days, lede } = Astro.props;
+---
+<section class="block">
+  <h2>Your first week</h2>
+  {lede && <p class="pg__lede">{lede}</p>}
+  <div class="wk">
+    {days.map((d) => (
+      <article><span class="m">{d.day}</span><h3>{d.title}</h3><p>{d.text}</p></article>
+    ))}
+  </div>
+</section>
