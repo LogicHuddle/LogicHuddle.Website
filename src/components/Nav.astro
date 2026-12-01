@@ -1,34 +1,112 @@
 ---
 import Logo from './Logo.astro';
-import { MAILTO } from '../data/legacy';
-const links = [
-  { href: '#build', n: '01', label: 'What we build' },
-  { href: '#start', n: '02', label: 'Where to start' },
-  { href: '#services', n: '03', label: 'Services' },
-  { href: '#process', n: '04', label: 'How we work' },
+import { problems } from '../data/problems';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isOn = (p: string) => path === p || path.startsWith(`${p}/`);
+const plain = [
+  { href: '/services', label: 'Services' },
+  { href: '/how-we-work', label: 'How we work' },
+  { href: '/about', label: 'About' },
 ];
+const problemsOn = isOn('/problems');
+const phoneProblems = problems.slice(0, 6);
 ---
 <header class="nav">
   <div class="w nav__row">
-    <a class="logo" href="#main" aria-label="LogicHuddle, home"><Logo />LogicHuddle</a>
-    <nav class="links m" aria-label="Main">
-      {links.map((l) => <a href={l.href}><b>{l.n}</b>{l.label}</a>)}
+    <a class="logo" href="/" aria-label="LogicHuddle, home"><Logo />LogicHuddle</a>
+    <nav class="links" aria-label="Main">
+      <div class="pm" data-problems>
+        <button
+          class:list={['pm__btn', { on: problemsOn }]}
+          type="button"
+          aria-expanded="false"
+          aria-controls="problems-panel"
+          aria-current={problemsOn ? 'page' : undefined}
+          data-problems-btn
+        >
+          Problems
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="pm__panel" id="problems-panel">
+          <div class="pm__list">
+            <div class="pm__head">
+              <h2>Problems we solve</h2>
+              <a href="/problems">See all problems
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+            </div>
+            <ul class="pm__grid">
+              {problems.map((p) => (
+                <li>
+                  <a class="pm__it" href={p.href} aria-current={path === p.href ? 'page' : undefined}>
+                    <span class="m">P/{p.n} · {p.group}</span>
+                    <b>{p.title}</b>
+                    <span class="pm__fix">{p.fix}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside class="pm__card">
+            <span class="m">Not sure which one?</span>
+            <h3>Start with a one-week prototype.</h3>
+            <p>Tell us what slows your team down. In five days you get working software on that problem, and a plan for the rest.</p>
+            <a class="cta cta--or" href="/contact">Book a call</a>
+          </aside>
+        </div>
+      </div>
+      {plain.map((l) => (
+        <a class:list={[{ on: isOn(l.href) }]} href={l.href} aria-current={isOn(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
     </nav>
     <div class="nav__end">
       <button class="icon-btn theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
         <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
       </button>
-      <a class="cta cta--or m nav__cta" href={MAILTO}>Book a one-week prototype</a>
+      <a class="cta cta--or nav__cta" href="/contact">Book a call</a>
       <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 14h14"></path></svg>
       </button>
     </div>
   </div>
-  <div class="menu" id="menu">
-    <div class="w">
-      {links.map((l) => <a href={l.href} data-menu-link>{l.label}</a>)}
-      <a class="cta cta--or m" href={MAILTO}>Book a one-week prototype</a>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+  <div class="menu__top">
+    <a class="logo" href="/" aria-label="LogicHuddle, home"><Logo size={22} />LogicHuddle</a>
+    <div class="menu__tools">
+      <button class="icon-btn theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg>
+      </button>
     </div>
   </div>
-</header>
+  <nav class="menu__list" aria-label="Menu">
+    <div class="menu__row">
+      <button class="menu__h" type="button" aria-expanded="true" aria-controls="menu-problems" data-sub-toggle>
+        Problems
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+      </button>
+      <div class="menu__sub" id="menu-problems">
+        {phoneProblems.map((p) => (
+          <a href={p.href} data-menu-link>{p.fix}</a>
+        ))}
+        <a class="menu__all" href="/problems" data-menu-link>See all {problems.length} problems →</a>
+      </div>
+    </div>
+    {plain.map((l) => (
+      <div class="menu__row">
+        <a class="menu__h" href={l.href} aria-current={isOn(l.href) ? 'page' : undefined} data-menu-link>{l.label}</a>
+      </div>
+    ))}
+  </nav>
+  <div class="menu__bot">
+    <a class="cta cta--or" href="/contact" data-menu-link>Book a call</a>
+    <p>{site.email} · Bengaluru</p>
+  </div>
+</div>

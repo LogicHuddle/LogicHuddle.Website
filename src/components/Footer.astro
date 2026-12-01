@@ -1,22 +1,63 @@
 ---
-import { EMAIL, MAILTO } from '../data/legacy';
-const words = 'Every business deserves the edge the best tech companies have.'.split(' ');
-const n = words.length;
+import Clock from './Clock.astro';
+import { site } from '../data/site';
+import { problemBySlug, problems } from '../data/problems';
+
+const hows = [
+  { tag: 'One problem', name: 'Project', text: 'A fixed scope and price for one problem, from prototype to production.', dark: false },
+  { tag: 'Ongoing', name: 'Retainer', text: 'A monthly plan. We stay with your team and keep adding to what we built.', dark: true },
+];
+const problemLinks = [
+  { slug: 'documents', label: 'Documents' },
+  { slug: 'reporting', label: 'Reporting' },
+  { slug: 'support', label: 'Support' },
+].map((l) => ({ label: l.label, href: problemBySlug(l.slug)?.href ?? '/problems' }));
+const studio = [
+  { href: '/services', label: 'Services' },
+  { href: '/how-we-work', label: 'How we work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 ---
-<footer class="close" id="contact">
-  <div class="w">
-    <p class="m mute" style="margin-bottom:32px">06 / Contact</p>
-    <h2 class="state">{words.map((t, i) => (<><span style={`animation-range: cover ${Math.round(5 + (i / n) * 30)}% cover ${Math.round(15 + (i / n) * 30)}%`}>{t}</span>{' '}</>))}</h2>
-    <a class="go" href={MAILTO}>
-      <span>Tell us about one workflow.<small>We'll show you working software in a week.</small></span>
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg>
-    </a>
-    <div class="foot m">
-      <div><b>Studio</b>LogicHuddle, Bengaluru</div>
-      <div><b>Write</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
-      <div><b>Start</b>One-week prototype</div>
-      <div><b>©</b>{new Date().getFullYear()} LogicHuddle</div>
+<footer class="ft">
+  <div class="w ft__how">
+    {hows.map((h) => (
+      <div class:list={['ft__hw', { 'ft__hw--dk': h.dark }]}>
+        <span class="m">{h.tag}</span>
+        <h3>{h.name}</h3>
+        <p>{h.text}</p>
+      </div>
+    ))}
+  </div>
+  <div class="ft__band">
+    <div class="w">
+      <div class="ft__cols">
+        <div>
+          <b>Bengaluru time</b>
+          <Clock />
+        </div>
+        <div>
+          <b>Problems</b>
+          <ul>
+            {problemLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/problems">All {problems.length}</a></li>
+          </ul>
+        </div>
+        <div>
+          <b>Studio</b>
+          <ul>
+            {studio.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <b>Write</b>
+          <ul>
+            <li><a href={site.mailto}>{site.email}</a></li>
+            {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          </ul>
+        </div>
+      </div>
+      <p class="mark" aria-hidden="true">{site.name}</p>
     </div>
-    <p class="mark" aria-hidden="true">LogicHuddle</p>
   </div>
 </footer>
