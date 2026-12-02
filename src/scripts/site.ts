@@ -254,12 +254,20 @@ if (offerRow) {
     if (wideOffers.matches) setOpen(cards.find((c) => c.hasAttribute('data-open')) ?? cards[0]);
     else showAll();
   };
+  const focusTalk = (card: HTMLElement) => {
+    linkOf(card)?.focus();
+  };
   cards.forEach((card) => {
     card.addEventListener('mouseenter', () => {
-      if (wideOffers.matches) setOpen(card);
+      if (!wideOffers.matches) return;
+      const ownButtonFocused = document.activeElement === buttonOf(card);
+      setOpen(card);
+      if (ownButtonFocused) focusTalk(card);
     });
     buttonOf(card)?.addEventListener('click', () => {
-      if (wideOffers.matches) setOpen(card);
+      if (!wideOffers.matches) return;
+      setOpen(card);
+      focusTalk(card);
     });
   });
   wideOffers.addEventListener('change', applyOffers);
