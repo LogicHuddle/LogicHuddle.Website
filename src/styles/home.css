@@ -103,6 +103,7 @@
 .br__ans p { font-size: 21px; letter-spacing: -0.02em; line-height: 1.25; margin: 8px 0 12px; }
 .br__cite { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #a3a29c; }
 .br__cite span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #f7931e; color: #f7931e; font: 500 11px/20px 'Geist Mono', ui-monospace, monospace; text-align: center; }
+.br__compose { display: none; }
 
 .wf { background: var(--bg2); }
 .wf__vis { padding: 32px; border-radius: 22px; background: var(--raise); border: 1px solid var(--line); }
@@ -205,15 +206,11 @@
   .hx__col { display: none; }
   .hx__ln > span { animation: none; transform: none; }
   .hx__feed {
-    display: flex; align-self: stretch; width: auto; margin: 0 -24px; padding: 0 24px;
-    height: auto; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 0; scrollbar-width: none;
+    display: block; align-self: center; width: min(100%, 440px); height: 132px;
+    overflow: hidden; border-radius: 16px; margin: 0; padding: 0;
   }
-  .hx__feed::-webkit-scrollbar { display: none; }
-  .hx__feed-track { display: flex; flex-direction: row; gap: 10px; animation: none; }
-  .hx__feed .hx__dc {
-    height: auto; flex: 0 0 min(78%, 280px); scroll-snap-align: start; box-sizing: border-box;
-    align-content: start; animation: hx-in 0.6s var(--e) both; animation-delay: calc(var(--i) * 0.08s);
-  }
+  .hx__feed-track { display: flex; flex-direction: column; animation: hx-cycle 18s linear infinite; }
+  .hx__feed .hx__dc { height: 132px; flex: none; box-sizing: border-box; align-content: center; animation: none; }
   .hx__acts { flex-direction: column; align-items: stretch; width: min(100%, 360px); align-self: center; }
   .hx__acts .cta[data-replay] { border: 0; background: transparent; color: var(--mute); min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
   .hx__acts .cta[data-replay]::before { display: none; }
@@ -346,7 +343,13 @@
 @media (max-width: 1100px) {
   .br__vis {
     height: auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch;
-    gap: 8px; margin: 0; padding: 0; border: 0;
+    gap: 10px; margin: 0; padding: 14px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 22px; background: var(--bg2); box-shadow: var(--shadow);
+  }
+  .br__vis::before {
+    content: "Company brain"; order: 0; margin: -14px -14px 2px; padding: 14px 16px;
+    border-bottom: 1px solid var(--line); background: var(--raise);
+    font: 500 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg);
   }
   .br__ask, .br__doc, .br__ans {
     position: static; left: auto; right: auto; top: auto; opacity: 1; animation: none; transform: none;
@@ -366,13 +369,23 @@
   .br__ans .sc__tag::after { content: "Agent"; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #f7931e; }
   .br__ans p { color: #ededea; font-size: 17px; line-height: 1.35; margin: 8px 0 0; }
   .br__doc {
-    order: 3; align-self: flex-start; max-width: 92%; display: flex; align-items: center; gap: 10px;
-    margin: 0; padding: 8px 10px; border-radius: 12px; background: var(--bg2); border: 0; color: inherit;
+    order: 3; align-self: flex-start; max-width: 88%; display: flex; align-items: center; gap: 10px;
+    margin: 0; padding: 8px 10px; border-radius: 12px; background: var(--raise); border: 1px solid var(--line); color: inherit;
   }
   .br__doc + .br__doc { margin-top: -2px; }
   .br__ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--raise); }
   .br__doc b { font-size: 13px; }
   .br__doc span { font-size: 12.5px; }
+  .br__compose {
+    order: 4; display: flex; align-items: center; gap: 8px; margin-top: 4px;
+    padding: 4px 4px 4px 14px; border-radius: 999px; background: var(--raise); border: 1px solid var(--line);
+  }
+  .br__compose input {
+    flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg);
+    font: 400 15px/1.2 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 40px; outline: none;
+  }
+  .br__compose input::placeholder { color: var(--dim); }
+  .br__send { width: 36px; height: 36px; border-radius: 50%; background: #f7931e; color: #121210; display: grid; place-items: center; flex: none; }
 
   .wf__vis {
     max-width: 100%; padding: 16px; border: 0; border-radius: 18px; background: #161513; color: #ededea;

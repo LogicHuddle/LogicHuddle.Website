@@ -32,8 +32,8 @@ import { agentDone, heroProblems } from '../../data/home';
     </div>
     <div class="hx__feed" aria-label="Work the agent just finished">
       <div class="hx__feed-track">
-        {agentDone.map((d, i) => (
-          <div class="hx__dc" style={`--i:${i}`}>
+        {[...agentDone, agentDone[0]].map((d, i) => (
+          <div class="hx__dc" style={`--i:${i}`} aria-hidden={i === agentDone.length ? 'true' : undefined}>
             <span class="hx__st"><i></i>Done by agent</span>
             <b>{d.title}</b>
             <p>{d.text}</p>
