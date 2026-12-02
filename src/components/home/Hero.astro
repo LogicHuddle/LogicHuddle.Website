@@ -2,6 +2,18 @@
 import { agentDone, heroProblems } from '../../data/home';
 ---
 <section class="hx" aria-labelledby="hero-title">
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var narrow = window.matchMedia('(max-width: 1100px)').matches;
+      var root = document.documentElement;
+      if (reduce || narrow) root.setAttribute('data-motion', 'rest');
+      else {
+        root.setAttribute('data-motion', 'play');
+        root.dataset.motionAt = String(Date.now());
+      }
+    })();
+  </script>
   <div class="dots" aria-hidden="true"></div>
   <div class="hx__col hx__col--l">
     <div class="hx__rail">
@@ -28,6 +40,7 @@ import { agentDone, heroProblems } from '../../data/home';
     <div class="hx__acts">
       <a class="cta cta--or" href="/contact">Book a one-week prototype</a>
       <a class="cta" href="#problems">Find your problem</a>
+      <button class="cta" type="button" data-replay>Replay the scenes</button>
     </div>
     <ul class="hx__proof">
       {agentDone.slice(0, 2).map((d) => (
