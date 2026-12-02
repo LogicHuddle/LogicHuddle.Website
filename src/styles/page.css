@@ -15,9 +15,11 @@
 .rel a { display: grid; gap: 8px; padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
 .rel a:hover { border-color: var(--or); }
 .list { display: grid; gap: 10px; padding-bottom: 80px; }
-.list a { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
+.list a { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 6px 18px; align-items: start; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
 .list a:hover { border-color: var(--or); }
-.list b { font-weight: 500; letter-spacing: -0.02em; }
+.list a .m { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+.list a b { grid-column: 2; grid-row: 1; font-weight: 500; letter-spacing: -0.02em; }
+.list a p { grid-column: 2; grid-row: 2; margin: 0; color: var(--mute); font-size: 15px; }
 .list span { color: var(--or-text); font-size: 14px; }
 .block { padding: 28px 0 64px; display: grid; gap: 18px; }
 .block h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.045em; line-height: 1; }
@@ -71,6 +73,7 @@
 @media (max-width: 800px) {
   .wk, .rel, .cards, .svc ul, .rules, .studio, .path { grid-template-columns: 1fr; }
   .list a, .beliefs article { grid-template-columns: 1fr; }
+  .list a .m, .list a b, .list a p { grid-column: 1; grid-row: auto; }
 }
 .steps { display: grid; gap: 12px; }
 .pg .block .pg__lede { margin-top: -8px; }

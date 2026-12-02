@@ -49,6 +49,14 @@ if (pm && pmBtn) {
     if (next && pm.contains(next)) return;
     if (!pinned) setPanel(false);
   });
+  pm.querySelectorAll<HTMLButtonElement>('.pm__more').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      const rest = document.getElementById(btn.getAttribute('aria-controls') || '');
+      if (rest) rest.hidden = !open;
+    });
+  });
   document.addEventListener('click', (e) => { if (!pm.contains(e.target as Node)) setPanel(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !pm.classList.contains('open')) return;
@@ -98,14 +106,104 @@ if (menuBtn && menu) {
   window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 }
 
-// Contact form: no server. Submit opens a mailto with the fields filled in.
+// Homepage scenes: play once for 12 seconds, then rest. Narrow layouts and
+// reduced motion start at rest. Replay can play again, except under reduced motion.
+const MOTION_MS = 12000;
+const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const narrowMq = window.matchMedia('(max-width: 1100px)');
+let motionTimer = 0;
+let motionFrame = 0;
+
+const restMotion = () => {
+  window.clearTimeout(motionTimer);
+  window.cancelAnimationFrame(motionFrame);
+  root.setAttribute('data-motion', 'rest');
+};
+
+const playMotion = () => {
+  window.clearTimeout(motionTimer);
+  window.cancelAnimationFrame(motionFrame);
+  root.setAttribute('data-motion', 'rest');
+  motionFrame = window.requestAnimationFrame(() => {
+    root.setAttribute('data-motion', 'play');
+    motionTimer = window.setTimeout(() => root.setAttribute('data-motion', 'rest'), MOTION_MS);
+  });
+};
+
+if (reduceMq.matches || narrowMq.matches) restMotion();
+else if (root.getAttribute('data-motion') === 'play') {
+  const started = Number(root.dataset.motionAt || Date.now());
+  const left = Math.max(0, MOTION_MS - (Date.now() - started));
+  motionTimer = window.setTimeout(() => root.setAttribute('data-motion', 'rest'), left);
+} else playMotion();
+
+reduceMq.addEventListener('change', () => { if (reduceMq.matches) restMotion(); });
+narrowMq.addEventListener('change', () => { if (narrowMq.matches) restMotion(); });
+document.querySelectorAll<HTMLButtonElement>('[data-replay]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (reduceMq.matches) { restMotion(); return; }
+    playMotion();
+  });
+});
+
+// Contact form: no server. Invalid fields keep an error until they are valid.
+// A valid submit keeps the values, shows the draft, and opens the mailto.
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+  form.noValidate = true;
+  const fields = Array.from(
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'),
+  );
+  const problemSelect = form.elements.namedItem('problem');
+  if (problemSelect instanceof HTMLSelectElement) {
+    const wanted = new URLSearchParams(window.location.search).get('problem');
+    if (wanted && Array.from(problemSelect.options).some((option) => option.value === wanted)) {
+      problemSelect.value = wanted;
+    }
+  }
+
+  const messageFor = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    const value = el.value.trim();
+    if (el.name === 'name') return value ? '' : 'Enter your name.';
+    if (el.name === 'email') {
+      if (!value) return 'Enter your work email.';
+      return el.validity.valid ? '' : 'Enter a valid work email.';
+    }
+    if (el.name === 'problem') return value ? '' : 'Pick a problem.';
+    return '';
+  };
+
+  const renderError = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    const slot = form.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
+    const msg = messageFor(el);
+    if (slot) {
+      const hide = !msg;
+      if (slot.textContent !== msg) slot.textContent = msg;
+      if (slot.hidden !== hide) slot.hidden = hide;
+    }
+    if (msg) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  };
+
+  let submitted = false;
+  const refresh = () => { if (submitted) fields.forEach(renderError); };
+  fields.forEach((el) => {
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = new FormData(form);
-    const get = (k: string) => String(f.get(k) ?? '').trim();
-    const select = form.elements.namedItem('problem') as HTMLSelectElement | null;
-    const problem = select && select.value ? select.options[select.selectedIndex].text : '';
+    submitted = true;
+    fields.forEach(renderError);
+    const firstBad = fields.find((el) => messageFor(el));
+    if (firstBad) { firstBad.focus(); return; }
+
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const select = form.elements.namedItem('problem');
+    const problem = select instanceof HTMLSelectElement && select.selectedIndex >= 0
+      ? select.options[select.selectedIndex].text
+      : '';
     const body = [
       `Name: ${get('name')}`,
       `Work email: ${get('email')}`,
@@ -115,10 +213,107 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
       get('message'),
     ].join('\n');
     const to = form.dataset.email || 'hello@logichuddle.com';
-    const subject = 'One-week prototype';
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent('One-week prototype')}&body=${encodeURIComponent(body)}`;
+    const draft = form.querySelector<HTMLElement>('[data-draft]');
+    const draftText = form.querySelector<HTMLElement>('[data-draft-text]');
+    const draftLink = form.querySelector<HTMLAnchorElement>('[data-draft-link]');
+    if (draftText) draftText.textContent = body;
+    if (draftLink) draftLink.href = href;
+    if (draft) draft.hidden = false;
+    window.location.href = href;
   });
 });
+
+// Offer strips. Desktop keeps exactly one open. Narrow and touch keep every strip open.
+// Listeners attach even when the page loads narrow, so widening later still tracks the pointer.
+const offerRow = document.querySelector<HTMLElement>('.of__row');
+const wideOffers = window.matchMedia('(hover: hover) and (min-width: 800px)');
+if (offerRow) {
+  const cards = Array.from(offerRow.querySelectorAll<HTMLElement>('.of__ac'));
+  const buttonOf = (card: HTMLElement) => card.querySelector<HTMLButtonElement>('button.of__vl');
+  const linkOf = (card: HTMLElement) => card.querySelector<HTMLAnchorElement>('a.of__talk');
+  const setOpen = (card: HTMLElement) => {
+    cards.forEach((c) => {
+      const on = c === card;
+      c.toggleAttribute('data-open', on);
+      buttonOf(c)?.setAttribute('aria-expanded', String(on));
+      const link = linkOf(c);
+      if (link) link.hidden = !on;
+    });
+  };
+  const showAll = () => {
+    cards.forEach((c) => {
+      c.removeAttribute('data-open');
+      buttonOf(c)?.setAttribute('aria-expanded', 'false');
+      const link = linkOf(c);
+      if (link) link.hidden = false;
+    });
+  };
+  const applyOffers = () => {
+    if (!cards.length) return;
+    if (wideOffers.matches) setOpen(cards.find((c) => c.hasAttribute('data-open')) ?? cards[0]);
+    else showAll();
+  };
+  const focusTalk = (card: HTMLElement) => {
+    linkOf(card)?.focus();
+  };
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (!wideOffers.matches) return;
+      const ownButtonFocused = document.activeElement === buttonOf(card);
+      setOpen(card);
+      if (ownButtonFocused) focusTalk(card);
+    });
+    buttonOf(card)?.addEventListener('click', () => {
+      if (!wideOffers.matches) return;
+      setOpen(card);
+      focusTalk(card);
+    });
+  });
+  wideOffers.addEventListener('change', applyOffers);
+  applyOffers();
+}
+
+// Homepage only: mark the nav item for the section under the reading line.
+const here = window.location.pathname.replace(/\/+$/, '') || '/';
+if (here === '/') {
+  const nav = document.querySelector('nav.links');
+  const targets = [
+    { id: 'problems', el: nav?.querySelector<HTMLElement>('[data-problems-btn]') ?? null },
+    { id: 'services', el: nav?.querySelector<HTMLElement>('a[href="/services"]') ?? null },
+    { id: 'how', el: nav?.querySelector<HTMLElement>('a[href="/how-we-work"]') ?? null },
+  ].flatMap((t) => {
+    const section = document.getElementById(t.id);
+    return t.el && section ? [{ id: t.id, el: t.el, section }] : [];
+  });
+  if (targets.length) {
+    const mark = (id: string | null) => {
+      for (const t of targets) {
+        const on = t.id === id;
+        t.el.classList.toggle('on', on);
+        if (on) t.el.setAttribute('aria-current', 'location');
+        else t.el.removeAttribute('aria-current');
+      }
+    };
+    const pick = () => {
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const t of targets) {
+        const rect = t.section.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) current = t.id;
+      }
+      mark(current);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { pick(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', pick);
+    pick();
+  }
+}
 
 // Bengaluru clock, HH:mm:ss, every second
 const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');

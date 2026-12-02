@@ -12,8 +12,12 @@ describe('problems', () => {
     expect(problems[1].slug).toBe('company-brain');
   });
 
-  it('links every problem to its page', () => {
-    for (const p of problems) expect(p.href).toBe(`/problems/${p.slug}`);
+  it('links the four rich problems to a page and the rest to contact', () => {
+    const pages = new Set(['old-software', 'company-brain', 'operations', 'your-people']);
+    for (const p of problems) {
+      if (pages.has(p.slug)) expect(p.href).toBe(`/problems/${p.slug}`);
+      else expect(p.href).toBe(`/contact?problem=${encodeURIComponent(p.title)}`);
+    }
   });
 
   it('finds a problem by slug', () => {

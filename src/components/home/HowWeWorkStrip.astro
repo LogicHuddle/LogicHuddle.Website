@@ -1,18 +1,17 @@
 ---
 import { howBoxes } from '../../data/home';
 ---
-<section class="hwk" aria-labelledby="how-title">
+<section class="hwk" id="how" aria-labelledby="how-title">
   <div class="dots" aria-hidden="true"></div>
   <div class="w hwk__grid">
     <div class="hwk__left">
-      <span class="sc__tag"><i></i>04 · How we work</span>
+      <span class="sc__tag"><i></i>How we work</span>
       <h2 id="how-title">Start small. Grow when it works.</h2>
       <p>Every engagement starts with one problem and one week.</p>
     </div>
     <div class="hwk__boxes">
       {howBoxes.map((b, i) => (
         <article class="hwk__bx" style={`--i:${i}`}>
-          <div class:list={['hwk__art', b.k]}></div>
           <span class="sc__tag">{b.tag}</span>
           <h3>{b.title}</h3>
           <p>{b.text}</p>

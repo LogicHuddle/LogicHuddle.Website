@@ -4,7 +4,7 @@ interface Props { visualOnly?: boolean }
 const { visualOnly = false } = Astro.props;
 const gaps = [0, 1, 2, 3];
 const stats = [
-  ['5 people', '1 person', 'touch each order'],
+  ['5 people', '1 person', 'touches each order'],
   ['4 handoffs', '0 handoffs', 'chased by email'],
   ['Your team', 'Your team', 'approves what matters'],
 ];
@@ -13,7 +13,7 @@ const stats = [
   <div class="w wf__in">
     {!visualOnly && (
       <div class="pt">
-        <span class="sc__tag"><i></i>03 · Operations</span>
+        <span class="sc__tag"><i></i>Operations</span>
         <h2 id="ops-title">Work stuck between teams?</h2>
         <p>We map how work moves through your business, redesign the slow parts and put agents on the repetitive handoffs. Operations run with less chasing.</p>
         <div><a class="cta cta--dk" href="/problems/operations">Map my workflow</a></div>

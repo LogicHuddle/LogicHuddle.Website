@@ -17,16 +17,15 @@ const dots = (i: number) =>
         <span class="eye m mute"><i></i>What we sell</span>
         <h2 id="offers-h">Start with one week.<br />Grow from there.</h2>
       </div>
-      <p>Hover a strip to open it. On a phone they stack as open cards.</p>
     </div>
     <div class="of__row">
       {offers.map((o, i) => (
-        <article class:list={['of__ac', { 'of__ac--or': i === 0, 'of__ac--dk': dark.has(i) }]} style={`--i:${i}`}>
-          <span class="of__vl" aria-hidden="true">{o.n} · {o.name}</span>
+        <article class:list={['of__ac', { 'of__ac--or': i === 0, 'of__ac--dk': dark.has(i) }]} style={`--i:${i}`} data-open={i === 0 || undefined}>
+          <button class="of__vl" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{o.name}</button>
           <div class="of__op">
             <div class="of__top">
               <span class="m of__kick">{o.kicker}</span>
-              <a class="cta of__talk" href="/contact">Talk to us</a>
+              <a class="cta of__talk" href="/contact" hidden={i !== 0}>Book a one-week prototype</a>
             </div>
             <h3>{o.name}</h3>
             <ul class="of__chips">

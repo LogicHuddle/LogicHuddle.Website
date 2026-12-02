@@ -3,11 +3,11 @@ import { layers } from '../../data/services';
 import { stackBlurbs } from '../../data/home';
 const shown = [...layers].reverse();
 ---
-<section class="sk" aria-labelledby="stack-title">
+<section class="sk" id="services" aria-labelledby="stack-title">
   <div class="dots" aria-hidden="true"></div>
   <div class="w sk__grid">
     <div class="sk__left">
-      <span class="sc__tag"><i></i>02 · The stack</span>
+      <span class="sc__tag"><i></i>The stack</span>
       <h2 id="stack-title">Four layers under every fix.</h2>
       <div class="sk__dsw">
         {stackBlurbs.map((b, i) => (
