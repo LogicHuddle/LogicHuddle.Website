@@ -20,8 +20,8 @@ const dots = (i: number) =>
     </div>
     <div class="of__row">
       {offers.map((o, i) => (
-        <article class:list={['of__ac', { 'of__ac--or': i === 0, 'of__ac--dk': dark.has(i) }]} style={`--i:${i}`}>
-          <span class="of__vl" aria-hidden="true">{o.n} · {o.name}</span>
+        <article class:list={['of__ac', { 'of__ac--or': i === 0, 'of__ac--dk': dark.has(i) }]} style={`--i:${i}`} tabindex="0">
+          <span class="of__vl" aria-hidden="true">{o.name}</span>
           <div class="of__op">
             <div class="of__top">
               <span class="m of__kick">{o.kicker}</span>

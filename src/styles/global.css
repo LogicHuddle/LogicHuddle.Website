@@ -181,6 +181,7 @@ button { font: inherit; }
 .of__hd p { color: var(--mute); max-width: 34ch; }
 .of__row { --cw: 100px; container-type: inline-size; display: flex; gap: 12px; height: 540px; }
 .of__ac { position: relative; flex: 0 1 var(--cw); min-width: 0; overflow: hidden; border-radius: 22px; background: var(--raise); border: 1px solid var(--line); transition: flex-grow 0.6s var(--e); }
+.of__ac:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
 .of__ac--or { background: var(--or); border-color: var(--or); color: #121210; }
 .of__ac--dk { background: var(--card); color: var(--card-fg); border-color: transparent; }
 /* First strip is open until another one is hovered or focused */
