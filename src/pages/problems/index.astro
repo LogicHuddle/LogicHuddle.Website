@@ -1,0 +1,34 @@
+---
+import '../../styles/home.css';
+import '../../styles/page.css';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Contact from '../../components/Contact.astro';
+import { problems } from '../../data/problems';
+
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
+---
+<Base title="Problems | LogicHuddle" description="Eleven problems we start with. Each one becomes working software in a week.">
+  <Nav />
+  <main id="main" class="pg">
+    <div class="w">
+      <header class="pg__hero">
+        <p class="m pg__crumb">Problems</p>
+        <h1>List of all 11 problems.</h1>
+        <p class="pg__lede">Four of these have a page. The rest book a one-week prototype with that problem already selected.</p>
+      </header>
+      <div class="list">
+        {problems.map((p) => (
+          <a href={p.href}>
+            <span class="m">P/{p.n} · {p.group}</span>
+            <b>{p.title}</b>
+            <p>{p.lede}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+    <Contact options={options} />
+  </main>
+  <Footer />
+</Base>

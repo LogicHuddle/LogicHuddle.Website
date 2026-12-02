@@ -1,29 +1,38 @@
 ---
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Capabilities from '../components/Capabilities.astro';
-import Picker from '../components/Picker.astro';
-import Ways from '../components/Ways.astro';
-import Process from '../components/Process.astro';
-import Sectors from '../components/Sectors.astro';
+import Hero from '../components/home/Hero.astro';
+import OldSoftware from '../components/home/OldSoftware.astro';
+import CompanyBrain from '../components/home/CompanyBrain.astro';
+import Operations from '../components/home/Operations.astro';
+import YourPeople from '../components/home/YourPeople.astro';
+import ProblemList from '../components/home/ProblemList.astro';
+import Stack from '../components/home/Stack.astro';
+import Offers from '../components/Offers.astro';
+import HowWeWorkStrip from '../components/home/HowWeWorkStrip.astro';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { problems } from '../data/problems';
+
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
 ---
 <Base
-  title="LogicHuddle | AI that runs your whole company"
-  description="LogicHuddle is an AI and design studio in Bengaluru. We put engineers in your team and build AI around how you already work, from foundation to adoption."
+  title="LogicHuddle | What's slowing your business down?"
+  description="Pick the problem that sounds like yours. We build the AI that fixes it, and you see it working in a week. An AI and design studio in Bengaluru."
 >
   <Nav />
   <main id="main">
     <Hero />
-    <Capabilities />
-    <Picker />
-    <Ways />
-    <Process />
-    <Sectors />
+    <OldSoftware />
+    <CompanyBrain />
+    <Operations />
+    <YourPeople />
+    <ProblemList />
+    <Stack />
+    <Offers />
+    <HowWeWorkStrip />
+    <Contact options={options} />
   </main>
   <Footer />
-  <script>
-    import '../scripts/site.ts';
-  </script>
 </Base>

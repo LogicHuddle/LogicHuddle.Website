@@ -1,0 +1,63 @@
+---
+interface Props { visualOnly?: boolean }
+const { visualOnly = false } = Astro.props;
+const tasks = [
+  ['Reply to supplier', 'Draft ready'],
+  ['Weekly numbers', 'Pulled for you'],
+  ['Client call', 'Notes and tasks sent'],
+];
+const pairs = [
+  ['Repetitive task', 'Agent'],
+  ['Research and drafting', 'Assistant'],
+  ['Handoffs', 'Automation'],
+];
+const lines = [
+  'The agent drafts the repetitive work.',
+  'Your developers review it.',
+  'It ships when they say yes.',
+];
+---
+<section class:list={['pd', { 'pd--vis': visualOnly }]} aria-labelledby={visualOnly ? undefined : 'people-title'}>
+  <div class="w pd__in">
+    {!visualOnly && (
+      <div class="pd__hd">
+        <span class="sc__tag"><i></i>Your people</span>
+        <h2 id="people-title">Your people, working differently.</h2>
+        <p>AI changes how work gets done, and how products and systems get built. We work inside your team so they change with it, and spend their time on the work that matters.</p>
+      </div>
+    )}
+    <div class="pd__grid">
+      <article class="pd__t">
+        <div class="pd__a">
+          {tasks.map(([t, e], i) => <div class="pd__task" style={`--i:${i}`}>{t}<em>{e}</em></div>)}
+        </div>
+        <h3>AI in your daily work</h3>
+        <p>We find where AI fits into what each person already does, so it isn't one more tool to learn.</p>
+      </article>
+      <article class="pd__t">
+        <div class="pd__a">
+          {pairs.map(([s, b], i) => <div class="pd__pair" style={`--i:${i}`}><span>{s}</span><b>{b}</b></div>)}
+        </div>
+        <h3>The right tool for each job</h3>
+        <p>Agents for a few repetitive tasks, assistants for research and drafting, automations for handoffs. We set them up and stay until they stick.</p>
+      </article>
+      <article class="pd__t">
+        <div class="pd__a pd__shift">
+          <div class="pd__bar"><span>Before</span><i style="--w:92%"></i></div>
+          <div class="pd__bar pd__bar--or"><span>With AI</span><i style="--w:38%"></i></div>
+          <p class="pd__cap">Time on routine work, illustrative</p>
+        </div>
+        <h3>A new way of working</h3>
+        <p>We help teams rethink how they build products and run systems now that AI is part of the process.</p>
+      </article>
+      <article class="pd__t pd__t--dk">
+        <div class="pd__a pd__code">
+          {lines.map((t, i) => <div class="pd__ln" style={`--i:${i}`}>{t}</div>)}
+          <div class="pd__ln pd__ln--pr" style="--i:3">Ready for your review</div>
+        </div>
+        <h3>Autonomous software development</h3>
+        <p>Agents write and test code inside evals, guardrails and review loops. Your developers review and ship more.</p>
+      </article>
+    </div>
+  </div>
+</section>

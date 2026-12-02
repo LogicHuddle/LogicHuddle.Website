@@ -1,0 +1,46 @@
+---
+import { brainSources } from '../../data/home';
+interface Props { visualOnly?: boolean }
+const { visualOnly = false } = Astro.props;
+const doc = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg>`;
+---
+<section class:list={['br', { 'br--vis': visualOnly }]} aria-labelledby={visualOnly ? undefined : 'brain-title'}>
+  <div class="w br__in">
+    {!visualOnly && (
+      <div class="pt">
+        <span class="sc__tag"><i></i>Company brain</span>
+        <h2 id="brain-title">Leadership waiting on answers?</h2>
+        <p>We build one knowledge base from your documents, data and conversations. Leaders ask in plain words and get an answer with its sources.</p>
+        <div><a class="cta cta--dk" href="/problems/company-brain">Build my company brain</a></div>
+      </div>
+    )}
+    <div class="br__vis">
+      <svg class="br__lines" viewBox="0 0 760 640" aria-hidden="true">
+        <path d="M330 150 C 430 150, 420 300, 470 330"></path>
+        <path d="M290 340 C 380 340, 400 340, 470 345"></path>
+        <path d="M350 530 C 440 530, 420 380, 470 360"></path>
+      </svg>
+      {brainSources.map((s, i) => (
+        <div class="br__doc" style={`--i:${i};left:${s.left};top:${s.top}`}>
+          <span class="br__ic" set:html={doc} />
+          <div><b>{s.title}</b><span>{s.text}</span></div>
+          <em>{s.n}</em>
+        </div>
+      ))}
+      <div class="br__ask">
+        <span class="sc__tag">Ask the company brain</span>
+        <p><span class="br__type">What did we agree with Northline on the fuel surcharge?</span><i class="br__caret"></i></p>
+      </div>
+      <div class="br__ans">
+        <span class="br__spark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"></path></svg>
+        </span>
+        <div>
+          <span class="sc__tag">Answer</span>
+          <p>A 4% cap from April, approved in the March review.</p>
+          <div class="br__cite"><span>1</span><span>2</span><span>3</span> sources checked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

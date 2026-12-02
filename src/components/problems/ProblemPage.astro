@@ -1,0 +1,117 @@
+---
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import Contact from '../Contact.astro';
+import Base from '../../layouts/Base.astro';
+import OldSoftware from '../home/OldSoftware.astro';
+import CompanyBrain from '../home/CompanyBrain.astro';
+import Operations from '../home/Operations.astro';
+import YourPeople from '../home/YourPeople.astro';
+import WeekBlock from './WeekBlock.astro';
+import { problems, problemBySlug, type Problem } from '../../data/problems';
+import { brainFaq, week } from '../../data/pages';
+import { brainAsk, brainSteps, brainWeek, familiar, outcomes, thread } from '../../data/brain';
+
+interface Props { problem: Problem }
+const { problem } = Astro.props;
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
+const i = problems.findIndex((p) => p.slug === problem.slug);
+const around = (n: number) => problems[(n + problems.length) % problems.length];
+const related = problem.slug === 'company-brain'
+  ? [problemBySlug('operations'), problemBySlug('reporting'), problemBySlug('getting-started')].filter((p): p is Problem => !!p)
+  : [around(i - 1), around(i + 1)];
+const days = problem.slug === 'company-brain' ? brainWeek : week;
+---
+<Base title={`${problem.fix} | LogicHuddle`} description={problem.lede}>
+  <Nav />
+  <main id="main" class="pg">
+    <div class="w">
+      <header class="pg__hero">
+        <p class="m pg__crumb"><a href="/problems">Problems</a> / {problem.group}</p>
+        <h1>{problem.title}</h1>
+        <p class="m pg__fix">{problem.fix}</p>
+        <p class="pg__lede">{problem.lede}</p>
+        <div class="pg__acts">
+          <a class="cta cta--or" href="/contact">Book a one-week prototype</a>
+          {problem.slug === 'company-brain' && <a class="cta" href="#how">See how it works</a>}
+        </div>
+      </header>
+    </div>
+    {problem.slug === 'old-software' && <OldSoftware visualOnly />}
+    {problem.slug === 'company-brain' && <CompanyBrain visualOnly />}
+    {problem.slug === 'operations' && <Operations visualOnly />}
+    {problem.slug === 'your-people' && <YourPeople visualOnly />}
+    <div class="w">
+      {problem.slug === 'company-brain' && (
+        <>
+          <section class="block">
+            <h2>Sound familiar?</h2>
+            <p class="pg__lede">The answer exists. Nobody can find it. Decisions sit in contracts, email threads, meeting notes and spreadsheets. Each question turns into a chase across teams.</p>
+            <div class="cards">
+              {familiar.map((t, n) => <article><span class="m">0{n + 1}</span><p>{t}</p></article>)}
+            </div>
+            <div class="thread">
+              <p class="m"># leadership · 4 days, 4 people</p>
+              {thread.map((m) => (
+                <p><small>{m.who} · {m.name} · {m.when}</small><b>{m.text}</b></p>
+              ))}
+              <p>Still no confirmed answer. 4 days.</p>
+            </div>
+          </section>
+          <section class="block" id="how">
+            <h2>How it works</h2>
+            <p class="pg__lede">One place to ask. Every answer shows its source.</p>
+            <div class="steps">
+              {brainSteps.map((s) => (
+                <article>
+                  <span class="m">{s.n}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  {s.chips.length > 0 && <ul class="chips">{s.chips.map((c) => <li>{c}</li>)}</ul>}
+                </article>
+              ))}
+              <article>
+                <p><b>{brainAsk.q}</b></p>
+                <p>{brainAsk.a}</p>
+              </article>
+            </div>
+          </section>
+          <WeekBlock days={days} lede="Working answers by Friday." />
+          <section class="block">
+            <h2>What you get</h2>
+            <p class="pg__lede">Built for how your company already works.</p>
+            <div class="cards">
+              {outcomes.map((o) => <article><h3>{o.title}</h3><p>{o.text}</p></article>)}
+            </div>
+          </section>
+          <section class="block faq">
+            <h2>Questions</h2>
+            <p class="pg__lede">Before you ask.</p>
+            {brainFaq.map((f) => (
+              <details open>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        </>
+      )}
+      {problem.slug !== 'company-brain' && <WeekBlock days={days} />}
+      <section class="block">
+        <h2>Related problems</h2>
+        {problem.slug === 'company-brain' && <p class="pg__lede">Often comes with.</p>}
+        <div class="rel">
+          {related.map((p) => (
+            <a href={p.href}>
+              <span class="m">P/{p.n} · {p.group}</span>
+              <b>{p.title}</b>
+              <span>Read more</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Contact options={options} />
+  </main>
+  <Footer />
+</Base>

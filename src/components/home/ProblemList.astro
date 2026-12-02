@@ -1,0 +1,25 @@
+---
+import { problems } from '../../data/problems';
+---
+<section class="pl" id="problems" aria-labelledby="prob-title">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="w pl__grid">
+    <div class="pl__left">
+      <span class="sc__tag"><i></i>The problem</span>
+      <h2 id="prob-title">The work grows faster than the team.</h2>
+      <p>Your team copies invoices into Tally, rebuilds the same report every Monday and answers the same questions all day. That work can run on its own, checked by your people.</p>
+      <div><a class="cta cta--dk" href="/problems">Read them as pages</a></div>
+    </div>
+    <div class="pl__stage">
+      {problems.map((p, i) => (
+        <a class="pl__fc" href={p.href} style={`--i:${i}`}>
+          <span class="sc__tag">P/{p.n} · {p.group}</span>
+          <p>{p.title}</p>
+          <span class="hx__fx">{p.fix}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+import { site } from '../data/site';
+
+interface Props { options: { value: string; label: string }[]; placeholder?: string; h1?: boolean }
+const { options, placeholder = 'Pick one', h1 = false } = Astro.props;
+const Heading = h1 ? 'h1' : 'h2';
+---
+<section class="ct" id="contact" aria-labelledby="contact-h">
+  <div class="w ct__in">
+    <div class="ct__l">
+      <span class="eye m mute"><i></i>Contact</span>
+      <Heading id="contact-h">Tell us what's slowing you down.</Heading>
+      <p class="ct__lede">Write a few lines about the problem. We reply within a day, and the first call is free.</p>
+      <form class="ct__f" data-contact-form data-email={site.email} action={site.mailto}>
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required aria-describedby="name-error" />
+          <span class="ct__err" id="name-error" data-error-for="name" role="alert" hidden></span>
+        </label>
+        <label>Work email
+          <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="email-error" />
+          <span class="ct__err" id="email-error" data-error-for="email" role="alert" hidden></span>
+        </label>
+        <label>Company
+          <input type="text" name="company" autocomplete="organization" placeholder="Company name" />
+        </label>
+        <label>The problem
+          <span class="ct__sel">
+            <select name="problem" required aria-describedby="problem-error">
+              <option value="">{placeholder}</option>
+              {options.map((o) => <option value={o.value}>{o.label}</option>)}
+            </select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </span>
+          <span class="ct__err" id="problem-error" data-error-for="problem" role="alert" hidden></span>
+        </label>
+        <label class="ct__wide">What's happening
+          <textarea name="message" rows="4" placeholder="A few lines is enough"></textarea>
+        </label>
+        <div class="ct__send">
+          <button class="cta cta--or" type="submit">Email {site.email}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+          <small>Or write to <a href={site.mailto}>{site.email}</a></small>
+        </div>
+        <div class="ct__draft" data-draft hidden>
+          <p>Drafted message</p>
+          <pre data-draft-text></pre>
+          <a data-draft-link href={site.mailto}>Open this email</a>
+        </div>
+      </form>
+    </div>
+    <div class="ct__r">
+      <div class="ct__place">
+        <b>LogicHuddle · Bengaluru</b>
+        <p>{site.address}</p>
+        <p>{site.hours}</p>
+        <p><a href={site.mailto}>{site.email}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

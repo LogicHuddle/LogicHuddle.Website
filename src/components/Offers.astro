@@ -1,0 +1,48 @@
+---
+import { offers } from '../data/offers';
+
+const dark = new Set([2]);
+const cell = (i: number, r: number, c: number) => (r * 3 + c * 5 + i * 2) % 4 === 0;
+const dots = (i: number) =>
+  Array.from({ length: 36 }, (_, k) => {
+    const r = Math.floor(k / 6);
+    const c = k % 6;
+    return { x: 20 + c * 40, y: 20 + r * 40, on: cell(i, r, c) };
+  });
+---
+<section class="of" id="offers" aria-labelledby="offers-h">
+  <div class="w">
+    <div class="of__hd">
+      <div>
+        <span class="eye m mute"><i></i>What we sell</span>
+        <h2 id="offers-h">Start with one week.<br />Grow from there.</h2>
+      </div>
+    </div>
+    <div class="of__row">
+      {offers.map((o, i) => (
+        <article class:list={['of__ac', { 'of__ac--or': i === 0, 'of__ac--dk': dark.has(i) }]} style={`--i:${i}`} data-open={i === 0 || undefined}>
+          <button class="of__vl" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{o.name}</button>
+          <div class="of__op">
+            <div class="of__top">
+              <span class="m of__kick">{o.kicker}</span>
+              <a class="cta of__talk" href="/contact" hidden={i !== 0}>Book a one-week prototype</a>
+            </div>
+            <h3>{o.name}</h3>
+            <ul class="of__chips">
+              {o.chips.map((c) => <li>{c}</li>)}
+            </ul>
+            <p>{o.text}</p>
+            <p class="of__fit">{o.fit}</p>
+          </div>
+          <svg class="of__deco" viewBox="0 0 240 240" aria-hidden="true">
+            {dots(i).map((d) => (
+              d.on
+                ? <circle cx={d.x} cy={d.y} r="9" class="of__lit"></circle>
+                : <circle cx={d.x} cy={d.y} r="3" fill="currentColor" opacity=".2"></circle>
+            ))}
+          </svg>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

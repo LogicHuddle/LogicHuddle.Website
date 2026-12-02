@@ -1,0 +1,17 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import { problems } from '../data/problems';
+
+const options = problems.map((p) => ({ value: p.title, label: p.title }));
+---
+<Base title="Contact | LogicHuddle" description="Tell us what's slowing you down. We reply within a day, and the first call is free.">
+  <Nav />
+  <main id="main">
+    <Contact options={options} h1 />
+  </main>
+  <Footer />
+</Base>
