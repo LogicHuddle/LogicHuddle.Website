@@ -49,6 +49,14 @@ if (pm && pmBtn) {
     if (next && pm.contains(next)) return;
     if (!pinned) setPanel(false);
   });
+  pm.querySelectorAll<HTMLButtonElement>('.pm__more').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      const rest = document.getElementById(btn.getAttribute('aria-controls') || '');
+      if (rest) rest.hidden = !open;
+    });
+  });
   document.addEventListener('click', (e) => { if (!pm.contains(e.target as Node)) setPanel(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !pm.classList.contains('open')) return;
@@ -168,8 +176,9 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
     const slot = form.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
     const msg = messageFor(el);
     if (slot) {
-      slot.textContent = msg;
-      slot.hidden = !msg;
+      const hide = !msg;
+      if (slot.textContent !== msg) slot.textContent = msg;
+      if (slot.hidden !== hide) slot.hidden = hide;
     }
     if (msg) el.setAttribute('aria-invalid', 'true');
     else el.removeAttribute('aria-invalid');
@@ -214,6 +223,89 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
     window.location.href = href;
   });
 });
+
+// Offer strips. Desktop keeps exactly one open. Narrow and touch keep every strip open.
+// Listeners attach even when the page loads narrow, so widening later still tracks the pointer.
+const offerRow = document.querySelector<HTMLElement>('.of__row');
+const wideOffers = window.matchMedia('(hover: hover) and (min-width: 800px)');
+if (offerRow) {
+  const cards = Array.from(offerRow.querySelectorAll<HTMLElement>('.of__ac'));
+  const buttonOf = (card: HTMLElement) => card.querySelector<HTMLButtonElement>('button.of__vl');
+  const linkOf = (card: HTMLElement) => card.querySelector<HTMLAnchorElement>('a.of__talk');
+  const setOpen = (card: HTMLElement) => {
+    cards.forEach((c) => {
+      const on = c === card;
+      c.toggleAttribute('data-open', on);
+      buttonOf(c)?.setAttribute('aria-expanded', String(on));
+      const link = linkOf(c);
+      if (link) link.hidden = !on;
+    });
+  };
+  const showAll = () => {
+    cards.forEach((c) => {
+      c.removeAttribute('data-open');
+      buttonOf(c)?.setAttribute('aria-expanded', 'false');
+      const link = linkOf(c);
+      if (link) link.hidden = false;
+    });
+  };
+  const applyOffers = () => {
+    if (!cards.length) return;
+    if (wideOffers.matches) setOpen(cards.find((c) => c.hasAttribute('data-open')) ?? cards[0]);
+    else showAll();
+  };
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (wideOffers.matches) setOpen(card);
+    });
+    buttonOf(card)?.addEventListener('click', () => {
+      if (wideOffers.matches) setOpen(card);
+    });
+  });
+  wideOffers.addEventListener('change', applyOffers);
+  applyOffers();
+}
+
+// Homepage only: mark the nav item for the section under the reading line.
+const here = window.location.pathname.replace(/\/+$/, '') || '/';
+if (here === '/') {
+  const nav = document.querySelector('nav.links');
+  const targets = [
+    { id: 'problems', el: nav?.querySelector<HTMLElement>('[data-problems-btn]') ?? null },
+    { id: 'services', el: nav?.querySelector<HTMLElement>('a[href="/services"]') ?? null },
+    { id: 'how', el: nav?.querySelector<HTMLElement>('a[href="/how-we-work"]') ?? null },
+  ].flatMap((t) => {
+    const section = document.getElementById(t.id);
+    return t.el && section ? [{ id: t.id, el: t.el, section }] : [];
+  });
+  if (targets.length) {
+    const mark = (id: string | null) => {
+      for (const t of targets) {
+        const on = t.id === id;
+        t.el.classList.toggle('on', on);
+        if (on) t.el.setAttribute('aria-current', 'location');
+        else t.el.removeAttribute('aria-current');
+      }
+    };
+    const pick = () => {
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const t of targets) {
+        const rect = t.section.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) current = t.id;
+      }
+      mark(current);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { pick(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', pick);
+    pick();
+  }
+}
 
 // Bengaluru clock, HH:mm:ss, every second
 const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');

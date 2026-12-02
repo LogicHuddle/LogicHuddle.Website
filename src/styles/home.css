@@ -317,24 +317,26 @@
 }
 
 @media (max-width: 1100px) {
-  /* A replay may set data-motion="play". Keep the stacked layout anyway. */
+  /* A replay may set data-motion="play". Keep the stacked layout. Fade or slide only the result pieces. */
   html[data-motion="play"] :is(
-    .lg__card, .lg__o, .lg__beam i, .lg__n, .lg__track i,
-    .br__type, .br__caret, .br__doc, .br__lines path, .br__ans,
-    .wf__node, .wf__tok, .wf__wait, .wf__auto, .wf__sw .a, .wf__sw .b, .wf__gap,
-    .pd__task em, .pd__pair b, .pd__ln
+    .lg__card, .lg__o, .lg__beam i,
+    .br__type, .br__caret, .br__doc, .br__lines path,
+    .wf__node, .wf__tok, .wf__wait, .wf__sw .a, .wf__sw .b, .wf__gap,
+    .pd__ln
   ) { animation: none; }
   html[data-motion="play"] .lg__card { position: relative; left: auto; right: auto; top: auto; bottom: auto; border-radius: 0; }
   html[data-motion="play"] .br__ask,
   html[data-motion="play"] .br__doc,
-  html[data-motion="play"] .br__ans { position: static; left: auto; right: auto; top: auto; width: auto; max-width: 100%; opacity: 1; transform: none; }
+  html[data-motion="play"] .br__ans { position: static; left: auto; right: auto; top: auto; width: auto; max-width: 100%; }
   html[data-motion="play"] .wf__gap { position: static; left: auto; top: auto; width: auto; }
   html[data-motion="play"] .lg__o { opacity: 1; filter: none; transform: none; }
-  html[data-motion="play"] .lg__n,
-  html[data-motion="play"] .wf__auto,
-  html[data-motion="play"] .wf__sw .b,
-  html[data-motion="play"] .pd__task em,
-  html[data-motion="play"] .pd__pair b { opacity: 1; transform: none; }
+  html[data-motion="play"] .wf__sw .b { opacity: 1; transform: none; }
   html[data-motion="play"] .wf__wait,
   html[data-motion="play"] .wf__sw .a { display: none; }
+  html[data-motion="play"] .lg__n { animation: lgnew 12s var(--e) both; animation-delay: calc(1.6s + var(--i) * 1.4s); }
+  html[data-motion="play"] .lg__track i { animation: lgfill 12s linear both; }
+  html[data-motion="play"] .br__ans { animation: brans 12s var(--e) both; }
+  html[data-motion="play"] .wf__auto { animation: wfa 12s both; animation-delay: calc(var(--i) * 0.4s); }
+  html[data-motion="play"] .pd__task em { animation: pdpop 9s var(--e) both; animation-delay: calc(0.8s + var(--i) * 0.9s); }
+  html[data-motion="play"] .pd__pair b { animation: pdslide 9s var(--e) both; animation-delay: calc(0.8s + var(--i) * 0.9s); }
 }

@@ -1,10 +1,14 @@
+import { problems } from './problems';
+
+const hrefForFix = (fix: string) => problems.find((p) => p.fix === fix)?.href ?? '/contact';
+
 export const heroProblems = [
-  { tag: 'Back office', text: 'Invoices, POs and forms are still typed in by hand.', fix: 'Document automation', href: '/problems/documents' },
-  { tag: 'Reporting', text: 'Someone builds the same report by hand every week.', fix: 'Automated reporting', href: '/problems/reporting' },
-  { tag: 'Support', text: 'Support answers the same questions all day.', fix: 'AI support agents', href: '/problems/support' },
-  { tag: 'Legacy', text: 'Our core system runs on an old stack nobody wants to touch.', fix: 'Modernize legacy software', href: '/problems/old-software' },
-  { tag: 'Sales', text: 'Leads go cold because follow-ups slip.', fix: 'Sales and lead automation', href: '/problems/sales' },
-  { tag: 'Leadership', text: 'Leadership waits days for answers buried in docs.', fix: 'A company brain', href: '/problems/company-brain' },
+  { tag: 'Back office', text: 'Invoices, POs and forms are still typed in by hand.', fix: 'Document automation', href: hrefForFix('Document automation') },
+  { tag: 'Reporting', text: 'Someone builds the same report by hand every week.', fix: 'Automated reporting', href: hrefForFix('Automated reporting') },
+  { tag: 'Support', text: 'Support answers the same questions all day.', fix: 'AI support agents', href: hrefForFix('AI support agents') },
+  { tag: 'Legacy', text: 'Our core system runs on an old stack nobody wants to touch.', fix: 'Modernize legacy software', href: hrefForFix('Modernize legacy software') },
+  { tag: 'Sales', text: 'Leads go cold because follow-ups slip.', fix: 'Sales and lead automation', href: hrefForFix('Sales and lead automation') },
+  { tag: 'Leadership', text: 'Leadership waits days for answers buried in docs.', fix: 'A company brain', href: hrefForFix('A company brain') },
 ];
 
 export const agentDone = [

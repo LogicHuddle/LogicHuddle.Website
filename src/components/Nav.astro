@@ -11,13 +11,24 @@ const plain = [
   { href: '/about', label: 'About' },
 ];
 const problemsOn = isOn('/problems');
-const problemGroups: { name: string; items: typeof problems }[] = [];
-for (const problem of problems) {
-  const last = problemGroups[problemGroups.length - 1];
-  if (last && last.name === problem.group) last.items.push(problem);
-  else problemGroups.push({ name: problem.group, items: [problem] });
-}
+const groupOrder = ['The work', 'Systems', 'People', 'Getting started'];
+const problemGroups = groupOrder.map((name) => ({
+  name,
+  items: problems.filter((problem) => problem.group === name),
+}));
 ---
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var narrow = window.matchMedia('(max-width: 1100px)').matches;
+    var root = document.documentElement;
+    if (reduce || narrow) root.setAttribute('data-motion', 'rest');
+    else {
+      root.setAttribute('data-motion', 'play');
+      root.dataset.motionAt = String(Date.now());
+    }
+  })();
+</script>
 <header class="nav">
   <div class="w nav__row">
     <a class="logo" href="/" aria-label="LogicHuddle, home"><Logo />LogicHuddle</a>
@@ -42,16 +53,40 @@ for (const problem of problems) {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
               </a>
             </div>
-            <ul class="pm__grid">
-              {problems.map((p) => (
-                <li>
-                  <a class="pm__it" href={p.href} aria-current={path === p.href ? 'page' : undefined}>
-                    <span class="m">P/{p.n} · {p.group}</span>
-                    <b>{p.title}</b>
-                    <span class="pm__fix">{p.fix}</span>
-                  </a>
-                </li>
-              ))}
+            <ul class="pm__groups">
+              {problemGroups.map((group) => {
+                const [first, ...rest] = group.items;
+                if (!first) return null;
+                const restId = `pm-rest-${first.slug}`;
+                return (
+                  <li class="pm__grp">
+                    <p class="pm__grp-l">{group.name}</p>
+                    <a class="pm__it" href={first.href} aria-current={path === first.href ? 'page' : undefined}>
+                      <span class="m">P/{first.n} · {first.group}</span>
+                      <b>{first.title}</b>
+                      <span class="pm__fix">{first.fix}</span>
+                    </a>
+                    {rest.length > 0 && (
+                      <>
+                        <button class="pm__more" type="button" aria-expanded="false" aria-controls={restId}>
+                          More in {group.name}
+                        </button>
+                        <ul class="pm__rest" id={restId} hidden>
+                          {rest.map((p) => (
+                            <li>
+                              <a class="pm__it" href={p.href} aria-current={path === p.href ? 'page' : undefined}>
+                                <span class="m">P/{p.n} · {p.group}</span>
+                                <b>{p.title}</b>
+                                <span class="pm__fix">{p.fix}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <aside class="pm__card">

@@ -16,14 +16,14 @@ const options = problems.map((p) => ({ value: p.title, label: p.title }));
       <header class="pg__hero">
         <p class="m pg__crumb">Problems</p>
         <h1>List of all 11 problems.</h1>
-        <p class="pg__lede">Each one opens its own page. We start with the problem that sounds like yours.</p>
+        <p class="pg__lede">Four of these have a page. The rest book a one-week prototype with that problem already selected.</p>
       </header>
       <div class="list">
         {problems.map((p) => (
           <a href={p.href}>
             <span class="m">P/{p.n} · {p.group}</span>
             <b>{p.title}</b>
-            <span>{p.fix}</span>
+            <p>{p.lede}</p>
           </a>
         ))}
       </div>

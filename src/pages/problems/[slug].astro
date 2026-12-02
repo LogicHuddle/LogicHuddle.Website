@@ -5,7 +5,9 @@ import ProblemPage from '../../components/problems/ProblemPage.astro';
 import { problems, type Problem } from '../../data/problems';
 
 export function getStaticPaths() {
-  return problems.map((problem) => ({ params: { slug: problem.slug }, props: { problem } }));
+  return problems
+    .filter((problem) => problem.href.startsWith('/problems/'))
+    .map((problem) => ({ params: { slug: problem.slug }, props: { problem } }));
 }
 
 interface Props { problem: Problem }

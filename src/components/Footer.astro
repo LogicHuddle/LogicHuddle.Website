@@ -3,10 +3,6 @@ import Clock from './Clock.astro';
 import { site } from '../data/site';
 import { problemBySlug, problems } from '../data/problems';
 
-const hows = [
-  { tag: 'One problem', name: 'Project', text: 'We agree the scope and the price on the call, then take one problem from prototype to production.', dark: false },
-  { tag: 'Ongoing', name: 'Retainer', text: 'A monthly plan. We stay with your team and keep adding to what we built.', dark: true },
-];
 const problemLinks = [
   { slug: 'documents', label: 'Documents' },
   { slug: 'reporting', label: 'Reporting' },
@@ -21,13 +17,7 @@ const studio = [
 ---
 <footer class="ft">
   <div class="w ft__how">
-    {hows.map((h) => (
-      <div class:list={['ft__hw', { 'ft__hw--dk': h.dark }]}>
-        <span class="m">{h.tag}</span>
-        <h3>{h.name}</h3>
-        <p>{h.text}</p>
-      </div>
-    ))}
+    <p class="ft__line">We agree the scope and the price on the call, then take one problem from prototype to production. After that, a monthly plan keeps us with your team.</p>
   </div>
   <div class="ft__band">
     <div class="w">
