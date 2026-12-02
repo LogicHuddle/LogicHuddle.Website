@@ -6,7 +6,7 @@
 .pg__fix { color: var(--or-text); margin-bottom: -6px; }
 .pg__lede { color: var(--mute); font-size: 19px; max-width: 46ch; }
 .pg__acts { display: flex; gap: 10px; flex-wrap: wrap; }
-.wk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 8px 0 72px; }
+.wk { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding: 8px 0 72px; }
 .wk article { padding: 18px; border-radius: 16px; background: var(--raise); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
 .wk .m { color: var(--or-text); }
 .wk h3 { font-size: 18px; letter-spacing: -0.02em; }

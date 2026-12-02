@@ -213,7 +213,7 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
       get('message'),
     ].join('\n');
     const to = form.dataset.email || 'hello@logichuddle.com';
-    const href = `mailto:${to}?subject=${encodeURIComponent('One-week prototype')}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent('Two-week start')}&body=${encodeURIComponent(body)}`;
     const draft = form.querySelector<HTMLElement>('[data-draft]');
     const draftText = form.querySelector<HTMLElement>('[data-draft-text]');
     const draftLink = form.querySelector<HTMLAnchorElement>('[data-draft-link]');

@@ -12,8 +12,8 @@ import { howFaq, week } from '../data/pages';
 
 const options = problems.map((p) => ({ value: p.title, label: p.title }));
 const timeline = [
-  { k: 'W1', when: 'Week one', title: 'A working prototype', text: 'Real software on one problem, built on your data. You judge it before you commit.' },
-  { k: 'W2', when: 'Weeks two to six', title: 'A fixed-scope project', text: 'If it works, we take it to production and we agree the scope and the price on the call.' },
+  { k: 'W1', when: 'Two weeks', title: 'Discovery, then one fix live', text: 'Week one we learn the problem. Week two we build and deploy one fix. You judge it before you commit to more.' },
+  { k: 'W2', when: 'After that', title: 'A fixed-scope project', text: 'If it works, we take on the rest of the problem and we agree the scope and the price on the call.' },
   { k: 'M3', when: 'Months three to six', title: 'A monthly retainer', text: 'We stay, add the next problem and keep everything accurate.' },
 ];
 const rules = [
@@ -22,16 +22,16 @@ const rules = [
   { title: 'Your data stays yours', text: 'We work inside your accounts with the access you give us. Nothing is used to train models.', note: '' },
 ];
 ---
-<Base title="How we work | LogicHuddle" description="Every engagement starts with one problem and one week. You see working software before you sign anything bigger.">
+<Base title="How we work | LogicHuddle" description="Every engagement starts with one problem and two weeks. Week one is discovery. Week two we build and deploy one fix.">
   <Nav />
   <main id="main" class="pg">
     <div class="w">
       <PageHero
         eyebrow="How we work"
         title="Start small. Grow when it works."
-        lede="Every engagement starts with one problem and one week. You see working software before you sign anything bigger."
+        lede="Every engagement starts with one problem and two weeks. Week one is discovery. Week two we build and deploy one fix."
       >
-        <div class="pg__acts"><a class="cta cta--or" href="/contact">Book a one-week prototype</a></div>
+        <div class="pg__acts"><a class="cta cta--or" href="/contact">Book a two-week start</a></div>
       </PageHero>
       <div class="cards tl">
         {timeline.map((t) => (
@@ -43,8 +43,8 @@ const rules = [
         ))}
       </div>
       <section class="block" aria-labelledby="week-h">
-        <h2 id="week-h">Your first week</h2>
-        <p class="pg__lede">What the first week looks like.</p>
+        <h2 id="week-h">Your first two weeks</h2>
+        <p class="pg__lede">Week one is discovery. Week two we build and deploy one fix.</p>
         <div class="wk">
           {week.map((d) => <article><span class="m">{d.day}</span><h3>{d.title}</h3><p>{d.text}</p></article>)}
         </div>

@@ -4,7 +4,7 @@ interface Props { days: Day[]; lede?: string }
 const { days, lede } = Astro.props;
 ---
 <section class="block">
-  <h2>Your first week</h2>
+  <h2>Your first two weeks</h2>
   {lede && <p class="pg__lede">{lede}</p>}
   <div class="wk">
     {days.map((d) => (

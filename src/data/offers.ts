@@ -9,9 +9,9 @@ export type Offer = {
 
 export const offers: Offer[] = [
   {
-    n: '01', kicker: 'Start here', name: 'One-week prototype',
-    chips: ['Your data', '5 days', 'Working software'],
-    text: 'Working software on one of your problems in five days, built on your own data.',
+    n: '01', kicker: 'Start here', name: 'Two-week start',
+    chips: ['Your data', '2 weeks', 'One problem live'],
+    text: 'Week one we learn the problem. Week two we build and deploy one fix on your own data.',
     fit: 'Good fit if you want proof before you commit',
   },
   {
