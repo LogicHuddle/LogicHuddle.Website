@@ -1,24 +1,21 @@
 ---
 import { agentDone, heroProblems } from '../../data/home';
-const loop = [0, 1];
 ---
 <section class="hx" aria-labelledby="hero-title">
   <div class="dots" aria-hidden="true"></div>
   <div class="hx__col hx__col--l">
     <div class="hx__rail">
-      {loop.map((copy) => (
-        <div class="hx__set" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {heroProblems.map((p) => (
-            <a class="hx__pc" href={p.href} tabindex={copy === 1 ? -1 : undefined}>
-              <span class="hx__tag">{p.tag}</span>
-              <p>{p.text}</p>
-              <span class="hx__fx">{p.fix}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-              </span>
-            </a>
-          ))}
-        </div>
-      ))}
+      <div class="hx__set">
+        {heroProblems.map((p) => (
+          <a class="hx__pc" href={p.href}>
+            <span class="hx__tag">{p.tag}</span>
+            <p>{p.text}</p>
+            <span class="hx__fx">{p.fix}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </div>
   <div class="hx__mid">
@@ -41,19 +38,17 @@ const loop = [0, 1];
       ))}
     </ul>
   </div>
-  <div class="hx__col hx__col--r" aria-hidden="true">
+  <div class="hx__col hx__col--r">
     <div class="hx__rail">
-      {loop.map(() => (
-        <div class="hx__set">
-          {agentDone.map((d) => (
-            <div class="hx__dc">
-              <span class="hx__st"><i></i>Done by agent</span>
-              <b>{d.title}</b>
-              <p>{d.text}</p>
-            </div>
-          ))}
-        </div>
-      ))}
+      <div class="hx__set">
+        {agentDone.map((d) => (
+          <div class="hx__dc">
+            <span class="hx__st"><i></i>Done by agent</span>
+            <b>{d.title}</b>
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
