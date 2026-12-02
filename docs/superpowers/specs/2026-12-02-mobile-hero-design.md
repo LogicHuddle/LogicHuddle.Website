@@ -22,7 +22,7 @@ Restore the **exact** `origin/main` phone hero (option A) at **max-width: 600px 
 
 Centered column, top to bottom:
 
-1. Eyebrow — `AI and design studio, Bengaluru` with orange dot  
+1. Eyebrow — `AI Studio, Bengaluru` with orange dot  
 2. Headline — What’s slowing your business **down?** with the orange highlight block on `down`  
 3. Sub — *Pick the problem that sounds like yours. Week one we learn it. Week two we build and deploy one fix.*  
 4. Stacked CTAs — Book a two-week start → Find your problem → Replay the scenes (text-style link, `data-replay`)  
