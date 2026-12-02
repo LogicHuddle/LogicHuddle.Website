@@ -3,23 +3,20 @@ export type Faq = { q: string; a: string };
 export const brainFaq: Faq[] = [
   {
     q: 'How long until it works?',
-    a: 'You see working answers in the first week. A full rollout across teams usually takes four to eight weeks.',
+    a: 'Week one we learn the problem. Week two we deploy one fix. A full rollout across teams usually takes four to eight weeks.',
   },
 ];
 
 export const howFaq: Faq[] = [
   {
-    q: 'What does the first week cost?',
-    a: "A fixed price, agreed before we start. If the prototype doesn't help, you don't continue.",
+    q: 'What do the first two weeks cost?',
+    a: "A fixed price, agreed before we start. If it doesn't help, you don't continue.",
   },
 ];
 
 export const week = [
-  { day: 'Mon', title: 'Pick one problem', text: 'We choose the problem that costs you the most time.' },
-  { day: 'Tue', title: 'Connect your data', text: 'Read-only access to the tools it touches.' },
-  { day: 'Wed', title: 'First working version', text: 'Running on your real data, end to end.' },
-  { day: 'Thu', title: 'Your team tests it', text: 'Your people use it. We fix what misses.' },
-  { day: 'Fri', title: 'Demo and plan', text: 'You keep the prototype and get a plan for the rest.' },
+  { day: 'Week 1', title: 'Discovery', text: 'We learn the problem, the people, and the data around one fix.' },
+  { day: 'Week 2', title: 'Build and deploy', text: 'We implement that fix and deploy it.' },
 ];
 
 export const beliefs = [
@@ -29,7 +26,7 @@ export const beliefs = [
   },
   {
     n: '02', title: 'Working software first.',
-    text: 'A week of building tells you more than a month of slides. You judge what runs on your data.',
+    text: 'Two weeks on your data tells you more than a month of slides. You judge what runs.',
   },
   {
     n: '03', title: 'People stay in charge.',

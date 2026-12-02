@@ -43,9 +43,9 @@ describe('offers', () => {
 describe('faqs', () => {
   it('ships only answered questions', () => {
     expect(brainFaq).toHaveLength(1);
-    expect(brainFaq[0].a).toContain('first week');
+    expect(brainFaq[0].a).toContain('Week two');
     expect(howFaq).toHaveLength(1);
-    expect(howFaq[0].q).toBe('What does the first week cost?');
+    expect(howFaq[0].q).toBe('What do the first two weeks cost?');
     for (const f of [...brainFaq, ...howFaq]) expect(f.a.length).toBeGreaterThan(0);
   });
 });

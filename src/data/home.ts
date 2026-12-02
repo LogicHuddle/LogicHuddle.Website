@@ -6,7 +6,7 @@ export const heroProblems = [
   { tag: 'Back office', text: 'Invoices, POs and forms are still typed in by hand.', fix: 'Document automation', href: hrefForFix('Document automation') },
   { tag: 'Reporting', text: 'Someone builds the same report by hand every week.', fix: 'Automated reporting', href: hrefForFix('Automated reporting') },
   { tag: 'Support', text: 'Support answers the same questions all day.', fix: 'AI support agents', href: hrefForFix('AI support agents') },
-  { tag: 'Legacy', text: 'Our core system runs on an old stack nobody wants to touch.', fix: 'Modernize legacy software', href: hrefForFix('Modernize legacy software') },
+  { tag: 'Legacy', text: 'Our core system runs on an old stack nobody wants to touch.', fix: 'Move to a new stack', href: hrefForFix('Move to a new stack') },
   { tag: 'Sales', text: 'Leads go cold because follow-ups slip.', fix: 'Sales and lead automation', href: hrefForFix('Sales and lead automation') },
   { tag: 'Leadership', text: 'Leadership waits days for answers buried in docs.', fix: 'A company brain', href: hrefForFix('A company brain') },
 ];
@@ -42,7 +42,7 @@ export const flowSteps = [
 ];
 
 export const howBoxes = [
-  { k: 'g1', tag: 'Week one', title: 'A working prototype', text: 'We build a real slice of the fix on your own data, so you judge working software first.' },
+  { k: 'g1', tag: 'Two weeks', title: 'Discovery, then one fix live', text: 'Week one we learn the problem. Week two we build and deploy one fix on your own data.' },
   { k: 'g2', tag: 'The next few weeks', title: 'A fixed-scope sprint', text: 'If it works for you, we take it to production and we agree the scope and the price on the call.' },
   { k: 'g3', tag: 'Three to six months', title: 'A monthly retainer', text: 'We stay with your team, add the next problem and keep everything accurate.' },
   { k: 'g4', tag: 'All along', title: 'Your people, working differently', text: "We find where AI fits into each person's work and train your team as it grows." },

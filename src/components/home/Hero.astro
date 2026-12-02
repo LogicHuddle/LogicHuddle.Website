@@ -24,20 +24,23 @@ import { agentDone, heroProblems } from '../../data/home';
       <span class="hx__ln"><span>What's slowing your</span></span>
       <span class="hx__ln"><span>business <span class="hl">down</span>?</span></span>
     </h1>
-    <p>Pick the problem that sounds like yours. We build the AI that fixes it, and you see it working in a week.</p>
+    <p>Pick the problem that sounds like yours. Week one we learn it. Week two we build and deploy one fix.</p>
     <div class="hx__acts">
-      <a class="cta cta--or" href="/contact">Book a one-week prototype</a>
+      <a class="cta cta--or" href="/contact">Book a two-week start</a>
       <a class="cta" href="#problems">Find your problem</a>
       <button class="cta" type="button" data-replay>Replay the scenes</button>
     </div>
-    <ul class="hx__proof">
-      {agentDone.slice(0, 2).map((d) => (
-        <li>
-          <b>{d.title}</b>
-          <span>{d.text}</span>
-        </li>
-      ))}
-    </ul>
+    <div class="hx__feed" aria-label="Work the agent just finished">
+      <div class="hx__feed-track">
+        {agentDone.map((d, i) => (
+          <div class="hx__dc" style={`--i:${i}`}>
+            <span class="hx__st"><i></i>Done by agent</span>
+            <b>{d.title}</b>
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
   <div class="hx__col hx__col--r">
     <div class="hx__rail">

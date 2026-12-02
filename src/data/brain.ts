@@ -35,11 +35,8 @@ export const brainSteps = [
 ];
 
 export const brainWeek = [
-  { day: 'Mon', title: 'Pick the questions', text: 'We list the ten questions your leaders ask most.' },
-  { day: 'Tue', title: 'Connect two sources', text: 'Usually Drive and email, with your access rules.' },
-  { day: 'Wed', title: 'First answers', text: 'The brain answers your ten questions with sources.' },
-  { day: 'Thu', title: 'Your team tests it', text: 'Leaders ask real questions. We fix what misses.' },
-  { day: 'Fri', title: 'Demo and plan', text: 'You keep the prototype and get a plan for the rest.' },
+  { day: 'Week 1', title: 'Learn the questions', text: 'We list the questions your leaders ask, and which documents hold the answers.' },
+  { day: 'Week 2', title: 'Deploy one set of answers', text: 'We connect those sources and deploy answers for that small set.' },
 ];
 
 export const outcomes = [

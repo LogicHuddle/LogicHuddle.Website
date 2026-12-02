@@ -8,14 +8,14 @@ export type Problem = {
   href: string;
 };
 
-const generic = 'We start with this problem and show you working software in a week.';
+const generic = 'We start with this problem. Week one we learn it. Week two we build and deploy one fix.';
 
 const rows: Omit<Problem, 'href'>[] = [
   {
     n: '01', slug: 'old-software', group: 'Systems',
     title: 'Our core system runs on an old stack.',
-    fix: 'Modernize legacy software',
-    lede: 'We move your software to a modern stack one module at a time and upgrade it as we go. Your business keeps running the whole way.',
+    fix: 'Move to a new stack',
+    lede: 'AI makes the move easy and fast. We upgrade one module at a time, and your business keeps running the whole way.',
   },
   {
     n: '02', slug: 'company-brain', group: 'People',
