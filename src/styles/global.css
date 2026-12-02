@@ -211,14 +211,19 @@ button { font: inherit; }
 .ft { margin-top: 0; }
 .ft__how { padding: 96px 0 56px; }
 .ft__line { margin: 0; max-width: 68ch; color: var(--mute); font-size: 18px; line-height: 1.5; }
-.ft__band { position: relative; overflow: hidden; background: #161513; color: #ededea; padding: 56px 0 48px; }
+.ft__band { position: relative; overflow: hidden; background: #161513; color: #ededea; padding-top: 56px; }
 .ft__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; font-size: 15px; color: #a3a29c; }
 .ft__cols b { display: block; margin-bottom: 8px; color: #ededea; font: 500 13px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase; }
 .ft__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ft__cols a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 0.2s, text-decoration-color 0.2s; }
 .ft__cols a:hover { color: #ededea; text-decoration-color: var(--or); }
 .clock { display: block; font: 400 44px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: -0.02em; color: var(--or); font-variant-numeric: tabular-nums; }
-.mark { margin-top: 56px; font-size: clamp(56px, 11.2vw, 188px); font-weight: 600; letter-spacing: -0.075em; line-height: 1.15; color: var(--or); white-space: nowrap; padding-bottom: 0.08em; }
+.ft .mark {
+  margin-top: 56px; font-size: clamp(56px, 16.4vw, 236px); font-weight: 600;
+  letter-spacing: -0.075em; line-height: 0.8; white-space: nowrap; padding-bottom: 28px;
+}
+.ft .mark__fill { color: var(--or); }
+.ft .mark__line { color: transparent; -webkit-text-stroke: 1px #5c5b56; }
 
 /* ---------- tablet (iPad) ---------- */
 @media (max-width: 1100px) {
@@ -283,7 +288,7 @@ button { font: inherit; }
   .ft__cols { grid-template-columns: minmax(0, 1fr); }
   .ft__cols a { display: flex; align-items: center; min-height: 44px; }
   .clock { font-size: 36px; }
-  .mark { display: none; }
+  .ft .mark { font-size: clamp(48px, 18vw, 120px); padding-bottom: 20px; }
   .menu__top { height: 60px; }
 }
 

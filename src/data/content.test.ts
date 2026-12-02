@@ -54,8 +54,9 @@ describe('faqs', () => {
 });
 
 describe('site', () => {
-  it('keeps the placeholder address and no LinkedIn', () => {
-    expect(site.address).toBe('Address line, Bengaluru 5600XX');
+  it('keeps the Bengaluru address and no LinkedIn', () => {
+    expect(site.locationLabel).toBe('LogicHuddle - Bengaluru');
+    expect(site.address).toBe('JP Nagar 8th Phase, Bengaluru - 560076');
     expect(site.linkedin).toBe('');
   });
 });
