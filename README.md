@@ -1,6 +1,6 @@
 # LogicHuddle website
 
-The marketing site for LogicHuddle, an AI and design studio in Bengaluru. Built with [Astro](https://astro.build) as a static site.
+The marketing site for LogicHuddle, an AI studio in Bengaluru. Built with [Astro](https://astro.build) as a static site.
 
 ## Develop
 

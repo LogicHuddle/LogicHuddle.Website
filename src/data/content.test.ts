@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { site } from './site';
 import { problems, problemBySlug } from './problems';
 import { layers } from './services';
 import { offers } from './offers';
 import { brainFaq, howFaq } from './pages';
+import { agentDone } from './home';
 
 describe('problems', () => {
   it('has 11 unique slugs in menu order', () => {
@@ -51,8 +54,35 @@ describe('faqs', () => {
 });
 
 describe('site', () => {
-  it('keeps the placeholder address and no LinkedIn', () => {
-    expect(site.address).toBe('Address line, Bengaluru 5600XX');
+  it('keeps the Bengaluru address and no LinkedIn', () => {
+    expect(site.locationLabel).toBe('LogicHuddle - Bengaluru');
+    expect(site.address).toBe('JP Nagar 8th Phase, Bengaluru - 560076');
     expect(site.linkedin).toBe('');
+  });
+});
+
+describe('home hero feed', () => {
+  it('keeps six Done-by-agent receipts for the phone feed', () => {
+    expect(agentDone).toHaveLength(6);
+    expect(agentDone[0]).toEqual({
+      title: 'Invoice INV-2041',
+      text: 'Matched to PO-7781 and posted to Tally',
+    });
+    expect(agentDone.map((d) => d.title)).toContain('Weekly sales report');
+  });
+});
+
+describe('phone hero copy', () => {
+  it('puts the origin/main Pick sentence and feed in Hero.astro', () => {
+    const hero = readFileSync(
+      resolve(import.meta.dirname, '../components/home/Hero.astro'),
+      'utf8',
+    );
+    expect(hero).toContain(
+      'Pick the problem that sounds like yours. Week one we learn it. Week two we build and deploy one fix.',
+    );
+    expect(hero).toContain('agentDone');
+    expect(hero).toContain('data-replay');
+    expect(hero).toContain('class="hm"');
   });
 });
