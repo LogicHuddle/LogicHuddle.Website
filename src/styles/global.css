@@ -97,6 +97,7 @@ button { font: inherit; }
 .pm__btn svg { transition: transform 0.3s var(--e); }
 .pm.open .pm__btn svg { transform: rotate(180deg); }
 .nav__end { display: flex; align-items: center; gap: 12px; }
+.nav__book { display: none; }
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--fg); cursor: pointer; transition: border-color 0.2s, transform 0.16s var(--e); }
 .icon-btn:hover { border-color: var(--fg); }
 .icon-btn:active { transform: scale(0.94); }
@@ -235,6 +236,7 @@ button { font: inherit; }
 @media (max-width: 1100px) {
   :root { --w: min(100% - 64px, 1344px); }
   .links, .nav__cta { display: none; }
+  .nav__book { display: inline-flex; flex: none; }
   .menu-btn { display: grid; }
   .menu.open { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; height: 100vh; height: 100dvh; overflow-y: auto; background: var(--bg); }
   :root.menu-open { overflow: hidden; }
@@ -248,6 +250,9 @@ button { font: inherit; }
   .menu__h[aria-expanded='false'] svg { transform: rotate(180deg); }
   .menu__sub { display: grid; gap: 2px; margin-top: 10px; }
   .menu__sub[hidden] { display: none; }
+  .menu__grp { display: grid; gap: 0; }
+  .menu__grp + .menu__grp { margin-top: 6px; }
+  .menu__grp-l { margin: 10px 0 0; font: 500 11px/1.3 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
   .menu__sub a { padding: 7px 0; font-size: 15px; color: var(--fg); }
   .menu__sub .menu__all { margin-top: 4px; color: var(--or-text); }
   .menu__bot { display: grid; gap: 10px; margin-top: auto; padding: 24px max(20px, calc((100% - 1344px) / 2)); }
@@ -278,7 +283,9 @@ button { font: inherit; }
 @media (max-width: 640px) {
   :root { --w: calc(100% - 40px); }
   body { font-size: 16px; }
-  .nav__row { height: 60px; }
+  .nav__row { height: 60px; gap: 10px; }
+  .nav__end { gap: 8px; }
+  .nav__book { padding: 0 12px; }
   .menu { top: 60px; }
   .ct { padding: 64px 0; }
   .ct__f { grid-template-columns: minmax(0, 1fr); }
@@ -288,6 +295,7 @@ button { font: inherit; }
   .of { padding: 64px 0; }
   .ft__how { grid-template-columns: minmax(0, 1fr); padding: 64px 0 40px; }
   .ft__cols { grid-template-columns: minmax(0, 1fr); }
+  .ft__cols a { display: flex; align-items: center; min-height: 44px; }
   .clock { font-size: 36px; }
   .menu__top { height: 60px; }
 }

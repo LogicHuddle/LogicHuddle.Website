@@ -32,6 +32,14 @@ const loop = [0, 1];
       <a class="cta cta--or" href="/contact">Book a one-week prototype</a>
       <a class="cta" href="#problems">Find your problem</a>
     </div>
+    <ul class="hx__proof">
+      {agentDone.slice(0, 2).map((d) => (
+        <li>
+          <b>{d.title}</b>
+          <span>{d.text}</span>
+        </li>
+      ))}
+    </ul>
   </div>
   <div class="hx__col hx__col--r" aria-hidden="true">
     <div class="hx__rail">

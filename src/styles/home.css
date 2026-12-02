@@ -34,6 +34,7 @@
 .hl::before { content: ''; position: absolute; left: 0; right: 0; top: 0.12em; bottom: 0.02em; background: var(--or); border-radius: 0.06em; z-index: -1; }
 .hx__mid p { color: var(--mute); font-size: 19px; max-width: 34ch; }
 .hx__acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.hx__proof { display: none; }
 .hx__tag { font: 500 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); display: inline-flex; align-items: center; }
 .hx__tag i, .sc__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--or); margin-right: 9px; }
 
@@ -204,29 +205,71 @@
 .cta--sm { min-height: 40px; padding: 0 18px; font-size: 15px; }
 
 @media (max-width: 1100px) {
-  .hx { height: auto; min-height: 0; padding: 72px 0 28px; overflow: visible; }
-  .hx__mid { position: relative; left: auto; right: auto; padding: 0 24px; }
-  .hx__col { position: relative; width: auto; height: 240px; left: auto; right: auto; margin: 28px 20px 0; }
-  .hx__col--r { display: none; }
-  .lg { height: auto; }
+  .hx { height: auto; min-height: 0; padding: 72px 0 40px; overflow: visible; }
+  .hx__mid { position: relative; left: auto; right: auto; width: auto; padding: 0 24px; }
+  .hx__mid p { max-width: min(34ch, 100%); }
+  .hx__col { display: none; }
+  .hx__proof {
+    display: grid; align-self: center; width: min(100%, 440px); gap: 0;
+    margin: 0; padding: 0; list-style: none; text-align: left;
+  }
+  .hx__proof li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .hx__proof b { font-weight: 500; font-size: 15px; }
+  .hx__proof span { color: var(--mute); font-size: 14px; line-height: 1.4; }
+
+  .lg { height: auto; overflow: visible; }
   .lg__card { position: relative; animation: none; left: auto; right: auto; top: auto; bottom: auto; border-radius: 0; }
-  .lg__in { position: relative; left: auto; top: auto; width: min(100% - 40px, 1100px); margin: 0 auto; transform: none; grid-template-columns: 1fr; padding: 64px 0; }
+  .lg__in { position: relative; left: auto; top: auto; width: min(100% - 40px, 1100px); max-width: 100%; margin: 0 auto; transform: none; grid-template-columns: minmax(0, 1fr); padding: 64px 0; }
+  .lg__in > *, .br__in > *, .wf__in > *, .pd__in > *,
+  .pt, .pd__hd, .br__vis, .br__ask, .br__doc, .br__ans, .wf__vis,
+  .pd__t, .pd__a, .pd__task, .pd__pair { min-width: 0; }
+  .lg__hd, .lg__r { grid-template-columns: minmax(0, 1fr); }
+  .lg__hd span:last-child { grid-column: auto; }
+  .lg__beam { display: none; }
+  .lg, .lg * { animation: none; }
+  .lg__o, .lg__n { opacity: 1; filter: none; transform: none; max-width: 100%; }
+
+  .br { overflow: clip; }
   .br__vis { height: auto; min-height: 0; display: grid; gap: 12px; }
   .br__lines { display: none; }
-  .br__ask, .br__doc, .br__ans { position: relative; left: auto; right: auto; top: auto; width: auto; opacity: 1; animation: none; }
-  .br__type { max-width: none; animation: none; }
-  .br__doc { opacity: 1; }
+  .br__ask, .br__doc, .br__ans { position: static; width: auto; max-width: 100%; opacity: 1; animation: none; transform: none; }
+  .br__doc { width: 100%; }
+  .br__ask p { display: block; white-space: normal; overflow: visible; max-width: 100%; }
+  .br__type { display: inline; max-width: none; white-space: normal; overflow: visible; animation: none; }
+  .br__caret { animation: none; }
+
   .pl, .sk { min-height: 0; overflow: visible; }
-  .pl__grid, .sk__grid, .hwk__grid, .br__in, .wf__in, .pd__in { grid-template-columns: 1fr; }
+  .pl__grid, .sk__grid, .hwk__grid, .br__in, .wf__in, .pd__in { grid-template-columns: minmax(0, 1fr); }
   .pl__stage { height: auto; mask-image: none; -webkit-mask-image: none; display: grid; gap: 12px; }
   .pl__fc { position: relative; height: auto; animation: rise 0.8s var(--e) both; animation-delay: calc(var(--i) * 0.08s); transform: none; }
   .sk__ds { position: relative; inset: auto; opacity: 1; animation: none; padding: 12px 0; }
   .sk__dsw { height: auto; }
   .sk__band { animation: wfnode 12s infinite; animation-delay: calc(var(--i) * 0.4s); opacity: 1; grid-template-columns: 1fr; }
-  .wf__gap { position: static; width: auto; margin-top: 8px; }
-  .wf__row { flex-wrap: wrap; min-height: 0; }
-  .wf__node { flex: 1 1 120px; }
-  .pd__grid, .hwk__boxes, .wf__stats { grid-template-columns: 1fr; }
+  .wf__vis { max-width: 100%; }
+  .wf__row { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; min-height: 0; padding-top: 0; }
+  .wf__line { display: none; }
+  .wf__node { flex: none; width: 100%; animation: none; }
+  .wf__node:nth-child(1) { order: 1; }
+  .wf__gap:nth-child(7) { order: 2; }
+  .wf__node:nth-child(2) { order: 3; }
+  .wf__gap:nth-child(8) { order: 4; }
+  .wf__node:nth-child(3) { order: 5; }
+  .wf__gap:nth-child(9) { order: 6; }
+  .wf__node:nth-child(4) { order: 7; }
+  .wf__gap:nth-child(10) { order: 8; }
+  .wf__node:nth-child(5) { order: 9; }
+  .wf__gap { position: static; width: auto; margin: 8px 0 18px; justify-items: start; }
+  .wf__gap span { white-space: normal; }
+  .wf__wait { display: none; }
+  .wf__auto { opacity: 1; transform: none; animation: none; }
+  .wf__sw .a { display: none; }
+  .wf__sw .b { opacity: 1; transform: none; animation: none; }
+  .pd__grid, .hwk__boxes, .wf__stats { grid-template-columns: minmax(0, 1fr); }
+  .pd__a { height: auto; overflow: hidden; }
+  .pd__task { flex-wrap: wrap; align-items: center; }
+  .pd__task em, .pd__pair b { opacity: 1; transform: none; animation: none; max-width: 100%; white-space: normal; }
+  .pd__pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pd__pair span { min-width: 0; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -250,4 +293,16 @@
   .sk__ds { position: relative; inset: auto; padding: 12px 0; }
   .pl__stage { height: auto; display: grid; gap: 12px; mask-image: none; -webkit-mask-image: none; }
   .pl__fc { position: relative; height: auto; }
+}
+
+@media (max-width: 1100px) {
+  /* Phone layout wins over the reduced-motion resting offsets above. */
+  .lg__card { position: relative; left: auto; right: auto; top: auto; bottom: auto; border-radius: 0; }
+  .lg__o { opacity: 1; filter: none; }
+  .lg__n { opacity: 1; transform: none; }
+  .wf__line, .wf__tok, .wf__wait, .wf__sw .a { display: none; }
+  .wf__auto, .wf__sw .b { display: block; opacity: 1; transform: none; animation: none; }
+  .br__ask, .br__doc, .br__ans { position: static; opacity: 1; transform: none; max-width: 100%; }
+  .br__type { max-width: none; white-space: normal; }
+  .pd__task em, .pd__pair b { opacity: 1; transform: none; }
 }
