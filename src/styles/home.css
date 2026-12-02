@@ -125,20 +125,14 @@
 .hm { display: none; }
 .hm__mid {
   position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 26px; padding: 72px 24px 40px;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  text-align: left; gap: 26px; padding: 24px 20px 40px;
 }
 .hm h1 {
-  margin: 0; font-size: clamp(36px, 10vw, 46px); line-height: 0.92; letter-spacing: -0.065em;
+  margin: 0; font-size: clamp(32px, 9vw, 40px); line-height: 1; letter-spacing: -0.04em;
+  font-weight: 600; text-wrap: balance; max-width: 18ch;
 }
-.hm__ln { display: block; }
-.hl {
-  position: relative; display: inline-block; padding: 0 0.06em; isolation: isolate; color: #121210;
-}
-.hl::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0.12em; bottom: 0.02em;
-  background: var(--or); border-radius: 0.06em; z-index: -1;
-}
+.hm h1 em { font-style: normal; color: var(--or-big); }
 .hm__sub { margin: 0; color: var(--mute); font-size: 17px; max-width: min(34ch, 100%); line-height: 1.45; }
 .hm__tag {
   font: 500 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.05em;
@@ -147,7 +141,7 @@
 .hm__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--or); margin-right: 9px; }
 .hm__acts {
   display: flex; flex-direction: column; align-items: stretch;
-  width: min(100%, 360px); gap: 10px;
+  width: 100%; gap: 10px;
 }
 .hm__acts .cta[data-replay] {
   border: 0; background: transparent; color: var(--mute); min-height: 44px;
@@ -155,7 +149,7 @@
 }
 .hm__acts .cta[data-replay]::before { display: none; }
 .hm__feed {
-  align-self: center; width: min(100%, 440px); height: 132px;
+  align-self: stretch; width: 100%; height: 132px;
   overflow: hidden; border-radius: 16px; margin: 0; padding: 0;
 }
 .hm__feed-track { display: flex; flex-direction: column; animation: hm-cycle 18s linear infinite; }
