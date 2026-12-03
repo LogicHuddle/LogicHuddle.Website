@@ -11,7 +11,7 @@ const Heading = h1 ? 'h1' : 'h2';
       <span class="eye m mute"><i></i>Contact</span>
       <Heading id="contact-h">Tell us what's slowing you down.</Heading>
       <p class="ct__lede">Write a few lines about the problem. We reply within a day, and the first call is free.</p>
-      <form class="ct__f" data-contact-form data-email={site.email} action={site.mailto}>
+      <form class="ct__f" data-contact-form data-email={site.email}>
         <label>Name
           <input type="text" name="name" autocomplete="name" required aria-describedby="name-error" />
           <span class="ct__err" id="name-error" data-error-for="name" role="alert" hidden></span>
