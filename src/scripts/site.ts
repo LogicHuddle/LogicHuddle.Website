@@ -274,10 +274,12 @@ if (offerRow) {
   applyOffers();
 }
 
-// Homepage only: mark the nav item for the section under the reading line.
+// Homepage only: lightly mark the nav item for the section under the reading line.
+// Never set aria-current here — those links go to other pages, not the current URL.
 const here = window.location.pathname.replace(/\/+$/, '') || '/';
 if (here === '/') {
   const nav = document.querySelector('nav.links');
+  const homeEl = nav?.querySelector<HTMLElement>('a[href="/"]') ?? null;
   const targets = [
     { id: 'problems', el: nav?.querySelector<HTMLElement>('[data-problems-btn]') ?? null },
     { id: 'services', el: nav?.querySelector<HTMLElement>('a[href="/services"]') ?? null },
@@ -288,19 +290,19 @@ if (here === '/') {
   });
   if (targets.length) {
     const mark = (id: string | null) => {
-      for (const t of targets) {
-        const on = t.id === id;
-        t.el.classList.toggle('on', on);
-        if (on) t.el.setAttribute('aria-current', 'location');
-        else t.el.removeAttribute('aria-current');
-      }
+      for (const t of targets) t.el.classList.toggle('on', t.id === id);
+      // Home keeps the underline only while you're still above the first section.
+      homeEl?.classList.toggle('on', id === null);
     };
     const pick = () => {
       const line = window.innerHeight * 0.35;
+      if (targets[0].section.getBoundingClientRect().top > line) {
+        mark(null);
+        return;
+      }
       let current: string | null = null;
       for (const t of targets) {
-        const rect = t.section.getBoundingClientRect();
-        if (rect.top <= line && rect.bottom > line) current = t.id;
+        if (t.section.getBoundingClientRect().top <= line) current = t.id;
       }
       mark(current);
     };

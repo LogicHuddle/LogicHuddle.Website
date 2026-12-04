@@ -212,7 +212,7 @@ button { font: inherit; }
 .ft__how { padding: 96px 0 56px; }
 .ft__line { margin: 0; max-width: 68ch; color: var(--mute); font-size: 18px; line-height: 1.5; }
 .ft__band { position: relative; overflow: hidden; background: #161513; color: #ededea; padding-top: 56px; }
-.ft__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; font-size: 15px; color: #a3a29c; }
+.ft__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 24px; font-size: 15px; color: #a3a29c; }
 .ft__cols b { display: block; margin-bottom: 8px; color: #ededea; font: 500 13px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase; }
 .ft__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ft__cols a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 0.2s, text-decoration-color 0.2s; }

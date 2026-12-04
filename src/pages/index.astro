@@ -14,12 +14,32 @@ import HowWeWorkStrip from '../components/home/HowWeWorkStrip.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { problems } from '../data/problems';
+import { site, sameAs } from '../data/site';
 
 const options = problems.map((p) => ({ value: p.title, label: p.title }));
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: site.name,
+  url: site.url,
+  logo: new URL(site.logoPath, site.url).href,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.streetAddress,
+    addressLocality: site.addressLocality,
+    postalCode: site.postalCode,
+    addressCountry: site.addressCountry,
+  },
+  areaServed: 'IN',
+  sameAs,
+};
 ---
 <Base
-  title="LogicHuddle | What's slowing your business down?"
-  description="Pick the problem that sounds like yours. Week one we learn it. Week two we build and deploy one fix. An AI studio in Bengaluru."
+  title="LogicHuddle | AI studio in Bengaluru"
+  description="What's slowing your business down? Week one we learn the problem. Week two we build and deploy one fix. An AI studio in Bengaluru."
+  jsonLd={orgJsonLd}
 >
   <Nav />
   <main id="main">

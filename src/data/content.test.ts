@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { site } from './site';
+import { site, sameAs, social } from './site';
 import { problems, problemBySlug } from './problems';
 import { layers } from './services';
 import { offers } from './offers';
@@ -54,10 +54,15 @@ describe('faqs', () => {
 });
 
 describe('site', () => {
-  it('keeps the Bengaluru address and no LinkedIn', () => {
+  it('keeps the Bengaluru address and social profiles', () => {
     expect(site.locationLabel).toBe('LogicHuddle - Bengaluru');
     expect(site.address).toBe('JP Nagar 8th Phase, Bengaluru - 560076');
-    expect(site.linkedin).toBe('');
+    expect(site.linkedin).toBe('https://www.linkedin.com/company/logichuddle/');
+    expect(site.x).toBe('https://x.com/logichuddle');
+    expect(site.medium).toBe('https://medium.com/logichuddle');
+    expect(site.facebook).toBe('https://www.facebook.com/logichuddle');
+    expect(social.map((s) => s.label)).toEqual(['LinkedIn', 'X', 'Medium', 'Facebook']);
+    expect(sameAs).toEqual([site.linkedin, site.x, site.medium, site.facebook]);
   });
 });
 

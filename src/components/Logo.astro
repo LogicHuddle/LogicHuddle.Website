@@ -2,4 +2,19 @@
 interface Props { size?: number }
 const { size = 28 } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#F7931E"></circle><rect x="19" y="4" width="7" height="56" fill="#ffffff"></rect><rect x="38" y="4" width="7" height="56" fill="#ffffff"></rect><rect x="26" y="29" width="12" height="6" fill="#ffffff"></rect></svg>
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+  <circle cx="32" cy="32" r="32" fill="#ffffff"></circle>
+  <!-- Mark inset ~14% so the full LH sits inside the disc (app-icon proportions). -->
+  <g transform="translate(8.4 8.4) scale(0.47)">
+    <path fill="#F7931E" d="M14 12h16v76h-16ZM30 72h56v16h-56Z"></path>
+    <path fill="#121210" d="M36 12h15v54h-15ZM71 12h15v54h-15ZM51 31h20v15h-20Z"></path>
+  </g>
+</svg>
+<style>
+  .logo-mark {
+    display: block;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(18, 18, 16, 0.08);
+  }
+</style>

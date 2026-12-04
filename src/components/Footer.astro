@@ -1,6 +1,6 @@
 ---
 import Clock from './Clock.astro';
-import { site } from '../data/site';
+import { site, social } from '../data/site';
 import { problemBySlug, problems } from '../data/problems';
 
 const problemLinks = [
@@ -43,7 +43,14 @@ const studio = [
           <b>Write</b>
           <ul>
             <li><a href={site.mailto}>{site.email}</a></li>
-            {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          </ul>
+        </div>
+        <div>
+          <b>Social</b>
+          <ul>
+            {social.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener noreferrer me">{s.label}</a></li>
+            ))}
           </ul>
         </div>
       </div>
