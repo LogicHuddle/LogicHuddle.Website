@@ -5,12 +5,15 @@ import { site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isOn = (p: string) => path === p || path.startsWith(`${p}/`);
+const homeOn = path === '/';
 const plain = [
+  { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/how-we-work', label: 'How we work' },
   { href: '/about', label: 'About' },
 ];
 const problemsOn = isOn('/problems');
+const isLinkOn = (href: string) => (href === '/' ? homeOn : isOn(href));
 const groupOrder = ['The work', 'Systems', 'People', 'Getting started'];
 const problemGroups = groupOrder.map((name) => ({
   name,
@@ -31,8 +34,9 @@ const problemGroups = groupOrder.map((name) => ({
 </script>
 <header class="nav">
   <div class="w nav__row">
-    <a class="logo" href="/" aria-label="LogicHuddle, home"><Logo />LogicHuddle</a>
+    <a class="logo" href="/" aria-label="Logic Huddle, home"><Logo />Logic Huddle</a>
     <nav class="links" aria-label="Main">
+      <a class:list={[{ on: homeOn }]} href="/" aria-current={homeOn ? 'page' : undefined}>Home</a>
       <div class="pm" data-problems>
         <button
           class:list={['pm__btn', { on: problemsOn }]}
@@ -97,8 +101,8 @@ const problemGroups = groupOrder.map((name) => ({
           </aside>
         </div>
       </div>
-      {plain.map((l) => (
-        <a class:list={[{ on: isOn(l.href) }]} href={l.href} aria-current={isOn(l.href) ? 'page' : undefined}>{l.label}</a>
+      {plain.filter((l) => l.href !== '/').map((l) => (
+        <a class:list={[{ on: isLinkOn(l.href) }]} href={l.href} aria-current={isLinkOn(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
     <div class="nav__end">
@@ -116,7 +120,7 @@ const problemGroups = groupOrder.map((name) => ({
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
   <div class="menu__top">
-    <a class="logo" href="/" aria-label="LogicHuddle, home"><Logo size={22} />LogicHuddle</a>
+    <a class="logo" href="/" aria-label="Logic Huddle, home"><Logo size={22} />Logic Huddle</a>
     <div class="menu__tools">
       <button class="icon-btn theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
         <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -128,28 +132,14 @@ const problemGroups = groupOrder.map((name) => ({
     </div>
   </div>
   <nav class="menu__list" aria-label="Menu">
-    <div class="menu__row">
-      <button class="menu__h" type="button" aria-expanded="true" aria-controls="menu-problems" data-sub-toggle>
-        Problems
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
-      </button>
-      <div class="menu__sub" id="menu-problems">
-        {problemGroups.map((group) => (
-          <div class="menu__grp">
-            <p class="menu__grp-l">{group.name}</p>
-            {group.items.map((p) => (
-              <a href={p.href} data-menu-link>{p.title}</a>
-            ))}
-          </div>
-        ))}
-        <a class="menu__all" href="/problems" data-menu-link>See all {problems.length} problems →</a>
-      </div>
-    </div>
     {plain.map((l) => (
       <div class="menu__row">
-        <a class="menu__h" href={l.href} aria-current={isOn(l.href) ? 'page' : undefined} data-menu-link>{l.label}</a>
+        <a class="menu__h" href={l.href} aria-current={isLinkOn(l.href) ? 'page' : undefined} data-menu-link>{l.label}</a>
       </div>
     ))}
+    <div class="menu__row">
+      <a class="menu__h" href="/problems" aria-current={problemsOn ? 'page' : undefined} data-menu-link>Problems</a>
+    </div>
   </nav>
   <div class="menu__bot">
     <a class="cta cta--or" href="/contact" data-menu-link>Book a two-week start</a>

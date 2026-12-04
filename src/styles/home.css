@@ -53,6 +53,7 @@
 }
 .hc__mark svg {
   width: 100%; height: 100%; display: block; overflow: visible;
+  border-radius: 50%;
   filter: drop-shadow(0 24px 40px rgba(18,18,16,.14)) drop-shadow(0 2px 6px rgba(18,18,16,.08));
 }
 .hc__ring {
@@ -128,11 +129,11 @@
   display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
   text-align: left; gap: 26px; padding: 24px 20px 40px;
 }
-.hm h1 {
+.hm__title {
   margin: 0; font-size: clamp(32px, 9vw, 40px); line-height: 1; letter-spacing: -0.04em;
   font-weight: 600; text-wrap: balance; max-width: 18ch;
 }
-.hm h1 em { font-style: normal; color: var(--or-big); }
+.hm__title em { font-style: normal; color: var(--or-big); }
 .hm__sub { margin: 0; color: var(--mute); font-size: 17px; max-width: min(34ch, 100%); line-height: 1.45; }
 .hm__tag {
   font: 500 12px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.05em;

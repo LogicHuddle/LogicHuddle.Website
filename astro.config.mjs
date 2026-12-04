@@ -1,6 +1,25 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { copyFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Astro writes sitemap-index.xml; also publish /sitemap.xml for robots + Search Console. */
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const src = join(out, 'sitemap-0.xml');
+        if (existsSync(src)) copyFileSync(src, join(out, 'sitemap.xml'));
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: 'https://logichuddle.com',
+  integrations: [sitemap(), sitemapAlias()],
   build: { inlineStylesheets: 'auto' },
 });
