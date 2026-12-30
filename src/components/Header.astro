@@ -1,0 +1,60 @@
+---
+import LogoMark from './LogoMark.astro';
+import ProblemsPanel from './ProblemsPanel.astro';
+import { menu } from '../data/menu';
+import { products } from '../data/products';
+import { solutions, solutionUrl } from '../data/solutions';
+
+const here = Astro.url.pathname;
+const current = (href: string) => (here.startsWith(href) ? 'page' : undefined);
+const under: Record<string, { href: string; label: string }[]> = {
+  '/problems/': solutions.map((s) => ({ href: solutionUrl(s.slug), label: s.name })),
+  '/products/': products.map((p) => ({ href: p.href, label: p.name })),
+};
+---
+
+<header class:list={['nav', { solid: here !== '/' }]}>
+  <a class="logo" href="/">
+    <LogoMark />
+    LogicHuddle
+  </a>
+  <nav class="links" aria-label="Main">
+    {menu.map((m) => (
+      <Fragment>
+        <a href={m.href} aria-current={current(m.href)}>
+          {m.label}
+        </a>
+        {m.href === '/problems/' && <ProblemsPanel />}
+      </Fragment>
+    ))}
+  </nav>
+  <div class="r">
+    <a class="btn" href="/contact/">
+      Book<span class="lg"> a two-week start</span>
+    </a>
+    <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">
+      Menu
+    </button>
+  </div>
+</header>
+<nav id="menu" aria-label="Phone menu" hidden>
+  <ul>
+    {menu.map((m) => (
+      <li>
+        <a href={m.href}>{m.label}</a>
+        {under[m.href] && (
+          <ul>
+            {under[m.href].map((u) => (
+              <li>
+                <a href={u.href}>{u.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+    <li>
+      <a href="/contact/">Contact</a>
+    </li>
+  </ul>
+</nav>

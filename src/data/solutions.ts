@@ -1,0 +1,104 @@
+/** The five problems we solve, in the order they appear everywhere on the site. */
+export interface Solution {
+  /** Page address: /problems/<slug>/ */
+  slug: string;
+  /** What we call the fix. */
+  name: string;
+  /** The problem in a few words. */
+  problem: string;
+  /** The problem the way people say it at work. */
+  quote: string;
+  /** Heading and opening line of its page. */
+  headline: string;
+  text: string;
+  /** One line about the fix, for the home page. */
+  fix: string;
+  /** "Which one sounds like you?" on the home page. */
+  panel: { line: string; goesIn: string[]; result: string; note: string };
+}
+
+export const solutions: Solution[] = [
+  {
+    slug: 'company-brain',
+    name: 'Company Brain',
+    problem: 'Waiting for answers',
+    quote: "Who still hasn't paid us?",
+    headline: 'Stop waiting days for answers.',
+    text: 'Ask in plain words. It looks through your files, email and Tally, and shows you where it found the answer.',
+    fix: 'Finds the answer in your own files, and shows you where it was.',
+    panel: {
+      line: "Ask Company Brain like you'd ask a colleague.",
+      goesIn: ['Google Drive', 'Email', 'Tally', 'Meeting notes'],
+      result: 'One answer',
+      note: 'And where it was found',
+    },
+  },
+  {
+    slug: 'documents',
+    name: 'Document Operations',
+    problem: 'Typing all day',
+    quote: 'I spend my whole day typing invoices.',
+    headline: 'Stop typing bills by hand.',
+    text: 'It reads each bill, checks it against the order and enters it in Tally. You approve.',
+    fix: 'Reads every bill and types it in for you, once you say yes.',
+    panel: {
+      line: 'It reads the paper, so nobody has to type it.',
+      goesIn: ['Invoices', 'Purchase orders', 'Contracts', 'Customer forms'],
+      result: 'Entered in Tally',
+      note: 'Once you say yes',
+    },
+  },
+  {
+    slug: 'operations',
+    name: 'Agentic Workflows',
+    problem: 'Chasing people',
+    quote: "I'm always chasing someone.",
+    headline: 'Stop chasing people.',
+    text: 'AI helpers do the replies, reminders and reports that people wait on. A person still decides.',
+    fix: 'AI helpers do the routine steps. A person approves anything with money, customers or risk.',
+    panel: {
+      line: 'AI helpers do the steps people wait on.',
+      goesIn: ['Support replies', 'Sales follow-ups', 'Weekly reports', 'New orders'],
+      result: 'Done',
+      note: 'Or waiting for your yes',
+    },
+  },
+  {
+    slug: 'old-software',
+    name: 'Software Factory',
+    problem: 'Stuck on old software',
+    quote: 'Nobody wants to touch the old system.',
+    headline: 'Get off the old system safely.',
+    text: 'We move you to new software one part at a time. Your business keeps running the whole way.',
+    fix: 'Moves you to new software one part at a time, while your business keeps running.',
+    panel: {
+      line: 'We rebuild it piece by piece while you keep working.',
+      goesIn: ['Old desktop programs', 'Billing systems', 'Files sent overnight', 'Servers in the office'],
+      result: 'New software',
+      note: 'Every piece tested first',
+    },
+  },
+  {
+    slug: 'your-people',
+    name: 'AI Enablement',
+    problem: 'AI nobody uses',
+    quote: 'We pay for AI, but nobody really uses it.',
+    headline: 'Get your team using AI.',
+    text: 'We work inside your team, find where AI saves each person time, and stay until it sticks.',
+    fix: 'Teaches each person to use AI in their own job, so the tools get used.',
+    panel: {
+      line: 'We show each person how, on their own work.',
+      goesIn: ['Supplier emails', 'The weekly numbers', 'Notes after a call', 'Finding a document'],
+      result: 'A first draft',
+      note: 'Ready for them to check',
+    },
+  },
+];
+
+export const solutionUrl = (slug: string) => `/problems/${slug}/`;
+
+export function solutionBySlug(slug: string): Solution {
+  const found = solutions.find((s) => s.slug === slug);
+  if (!found) throw new Error(`No solution called "${slug}"`);
+  return found;
+}

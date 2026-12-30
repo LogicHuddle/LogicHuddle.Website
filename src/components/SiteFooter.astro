@@ -1,0 +1,86 @@
+---
+import { products } from '../data/products';
+import { site, social } from '../data/site';
+import { solutions, solutionUrl } from '../data/solutions';
+
+// About and Contact already show the hours, and Contact the address.
+const here = Astro.url.pathname;
+const showHours = here !== '/about/' && here !== '/contact/';
+const showAddress = here !== '/contact/';
+---
+
+<footer class="ft" data-g="dark">
+  <p class="ln1">
+    We agree the scope and the price on the call, then take one problem from first version to everyday use. If
+    it helps, a monthly plan keeps us with your team.
+  </p>
+  <div class="g">
+    <div class="t">
+      <b>Bengaluru time</b>
+      <time class="clk"></time>
+      {showHours && <p>Monday to Friday, 10 to 7</p>}
+    </div>
+    <div>
+      <b>What we solve</b>
+      <ul>
+        {solutions.map((s) => (
+          <li>
+            <a href={solutionUrl(s.slug)}>{s.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <b>Studio</b>
+      <ul>
+        <li>
+          <a href="/products/">Products</a>
+        </li>
+        {products.map((p) => (
+          <Fragment>
+            <li>
+              <a href={p.href}>{p.name}</a>
+            </li>
+            <li>
+              <a href={p.site}>{new URL(p.site).host}</a>
+            </li>
+          </Fragment>
+        ))}
+        <li>
+          <a href="/how-we-work/">How we work</a>
+        </li>
+        <li>
+          <a href="/about/">About</a>
+        </li>
+        <li>
+          <a href="/contact/">Contact</a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <b>Write</b>
+      <ul>
+        <li>
+          <a href={site.mailto}>{site.email}</a>
+        </li>
+      </ul>
+      {showAddress && (
+        <p>
+          {site.streetAddress}, {site.addressLocality} {site.postalCode}
+        </p>
+      )}
+    </div>
+    <div>
+      <b>Social</b>
+      <ul>
+        {social.map((s) => (
+          <li>
+            <a href={s.href}>{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {/* No space between the two words: the outline starts where the orange ends. */}
+  <p class="wm" aria-hidden="true"><span>Logic</span><span>Huddle</span></p>
+</footer>

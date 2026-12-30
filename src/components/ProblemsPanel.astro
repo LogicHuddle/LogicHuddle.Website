@@ -1,0 +1,52 @@
+---
+// Opens under "What we solve": the five problems in people's own words, and where to start.
+import { solutions, solutionUrl } from '../data/solutions';
+const here = Astro.url.pathname;
+---
+
+<button
+  class="pm-b"
+  type="button"
+  aria-expanded="false"
+  aria-controls="pm"
+  aria-label="Show the five problems"
+>
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    aria-hidden="true"
+  >
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+</button>
+<div class="pm" id="pm">
+  <div class="pm-in">
+    <div>
+      <div class="pm-h">
+        <b>Problems we solve</b>
+        <a href="/problems/">See them all</a>
+      </div>
+      <ul>
+        {solutions.map((s) => (
+          <li>
+            <a href={solutionUrl(s.slug)} aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}>
+              <b>"{s.quote}"</b>
+              <span>Our fix: {s.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <aside>
+      <b>Start with two weeks.</b>
+      <p>Week one we learn the problem. Week two we build one fix and put it live.</p>
+      <a class="btn" href="/contact/">
+        Book a two-week start
+      </a>
+    </aside>
+  </div>
+</div>

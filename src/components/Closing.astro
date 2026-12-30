@@ -1,0 +1,35 @@
+---
+// The orange block that ends a page. The default asks for a two-week start; a page can bring its own words.
+import { site } from '../data/site';
+interface Props {
+  title?: string;
+  text?: string;
+  problem?: string;
+}
+const {
+  title = "Tell us what's slowing you down.",
+  text = 'We reply within a day, and the first call is free.',
+  problem,
+} = Astro.props;
+---
+
+<section class="end" data-g="orange" data-rise>
+  <div class="ticks" aria-hidden="true"></div>
+  <i class="mk" aria-hidden="true"></i>
+  <h2>{title}</h2>
+  <div>
+    <p>{text}</p>
+    <p class="act">
+      <slot>
+        <a class="btn" href={problem ? `/contact/?problem=${problem}` : '/contact/'}>
+          Book a two-week start
+        </a>
+      </slot>
+    </p>
+    <p class="alt">
+      <slot name="alt">
+        Or write to <a href={site.mailto}>{site.email}</a>
+      </slot>
+    </p>
+  </div>
+</section>
