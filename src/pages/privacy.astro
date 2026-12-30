@@ -1,0 +1,63 @@
+---
+import { breadcrumbs, graph } from '../data/schema';
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+
+<Page
+  title="Privacy | LogicHuddle"
+  description="What logichuddle.com records when you visit or write to us, who handles it, and how to turn visit counting off."
+  jsonLd={graph(breadcrumbs(['Privacy', '/privacy/']))}
+>
+  <header class="ph" data-g="dark">
+    <h1>Privacy</h1>
+    <p>What this website records, and how to turn it off.</p>
+  </header>
+  <section class="sec lt" data-g="light">
+    <h2>What we record</h2>
+    <ul class="rows">
+      <li>
+        <h3>When you visit</h3>
+        <p>
+          We use Google Analytics to count visits. It records the pages you open, how long each part is on
+          screen, which contact buttons you press, how you found us, your device and browser, and roughly
+          where you are. We don't use it for ads.
+        </p>
+      </li>
+      <li>
+        <h3>When you write to us</h3>
+        <p>
+          The contact form sends us your answers and your email address. We use them to reply to you. They are
+          never sent to Google Analytics.
+        </p>
+      </li>
+      <li>
+        <h3>Cookies</h3>
+        <p>
+          Google Analytics saves cookies, small files in your browser that tell it you have been here before.
+          They last up to a year. In the EU, the UK, Switzerland, Norway, Iceland and Liechtenstein we ask you
+          first. Your browser also remembers the choice you make here.
+        </p>
+      </li>
+      <li>
+        <h3>Who else handles it</h3>
+        <p>
+          Google handles the visit counts, Cloudflare runs the website, and Resend delivers the contact form.
+          They may handle it outside your country.
+          <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec" data-g="dark">
+    <h2>Your choice</h2>
+    <p class="ld">
+      You can turn visit counting off on this browser at any time. To see or delete what you sent us, write to
+      <a href={site.mailto}>{site.email}</a>.
+    </p>
+    <div class="choice" hidden>
+      <p role="status"></p>
+      <button class="btn" type="button"></button>
+    </div>
+  </section>
+</Page>
