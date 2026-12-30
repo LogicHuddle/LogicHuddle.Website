@@ -186,7 +186,10 @@ function shared({ y, H, W, calm, small, moved, dirty }) {
   });
   if (g !== V.g) {
     V.g = g;
-    nav.style.background = G[g];
+    // frosted glass in the colour of the section; clear over the building, where nothing runs under it
+    const glass = g !== 'sand' && g !== 'none';
+    if (glass) nav.style.setProperty('--bar', G[g]);
+    nav.classList.toggle('glass', glass);
     nav.classList.toggle('inv', g === 'light' || g === 'orange' || g === 'sand');
     nav.classList.toggle('org', g === 'orange');
   }
