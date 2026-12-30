@@ -25,5 +25,6 @@ export default defineConfig({
     sitemap(),
     sitemapAlias(),
   ],
-  build: { inlineStylesheets: 'auto' },
+  // not the usual _astro: Cloudflare and some browsers saved "not found" for files at that address for a year
+  build: { inlineStylesheets: 'auto', assets: 'files' },
 });
