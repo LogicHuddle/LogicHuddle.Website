@@ -1,0 +1,196 @@
+---
+import Page from '../../layouts/Page.astro';
+import SolutionHero from '../../components/SolutionHero.astro';
+import { solutionBySlug } from '../../data/solutions';
+
+const solution = solutionBySlug('old-software');
+---
+
+<Page
+  title="Software Factory | LogicHuddle – AI studio in Bengaluru"
+  description="We move you to new software one part at a time. Your business keeps running the whole way."
+  problem={solution.slug}
+>
+  <SolutionHero solution={solution}>
+    <div class="part">
+      <div class="say">
+        <small>Your IT team</small>
+        <q>"Nobody wants to touch the old system."</q>
+        <p class="a">Everything depends on it, so it never gets fixed.</p>
+        <p class="b">
+          <strong>
+            <i>The fix:</i> Software Factory
+          </strong>
+          <em>Moves you to new software, one part at a time</em>
+        </p>
+      </div>
+      <div class="mess">
+        <div class="bub">
+          <small>IT</small>I have to type it into both systems.
+        </div>
+        <div class="bub">
+          <small>Operations</small>The person who built it left years ago.
+        </div>
+        <div class="bub">
+          <small>IT</small>Please don't restart it.
+        </div>
+      </div>
+      <div class="scr scr3">
+        <div class="pt mvr w0">
+          <s>One office computer</s>
+          <i class="arr"></i>
+          <b>Opens on any laptop or phone</b>
+        </div>
+        <div class="pt mvr w1">
+          <s>Typed into every system</s>
+          <i class="arr"></i>
+          <b>Type it once</b>
+        </div>
+        <div class="pt mvr w2">
+          <s>One server in a cupboard</s>
+          <i class="arr"></i>
+          <b>Safe in the cloud</b>
+        </div>
+        <div class="pt mvr w3">
+          <s>Afraid to change it</s>
+          <i class="arr"></i>
+          <b>Every change is tested first</b>
+        </div>
+      </div>
+    </div>
+  </SolutionHero>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>One part at a time</h2>
+    <p class="ld">
+      We move one part at a time, and your business keeps running. An example, part way through:
+    </p>
+    <ul class="pg" data-seq>
+      <li class="sq">
+        <h3>Billing</h3>
+        <div class="tk" aria-hidden="true">
+          <i style="--p:1"></i>
+        </div>
+        <div class="k" aria-hidden="true">
+          <span>New</span>
+          <span>Old</span>
+        </div>
+        <p>Moved. The team uses the new one.</p>
+      </li>
+      <li class="sq">
+        <h3>Stock</h3>
+        <div class="tk" aria-hidden="true">
+          <i style="--p:0.5"></i>
+        </div>
+        <div class="k" aria-hidden="true">
+          <span>New</span>
+          <span>Old</span>
+        </div>
+        <p>Being tested before anyone uses it.</p>
+      </li>
+      <li class="sq">
+        <h3>Reports</h3>
+        <div class="tk" aria-hidden="true">
+          <i style="--p:0.04"></i>
+        </div>
+        <div class="k" aria-hidden="true">
+          <span>New</span>
+          <span>Old</span>
+        </div>
+        <p>Next. Still on the old system, still working.</p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>How it works</h2>
+    <ol class="steps" style="--n:4" data-seq>
+      <li class="sq">
+        <h3>We learn the old system</h3>
+        <p>What it does, who uses it, and the data inside it.</p>
+      </li>
+      <li class="sq">
+        <h3>We pick one part</h3>
+        <p>The one that hurts most, and is safe to move first.</p>
+      </li>
+      <li class="sq">
+        <h3>We rebuild and test it</h3>
+        <p>AI does much of the writing. Each part is tested before anyone uses it.</p>
+      </li>
+      <li class="sq">
+        <h3>We switch it over</h3>
+        <p>Your team moves when it works. Then we start the next part.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sec sp lt" data-g="light" data-rise>
+    <div>
+      <h2>For a logistics company</h2>
+      <p class="ld">An example of what we would build. Not a client.</p>
+    </div>
+    <article class="case">
+      <div class="top">
+        <small>Logistics</small>
+        <em class="eg">Example</em>
+      </div>
+      <h3>"I type the same shipment into three systems."</h3>
+      <p class="now">
+        <b>Today</b>The old system doesn't talk to the new ones, so people copy from one to the next.
+      </p>
+      <div class="fx">
+        <p class="bd">What we would build</p>
+        <dl class="kv">
+          <div>
+            <dt>You type it</dt>
+            <dd>Once, on one screen</dd>
+          </div>
+          <div>
+            <dt>It goes to</dt>
+            <dd>The old system, the tracker and accounts</dd>
+          </div>
+          <div>
+            <dt>Later</dt>
+            <dd>The old system is moved, and nobody has to retype a thing</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>Your first two weeks</h2>
+    <div class="wks">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="ticks" aria-hidden="true"></div>
+      <i class="mk" aria-hidden="true"></i>
+      <div class="wk">
+        <h3>Week one</h3>
+        <p>We learn the system, the people who use it, and the data inside it.</p>
+      </div>
+      <div class="wk">
+        <h3>Week two</h3>
+        <p>We rebuild one small part and put it live.</p>
+      </div>
+    </div>
+    <a class="lnk" href="/how-we-work/">
+      How we work, and what happens after
+    </a>
+  </section>
+  <section class="sec ask lt" data-g="light" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>Do we have to stop work?</summary>
+        <p>No. We move one part at a time, and your business keeps running the whole way.</p>
+      </details>
+      <details>
+        <summary>We already have engineers. Can you work with them?</summary>
+        <p>Yes. Your engineers keep building, and we add our tools and process to theirs.</p>
+      </details>
+      <details>
+        <summary>What do the first two weeks cost?</summary>
+        <p>A fixed price, agreed before we start. If it doesn't help, you don't continue.</p>
+      </details>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

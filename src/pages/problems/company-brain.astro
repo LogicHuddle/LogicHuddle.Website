@@ -1,0 +1,174 @@
+---
+import Page from '../../layouts/Page.astro';
+import SolutionHero from '../../components/SolutionHero.astro';
+import { solutionBySlug } from '../../data/solutions';
+
+const solution = solutionBySlug('company-brain');
+---
+
+<Page
+  title="Company Brain | LogicHuddle – AI studio in Bengaluru"
+  description="Ask in plain words. It looks through your files, email and Tally, and shows you where it found the answer."
+  problem={solution.slug}
+>
+  <SolutionHero solution={solution}>
+    <div class="part">
+      <div class="say">
+        <small>You, on Monday</small>
+        <q>"Who still hasn't paid us?"</q>
+        <p class="a">You ask on Monday. You hear back on Thursday.</p>
+        <p class="b">
+          <strong>
+            <i>The fix:</i> Company Brain
+          </strong>
+          <em>Finds the answer in your own files</em>
+        </p>
+      </div>
+      <div class="mess">
+        <div class="bub">
+          <small>Accounts, Monday</small>Let me check and get back to you.
+        </div>
+        <div class="bub">
+          <small>Sales, Tuesday</small>I think they paid? Ask accounts.
+        </div>
+        <div class="bub">
+          <small>Accounts, Thursday</small>My sheet is from last week. Updating it now.
+        </div>
+      </div>
+      <div class="scr scr0">
+        <div class="pt ans">
+          <span>3 customers owe you</span>
+          <b>₹84,500</b>
+        </div>
+        <div class="pt card r0">
+          <b>Mehta Traders</b>
+          <b>₹42,000</b>
+          <span>Due last week. Found in Tally</span>
+        </div>
+        <div class="pt card r1">
+          <b>Coastal Foods</b>
+          <b>₹28,500</b>
+          <span>Promised Friday. Found in email</span>
+        </div>
+        <div class="pt card r2">
+          <b>Blue Leaf Cafe</b>
+          <b>₹14,000</b>
+          <span>Wants a new bill. Found in call notes</span>
+        </div>
+      </div>
+    </div>
+  </SolutionHero>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>How it works</h2>
+    <p class="ld">One place to ask.</p>
+    <ol class="steps" style="--n:3" data-seq>
+      <li class="sq">
+        <h3>Connect your files</h3>
+        <p>
+          Drive, email, Tally, your CRM and meeting notes. We start with the two that hold the most answers.
+        </p>
+      </li>
+      <li class="sq">
+        <h3>It reads them</h3>
+        <p>Every document is read, and kept up to date as files change.</p>
+      </li>
+      <li class="sq">
+        <h3>You ask</h3>
+        <p>On the web, in Slack or in Teams. Each answer links back to the page it came from.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Nobody sees what they shouldn't</h2>
+    <p class="ld">
+      Two people ask the same question. Each gets only what they could already open. An example:
+    </p>
+    <div class="duo">
+      <div>
+        <small>The head of HR asks</small>
+        <p class="q">"What did we agree on salaries for this year?"</p>
+        <p class="r">Here it is, from the salary sheet.</p>
+      </div>
+      <div>
+        <small>Someone in sales asks</small>
+        <p class="q">"What did we agree on salaries for this year?"</p>
+        <p class="r no">You don't have access to that file.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec sp" data-g="dark" data-rise>
+    <div>
+      <h2>For a building manager</h2>
+      <p class="ld">An example of what we would build. Not a client.</p>
+    </div>
+    <article class="case">
+      <div class="top">
+        <small>Buildings</small>
+        <em class="eg">Example</em>
+      </div>
+      <h3>"I check six systems to answer one question."</h3>
+      <p class="now">
+        <b>Today</b>Maintenance, bookings and energy each sit in a different tool.
+      </p>
+      <div class="fx">
+        <p class="bd">What we would build</p>
+        <dl class="kv">
+          <div>
+            <dt>You ask</dt>
+            <dd>"Which lifts are due a service this month?"</dd>
+          </div>
+          <div>
+            <dt>You get</dt>
+            <dd>Lift 2 and Lift 5</dd>
+          </div>
+          <div>
+            <dt>Found in</dt>
+            <dd>The maintenance log and the service contract</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Your first two weeks</h2>
+    <div class="wks">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="ticks" aria-hidden="true"></div>
+      <i class="mk" aria-hidden="true"></i>
+      <div class="wk">
+        <h3>Week one</h3>
+        <p>We list the questions your leaders ask, and which documents hold the answers.</p>
+      </div>
+      <div class="wk">
+        <h3>Week two</h3>
+        <p>We connect those sources and put a small set of answers live.</p>
+      </div>
+    </div>
+    <a class="lnk" href="/how-we-work/">
+      How we work, and what happens after
+    </a>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>How long until everyone can use it?</summary>
+        <p>
+          The first answers are live in week two. A full rollout across teams usually takes four to eight
+          weeks.
+        </p>
+      </details>
+      <details>
+        <summary>Where does it run?</summary>
+        <p>In your own cloud account, or we can host it for you. Your data is never used to train models.</p>
+      </details>
+      <details>
+        <summary>What do the first two weeks cost?</summary>
+        <p>A fixed price, agreed before we start. If it doesn't help, you don't continue.</p>
+      </details>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

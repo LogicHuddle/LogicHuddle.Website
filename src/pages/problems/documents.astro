@@ -1,0 +1,196 @@
+---
+import Page from '../../layouts/Page.astro';
+import SolutionHero from '../../components/SolutionHero.astro';
+import { solutionBySlug } from '../../data/solutions';
+
+const solution = solutionBySlug('documents');
+---
+
+<Page
+  title="Document Operations | LogicHuddle – AI studio in Bengaluru"
+  description="It reads each bill, checks it against the order and enters it in Tally. You approve."
+  problem={solution.slug}
+>
+  <SolutionHero solution={solution}>
+    <div class="part">
+      <div class="say">
+        <small>Your accounts team</small>
+        <q>"I spend my whole day typing invoices."</q>
+        <p class="a">Every bill is opened, read and typed in by a person.</p>
+        <p class="b">
+          <strong>
+            <i>The fix:</i> Document Operations
+          </strong>
+          <em>Reads every bill and types it in for you</em>
+        </p>
+      </div>
+      <div class="mess">
+        <div class="bub">
+          <small>Accounts</small>Is that a 1 or a 7?
+        </div>
+        <div class="bub">
+          <small>Accounts</small>Which order is this bill for?
+        </div>
+        <div class="bub">
+          <small>Accounts</small>There's a whole pile more in my inbox.
+        </div>
+      </div>
+      <div class="scr scr1">
+        <div class="pt paper">
+          <small>The bill</small>
+          <p>
+            From <mark>Northline Freight</mark>
+          </p>
+          <p>
+            Amount <mark>₹57,230</mark>
+          </p>
+          <p>
+            For order <mark>PO-7781</mark>
+          </p>
+        </div>
+        <div class="pt row w0">
+          <b>Northline Freight</b>
+          <span class="l">₹57,230</span>
+          <em class="chip">Entered</em>
+        </div>
+        <div class="pt row w1">
+          <b>Shree Packaging</b>
+          <span class="l">₹18,400</span>
+          <em class="chip">Entered</em>
+        </div>
+        <div class="pt row w2">
+          <b>Apex Tools</b>
+          <span class="l">₹9,120</span>
+          <em class="chip ck">Check</em>
+        </div>
+        <div class="pt foot">
+          <b class="ok">Approve 2</b>
+          <span>Nothing is paid until a person says yes.</span>
+        </div>
+      </div>
+    </div>
+  </SolutionHero>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>How it works</h2>
+    <p class="ld">The bill goes in. The entry comes out. You say yes.</p>
+    <ol class="steps" style="--n:4" data-seq>
+      <li class="sq">
+        <h3>It reads the bill</h3>
+        <p>It finds who sent it, how much, and which order it is for.</p>
+      </li>
+      <li class="sq">
+        <h3>It checks</h3>
+        <p>The bill is matched to the order.</p>
+      </li>
+      <li class="sq">
+        <h3>It enters it</h3>
+        <p>What matches is posted to Tally. What does not is put aside for a person.</p>
+      </li>
+      <li class="sq">
+        <h3>You approve</h3>
+        <p>Nothing is paid until someone in your team says yes.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>What it can take off your desk</h2>
+    <p class="ld">Start with one kind of paper. Add the next when it works.</p>
+    <ul class="rows">
+      <li>
+        <h3>Supplier invoices</h3>
+        <p>Read, matched to the order and posted to Tally</p>
+      </li>
+      <li>
+        <h3>Purchase orders</h3>
+        <p>Entered as they arrive, and ready to match</p>
+      </li>
+      <li>
+        <h3>Contracts</h3>
+        <p>Read and handled for you</p>
+      </li>
+      <li>
+        <h3>Customer forms</h3>
+        <p>Read and entered for you</p>
+      </li>
+      <li>
+        <h3>Payments</h3>
+        <p>Matched to the bills they belong to</p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec sp" data-g="dark" data-rise>
+    <div>
+      <h2>For a freight team</h2>
+      <p class="ld">An example of what we would build. Not a client.</p>
+    </div>
+    <article class="case">
+      <div class="top">
+        <small>Freight bills</small>
+        <em class="eg">Example</em>
+      </div>
+      <h3>"Did they charge us the rate we agreed?"</h3>
+      <p class="now">
+        <b>Today</b>Someone opens each invoice and checks it against the rate sheet by hand.
+      </p>
+      <div class="fx">
+        <p class="bd">What we would build</p>
+        <dl class="kv">
+          <div>
+            <dt>Rate you agreed</dt>
+            <dd>₹18 a kilo</dd>
+          </div>
+          <div>
+            <dt>Rate on the bill</dt>
+            <dd>₹21 a kilo</dd>
+          </div>
+          <div>
+            <dt>What happens</dt>
+            <dd>The bill is held, with a note to the carrier ready for you to send</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Your first two weeks</h2>
+    <div class="wks">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="ticks" aria-hidden="true"></div>
+      <i class="mk" aria-hidden="true"></i>
+      <div class="wk">
+        <h3>Week one</h3>
+        <p>We sit with the person who types the bills and learn what they check, and why.</p>
+      </div>
+      <div class="wk">
+        <h3>Week two</h3>
+        <p>We put one kind of bill live, on your own documents.</p>
+      </div>
+    </div>
+    <a class="lnk" href="/how-we-work/">
+      How we work, and what happens after
+    </a>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>What if it reads something wrong?</summary>
+        <p>
+          It is tested on your own bills before it goes live. Anything it is unsure about goes to a person,
+          and we keep testing after launch.
+        </p>
+      </details>
+      <details>
+        <summary>What happens to our data?</summary>
+        <p>We work inside your accounts with the access you give us. Nothing is used to train models.</p>
+      </details>
+      <details>
+        <summary>What do the first two weeks cost?</summary>
+        <p>A fixed price, agreed before we start. If it doesn't help, you don't continue.</p>
+      </details>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

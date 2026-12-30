@@ -20,6 +20,14 @@ function sitemapAlias() {
 
 export default defineConfig({
   site: 'https://logichuddle.com',
-  integrations: [sitemap(), sitemapAlias()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        item.lastmod = new Date();
+        return item;
+      },
+    }),
+    sitemapAlias(),
+  ],
   build: { inlineStylesheets: 'auto' },
 });

@@ -1,0 +1,208 @@
+---
+import Page from '../../layouts/Page.astro';
+import Closing from '../../components/Closing.astro';
+---
+
+<Page
+  title="Tailor | Websites made for one business at a time"
+  description="Give Tailor a name, a link or an idea. It designs and builds an animated one-page website. Free and open source."
+>
+  <section class="th" data-g="dark">
+    <div>
+      <h1>Give it a name. Get a website.</h1>
+      <p>
+        Tailor designs and builds an animated one-page website for one business, with no template. It is free
+        and open source, and works inside Claude Code. The clinic here is invented.
+      </p>
+      <a class="btn" href="#install">
+        Install Tailor
+      </a>
+      <p class="alt2">
+        <a href="https://madewithtailor.com/">
+          Visit madewithtailor.com
+          <svg
+            class="out"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M2 10L10 2M4 2h6v6" />
+          </svg>
+        </a>
+      </p>
+      <p class="alt2">
+        <a href="https://github.com/LogicHuddle/tailor">See the code on GitHub</a>
+      </p>
+    </div>
+    <div class="pic">
+      <code>/tailor:design a clinic for musicians</code>
+      <img
+        src="/img/t-clinic.webp"
+        width="1304"
+        height="815"
+        alt="The page Tailor made: Bring your instrument. We'll watch you play."
+      />
+    </div>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Every one is different</h2>
+    <p class="ld">
+      Tailor looks for something only that business could show, then builds the animation around it. Open one
+      to see it move. These businesses are invented.
+    </p>
+    <div class="gal">
+      <figure>
+        <a href="https://madewithtailor.com/demos/night-kitchen/tailor/">
+          <img
+            src="/img/t-night-kitchen.webp"
+            width="1304"
+            height="815"
+            alt="A night kitchen, a page made with Tailor"
+          />
+        </a>
+        <figcaption>
+          <b>A night kitchen.</b> The plate is a clock, and dinner turns into breakfast.
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="https://madewithtailor.com/demos/repair-school/tailor/">
+          <img
+            src="/img/t-repair-school.webp"
+            width="1304"
+            height="815"
+            alt="A repair school, a page made with Tailor"
+          />
+        </a>
+        <figcaption>
+          <b>A repair school.</b> The toaster comes apart, gets fixed and makes toast.
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="https://madewithtailor.com/demos/seed-library/tailor/">
+          <img
+            src="/img/t-seed-library.webp"
+            width="1304"
+            height="815"
+            alt="A free seed library, a page made with Tailor"
+          />
+        </a>
+        <figcaption>
+          <b>A free seed library.</b> Beans leave the pocket, and new ones come back.
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="https://madewithtailor.com/demos/tide-clock/tailor/">
+          <img
+            src="/img/t-tide-clock.webp"
+            width="1304"
+            height="815"
+            alt="A clock that shows the tide, a page made with Tailor"
+          />
+        </a>
+        <figcaption>
+          <b>A clock that shows the tide.</b> The boat settles on the mud as the hand turns.
+        </figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:32px">
+      <a class="btn" href="https://madewithtailor.com/">
+        See all 60 at madewithtailor.com
+        <svg
+          class="out"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M2 10L10 2M4 2h6v6" />
+        </svg>
+      </a>
+    </p>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>How it works</h2>
+    <ol class="steps" style="--n:4" data-seq>
+      <li class="sq">
+        <h3>Tell it who it is for</h3>
+        <p>A name, a link to a current site, or just an idea.</p>
+      </li>
+      <li class="sq">
+        <h3>Get a first design</h3>
+        <p>In about 20 minutes, with its motion. It asks you nothing.</p>
+      </li>
+      <li class="sq">
+        <h3>Finish it</h3>
+        <p>Tailor keeps the design you like, then checks and polishes it. This takes about two hours.</p>
+      </li>
+      <li class="sq">
+        <h3>Take it with you</h3>
+        <p>Export it as Astro, Next.js, or plain HTML you can host anywhere.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sec lt" data-g="light" data-rise id="install">
+    <h2>Install Tailor</h2>
+    <p class="ld">
+      You need Claude Code, Node 22 or newer, and Chrome, Edge, Brave or Chromium. Run these two lines, then
+      restart Claude Code.
+    </p>
+    <div style="margin-top:32px">
+      <div class="cmd">
+        <code>claude plugin marketplace add LogicHuddle/tailor</code>
+        <button class="copy-c" type="button">
+          Copy
+        </button>
+      </div>
+      <div class="cmd">
+        <code>claude plugin install tailor@logichuddle</code>
+        <button class="copy-c" type="button">
+          Copy
+        </button>
+      </div>
+    </div>
+    <p class="ld" style="margin-top:32px;color:#55544e">
+      Then make your first page:
+    </p>
+    <div class="cmd">
+      <code>/tailor:design a neighbourhood bakery</code>
+      <button class="copy-c" type="button">
+        Copy
+      </button>
+    </div>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>Does it make things up?</summary>
+        <p>No invented numbers, reviews or people. Missing facts are left out or marked.</p>
+      </details>
+      <details>
+        <summary>Will my site look like the others?</summary>
+        <p>
+          No templates are used, and Tailor keeps track of the styles it has used so it does not repeat them
+          too often.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <Closing slot="closing" title="Make your first page." text="Free and open source. You need Claude Code.">
+    <a class="btn" href="#install">
+      Install Tailor
+    </a>
+    <Fragment slot="alt">
+      On a phone? <a href="https://madewithtailor.com/">See all 60 sites at madewithtailor.com</a>
+    </Fragment>
+  </Closing>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

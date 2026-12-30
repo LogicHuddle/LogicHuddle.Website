@@ -1,0 +1,152 @@
+---
+import Page from '../../layouts/Page.astro';
+import SolutionHero from '../../components/SolutionHero.astro';
+import { solutionBySlug } from '../../data/solutions';
+
+const solution = solutionBySlug('your-people');
+---
+
+<Page
+  title="AI Enablement | LogicHuddle – AI studio in Bengaluru"
+  description="We work inside your team, find where AI saves each person time, and stay until it sticks."
+  problem={solution.slug}
+>
+  <SolutionHero solution={solution}>
+    <div class="part">
+      <div class="say">
+        <small>You, after buying the tools</small>
+        <q>"We pay for AI, but nobody really uses it."</q>
+        <p class="a">Everyone has a login. The work looks the same.</p>
+        <p class="b">
+          <strong>
+            <i>The fix:</i> AI Enablement
+          </strong>
+          <em>Teaches each person to use AI in their own job</em>
+        </p>
+      </div>
+      <div class="mess">
+        <div class="bub">
+          <small>Sales</small>I tried it once.
+        </div>
+        <div class="bub">
+          <small>HR</small>I don't know what to ask it.
+        </div>
+        <div class="bub">
+          <small>Accounts</small>It's quicker to do it myself.
+        </div>
+      </div>
+      <div class="scr scr2">
+        <div class="pt row w0">
+          <b>A supplier writes in</b>
+          <span class="l">"Can you confirm the delivery date?"</span>
+          <em class="chip">New</em>
+        </div>
+        <div class="pt row w1">
+          <b>AI writes the reply</b>
+          <span class="l">From the order and past emails</span>
+          <em class="chip">Draft</em>
+        </div>
+        <div class="pt row w2">
+          <b>You change one line</b>
+          <span class="l">So it sounds like you</span>
+          <em class="chip ck">Check</em>
+        </div>
+        <div class="pt row w3">
+          <b>You press send</b>
+          <span class="l">It never sends by itself</span>
+          <em class="chip">Sent</em>
+        </div>
+      </div>
+    </div>
+  </SolutionHero>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>What changes in a normal day</h2>
+    <p class="ld">
+      We start with what each person already does, so it is not one more tool to learn. An example:
+    </p>
+    <ul class="rows">
+      <li>
+        <h3>Replying to a supplier</h3>
+        <p>The draft is ready when they open the email</p>
+        <em class="chip ck">Check</em>
+      </li>
+      <li>
+        <h3>The weekly numbers</h3>
+        <p>Already pulled together</p>
+        <em class="chip">Done</em>
+      </li>
+      <li>
+        <h3>After a client call</h3>
+        <p>Notes and tasks sent</p>
+        <em class="chip">Done</em>
+      </li>
+      <li>
+        <h3>Finding a document</h3>
+        <p>Ask for it in plain words</p>
+        <em class="chip">Found</em>
+      </li>
+    </ul>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>What we do with your team</h2>
+    <ol class="steps" style="--n:4" data-seq>
+      <li class="sq">
+        <h3>Sit with them</h3>
+        <p>We watch the work and find where time goes.</p>
+      </li>
+      <li class="sq">
+        <h3>Set it up</h3>
+        <p>Helpers for repeat tasks, and ready-made prompts for the jobs each team repeats.</p>
+      </li>
+      <li class="sq">
+        <h3>Train on real work</h3>
+        <p>Not a slide show. People learn on what they were going to do anyway.</p>
+      </li>
+      <li class="sq">
+        <h3>Leave someone in charge</h3>
+        <p>One person in every team who knows it well, with simple guides to point to.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Your first two weeks</h2>
+    <div class="wks">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="ticks" aria-hidden="true"></div>
+      <i class="mk" aria-hidden="true"></i>
+      <div class="wk">
+        <h3>Week one</h3>
+        <p>We learn how one team works and what slows them down.</p>
+      </div>
+      <div class="wk">
+        <h3>Week two</h3>
+        <p>We put one helper into their day, and train them on it.</p>
+      </div>
+    </div>
+    <a class="lnk" href="/how-we-work/">
+      How we work, and what happens after
+    </a>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>We already pay for AI tools. Do we need new ones?</summary>
+        <p>Not always. We begin with the work, then pick the tool.</p>
+      </details>
+      <details>
+        <summary>Is this about replacing people?</summary>
+        <p>
+          No. AI does the routine work. Your team makes the calls that matter, and gets time back for them.
+        </p>
+      </details>
+      <details>
+        <summary>What do the first two weeks cost?</summary>
+        <p>A fixed price, agreed before we start. If it doesn't help, you don't continue.</p>
+      </details>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

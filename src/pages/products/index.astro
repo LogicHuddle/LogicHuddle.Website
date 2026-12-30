@@ -1,0 +1,53 @@
+---
+import Page from '../../layouts/Page.astro';
+import Closing from '../../components/Closing.astro';
+import OutArrow from '../../components/OutArrow.astro';
+import { products } from '../../data/products';
+---
+
+<Page
+  title="Products | LogicHuddle – AI studio in Bengaluru"
+  description="Tools made by LogicHuddle that you can use yourself."
+>
+  <header class="ph" data-g="dark" style="padding-bottom:0">
+    <h1>Products you can use yourself</h1>
+    <p>What we solve is work we do with you. These are tools you run on your own.</p>
+  </header>
+  <section class="sec" data-g="dark" style="padding-top:0">
+    {products.map((p) => (
+      <article class="prod">
+        <div>
+          <h2>{p.name}</h2>
+          <p class="pl">{p.line}</p>
+          <p>{p.text}</p>
+          <a class="btn" href={p.href}>
+            See {p.name}
+          </a>
+          <p class="alt2">
+            <a href={p.site}>
+              Visit {new URL(p.site).host}
+              <OutArrow />
+            </a>
+          </p>
+        </div>
+        <img src={p.image} width="1304" height="815" alt={p.alt} />
+      </article>
+    ))}
+  </section>
+
+  <Closing
+    slot="closing"
+    title="More are coming in the next few months."
+    text="Want to hear when they are out? This opens an email to us."
+  >
+    <a class="btn" href="mailto:hello@logichuddle.com?subject=Tell%20me%20about%20new%20products">
+      Email me when they are out
+    </a>
+    <Fragment slot="alt">
+      Have a problem at work instead? <a href="/problems/">See what we solve</a>
+    </Fragment>
+  </Closing>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

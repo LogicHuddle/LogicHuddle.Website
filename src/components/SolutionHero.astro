@@ -1,0 +1,39 @@
+---
+// Top of a solution page: the promise, and a window that plays today and then the fix.
+import ProblemRuler from './ProblemRuler.astro';
+import type { Solution } from '../data/solutions';
+interface Props {
+  solution: Solution;
+}
+const { solution } = Astro.props;
+---
+
+<section class="sh" data-g="dark">
+  <div class="in">
+    <div>
+      <h1>{solution.headline}</h1>
+      <p class="pr">
+        Our fix: <b>{solution.name}</b>
+      </p>
+      <p class="tx">{solution.text}</p>
+      <a class="btn" href={`/contact/?problem=${solution.slug}`}>
+        Book a two-week start
+      </a>
+    </div>
+    <div class="win solo" aria-label={`${solution.problem}, today and after the fix`}>
+      <div class="bar">
+        <div class="sw2" role="group" aria-label="Show">
+          <button type="button" aria-pressed="true">
+            Today
+          </button>
+          <button type="button" aria-pressed="false">
+            After the fix
+          </button>
+        </div>
+        <small>Example</small>
+      </div>
+      <slot />
+    </div>
+  </div>
+  <ProblemRuler />
+</section>

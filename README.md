@@ -10,7 +10,15 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
 ```
 
-Content lives in `src/data/`. Shared styles are in `src/styles/global.css` (page and home styles are in `home.css` and `page.css`), with light and dark themes set by `data-theme` on `<html>`.
+## Where things are
+
+- `src/data/` holds the words used in more than one place: the five problems (`solutions.ts`), products, the menu and the contact details. Add a product to `products.ts` and it appears in the menu, the footer and on the Products page.
+- `src/layouts/Page.astro` is the frame of every page: menu, closing block and footer.
+- `src/components/home/` holds the home page sections. The building in the hero is drawn by `src/scripts/building.js`.
+- `src/scripts/motion.js` runs the one animation loop that every page shares.
+- `src/styles/site.css` styles every page, and `building.css` the home hero.
+- `worker/` runs on Cloudflare: it serves the pages and sends the Contact form. It needs a key: see `docs/deploy.md`. The answers people tap are in `src/data/enquiry.ts`.
+- `public/_redirects` sends old addresses to their new pages (Cloudflare).
 
 ## Deploy
 

@@ -1,0 +1,23 @@
+---
+// The orange ruler that links the five problems.
+import { solutions, solutionUrl } from '../data/solutions';
+interface Props {
+  quotes?: boolean;
+}
+const { quotes = false } = Astro.props;
+const here = Astro.url.pathname;
+---
+
+<nav class:list={['rl', { q: quotes }]} aria-label="The five problems">
+  <div class="ticks" aria-hidden="true"></div>
+  <ul>
+    {solutions.map((s) => (
+      <li>
+        <a href={solutionUrl(s.slug)} aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}>
+          <b>{quotes ? `"${s.quote}"` : s.problem}</b>
+          <span>Our fix: {s.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

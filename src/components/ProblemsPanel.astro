@@ -1,0 +1,50 @@
+---
+// Opens under "What we solve": the five problems in people's own words, one floor of the building each.
+import FloorMark from './FloorMark.astro';
+import { solutions, solutionUrl } from '../data/solutions';
+const here = Astro.url.pathname;
+---
+
+<button
+  class="pm-b"
+  type="button"
+  aria-expanded="false"
+  aria-controls="pm"
+  aria-label="Show the five problems"
+>
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    aria-hidden="true"
+  >
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+</button>
+<div class="pm" id="pm">
+  <div class="pm-in">
+    <ul>
+      {solutions.map((s, i) => (
+        <li>
+          <a
+            class="mrow"
+            href={solutionUrl(s.slug)}
+            aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}
+          >
+            <FloorMark floor={i} />
+            <span>
+              <b>"{s.quote}"</b>
+              <small>Our fix: {s.name}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="pm-all" href="/problems/">
+      See all five side by side
+    </a>
+  </div>
+</div>

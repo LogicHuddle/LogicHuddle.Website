@@ -1,0 +1,212 @@
+---
+import Page from '../../layouts/Page.astro';
+import SolutionHero from '../../components/SolutionHero.astro';
+import { solutionBySlug } from '../../data/solutions';
+
+const solution = solutionBySlug('operations');
+---
+
+<Page
+  title="Agentic Workflows | LogicHuddle – AI studio in Bengaluru"
+  description="AI helpers do the replies, reminders and reports that people wait on. A person still decides."
+  problem={solution.slug}
+>
+  <SolutionHero solution={solution}>
+    <div class="part">
+      <div class="say">
+        <small>Your operations team</small>
+        <q>"I'm always chasing someone."</q>
+        <p class="a">The work is quick. The waiting in between is not.</p>
+        <p class="b">
+          <strong>
+            <i>The fix:</i> Agentic Workflows
+          </strong>
+          <em>AI helpers do the routine steps for you</em>
+        </p>
+      </div>
+      <div class="mess">
+        <div class="bub">
+          <small>Sales</small>Has the order gone out yet?
+        </div>
+        <div class="bub">
+          <small>Stores</small>Waiting for accounts to approve it.
+        </div>
+        <div class="bub">
+          <small>Accounts</small>Nobody told me it was waiting.
+        </div>
+      </div>
+      <div class="scr scr2">
+        <div class="pt row w0">
+          <b>Customer asks a question</b>
+          <span class="l">Answered on WhatsApp</span>
+          <em class="chip">Done</em>
+        </div>
+        <div class="pt row w1">
+          <b>New enquiry comes in</b>
+          <span class="l">Reply written, ready for you to send</span>
+          <em class="chip ck">Check</em>
+        </div>
+        <div class="pt row w2">
+          <b>Weekly sales report</b>
+          <span class="l">Sent Monday, 8:00 AM</span>
+          <em class="chip">Done</em>
+        </div>
+        <div class="pt row w3">
+          <b>Order needs a yes</b>
+          <span class="l">You get one message to approve</span>
+          <em class="chip ck">Approve</em>
+        </div>
+        <div class="pt row w4">
+          <b>New person joins</b>
+          <span class="l">Forms and first-day plan sent</span>
+          <em class="chip">Done</em>
+        </div>
+      </div>
+    </div>
+  </SolutionHero>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>See an order move</h2>
+    <p class="ld">Work stalls between teams. This is where the helpers step in. An example:</p>
+    <ol class="flow" data-seq>
+      <li class="sq">
+        <b>Order comes in</b>
+        <span>
+          <i class="was">Sits in an inbox</i>
+          <i class="is">Picked up</i>
+        </span>
+      </li>
+      <li class="sq">
+        <b>Check stock</b>
+        <span>
+          <i class="was">Waits for a call back</i>
+          <i class="is">Checked</i>
+        </span>
+      </li>
+      <li class="sq">
+        <b>Approve</b>
+        <span>
+          <i class="was">Nobody was told</i>
+          <i class="is">You get one message</i>
+        </span>
+      </li>
+      <li class="sq">
+        <b>Send the bill</b>
+        <span>
+          <i class="was">Waits for accounts</i>
+          <i class="is">Written, ready for your yes</i>
+        </span>
+      </li>
+      <li class="sq">
+        <b>Dispatch</b>
+        <span>
+          <i class="was">Has it gone yet?</i>
+          <i class="is">Everyone can see it</i>
+        </span>
+      </li>
+    </ol>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>Good places to start</h2>
+    <p class="ld">Pick the one your team complains about most. These are examples.</p>
+    <ul class="rows">
+      <li>
+        <h3>"Support answers the same questions all day."</h3>
+        <p>Common questions are answered on WhatsApp or email. The hard ones go to a person.</p>
+      </li>
+      <li>
+        <h3>"Leads go cold because follow-ups slip."</h3>
+        <p>The follow-up is written for you. You check it and send it.</p>
+      </li>
+      <li>
+        <h3>"We build the same report by hand every week."</h3>
+        <p>It is put together and sent on Monday morning.</p>
+      </li>
+      <li>
+        <h3>"Orders get stuck between teams."</h3>
+        <p>When accounts say yes, the stores team is told straight away.</p>
+      </li>
+      <li>
+        <h3>"New people need forms and a first-day plan."</h3>
+        <p>Both are sent, without anyone chasing.</p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec sp lt" data-g="light" data-rise>
+    <div>
+      <h2>For a trucking company</h2>
+      <p class="ld">An example of what we would build. Not a client.</p>
+    </div>
+    <article class="case">
+      <div class="top">
+        <small>Trucking</small>
+        <em class="eg">Example</em>
+      </div>
+      <h3>"Our truck waited half the day, and nobody paid for it."</h3>
+      <p class="now">
+        <b>Today</b>Dispatchers collect the times and chase the claim themselves.
+      </p>
+      <div class="fx">
+        <p class="bd">What we would build</p>
+        <dl class="kv">
+          <div>
+            <dt>Truck arrives</dt>
+            <dd>The time is logged at the gate</dd>
+          </div>
+          <div>
+            <dt>It waits too long</dt>
+            <dd>The wait is noted, with proof</dd>
+          </div>
+          <div>
+            <dt>Then</dt>
+            <dd>A claim is written, ready for you to send</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </section>
+  <section class="sec" data-g="dark" data-rise>
+    <h2>Your first two weeks</h2>
+    <div class="wks">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="ticks" aria-hidden="true"></div>
+      <i class="mk" aria-hidden="true"></i>
+      <div class="wk">
+        <h3>Week one</h3>
+        <p>We follow one piece of work through your teams and find where it waits.</p>
+      </div>
+      <div class="wk">
+        <h3>Week two</h3>
+        <p>We put a helper on that one step, live.</p>
+      </div>
+    </div>
+    <a class="lnk" href="/how-we-work/">
+      How we work, and what happens after
+    </a>
+  </section>
+  <section class="sec ask lt" data-g="light" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>Will it do things without asking us?</summary>
+        <p>
+          Only routine work, like common questions answered from your own policies. Anything with money or
+          risk, and any customer question that is not routine, waits for a person.
+        </p>
+      </details>
+      <details>
+        <summary>How do we know it works?</summary>
+        <p>
+          Every helper is tested on your own past work. It goes live only when it passes, and we keep testing
+          after launch.
+        </p>
+      </details>
+      <details>
+        <summary>What do the first two weeks cost?</summary>
+        <p>A fixed price, agreed before we start. If it doesn't help, you don't continue.</p>
+      </details>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>

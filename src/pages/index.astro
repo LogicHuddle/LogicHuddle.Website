@@ -1,22 +1,11 @@
 ---
-import '../styles/home.css';
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/home/Hero.astro';
-import OldSoftware from '../components/home/OldSoftware.astro';
-import CompanyBrain from '../components/home/CompanyBrain.astro';
-import Operations from '../components/home/Operations.astro';
-import YourPeople from '../components/home/YourPeople.astro';
-import ProblemList from '../components/home/ProblemList.astro';
-import Stack from '../components/home/Stack.astro';
-import Offers from '../components/Offers.astro';
-import HowWeWorkStrip from '../components/home/HowWeWorkStrip.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import { problems } from '../data/problems';
+import '../styles/building.css';
+import Page from '../layouts/Page.astro';
+import BuildingHero from '../components/home/BuildingHero.astro';
+import ProblemPanels from '../components/home/ProblemPanels.astro';
+import TailorDemo from '../components/home/TailorDemo.astro';
+import TradesAndStart from '../components/home/TradesAndStart.astro';
 import { site, sameAs } from '../data/site';
-
-const options = problems.map((p) => ({ value: p.title, label: p.title }));
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -36,23 +25,18 @@ const orgJsonLd = {
   sameAs,
 };
 ---
-<Base
+
+<Page
   title="LogicHuddle | AI studio in Bengaluru"
-  description="What's slowing your business down? Week one we learn the problem. Week two we build and deploy one fix. An AI studio in Bengaluru."
+  description="What's slowing your business down? We fix five everyday problems, starting with one in two weeks. An AI studio in Bengaluru."
   jsonLd={orgJsonLd}
 >
-  <Nav />
-  <main id="main">
-    <Hero />
-    <CompanyBrain />
-    <Operations />
-    <YourPeople />
-    <OldSoftware />
-    <ProblemList />
-    <Stack />
-    <Offers />
-    <HowWeWorkStrip />
-    <Contact options={options} />
-  </main>
-  <Footer />
-</Base>
+  <BuildingHero />
+  <ProblemPanels />
+  <TradesAndStart />
+  <TailorDemo />
+</Page>
+<script>
+  import '../scripts/building.js';
+  import '../scripts/home.js';
+</script>
