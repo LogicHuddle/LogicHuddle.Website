@@ -1,5 +1,6 @@
 // Contact: one question at a time. Every tap rewrites the message, and Send posts it to worker/contact.ts.
 import { mailLink, writeEmail } from '../data/enquiry';
+import { count } from './analytics';
 
 const form = document.querySelector<HTMLFormElement>('#ask');
 if (form) {
@@ -38,7 +39,8 @@ if (form) {
     back = el<HTMLButtonElement>('.ask-b'),
     bars = [...form.querySelectorAll('.ask-p i')],
     last = steps.length - 1;
-  let at = 0;
+  let at = 0,
+    furthest = 0;
   const label = () => {
     const picked = !!steps[at].querySelector(':checked');
     go.textContent = picked ? 'Next' : 'Skip';
@@ -65,6 +67,10 @@ if (form) {
     if (at === last) return;
     history.pushState({ q: at + 1 }, '');
     show(at + 1);
+    if (at > furthest) {
+      furthest = at;
+      count('contact_form_step', { step: `Question ${at + 1}` });
+    }
   };
   el('.ask-h').hidden = false;
   form.classList.add('wiz');
@@ -107,6 +113,7 @@ if (form) {
     }
     send.disabled = false;
     send.textContent = ok ? 'Send' : 'Try again';
+    count(ok ? 'generate_lead' : 'contact_form_failed');
     if (!ok) {
       failed.hidden = false;
       return;

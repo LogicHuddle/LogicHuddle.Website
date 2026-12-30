@@ -71,9 +71,25 @@ const payloads = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <Closing problem={problem} />
     </slot>
     <SiteFooter />
+    {site.analyticsId && (
+      <div class="askc" role="region" aria-label="Counting visits" hidden>
+        <p>
+          Can we use cookies to count your visit? <a href="/privacy/">Privacy</a>
+        </p>
+        <div>
+          <button type="button" value="no">
+            No
+          </button>
+          <button type="button" value="yes">
+            Yes
+          </button>
+        </div>
+      </div>
+    )}
     <script>
       import '../scripts/motion.js';
       import '../scripts/chrome.js';
+      import '../scripts/analytics';
     </script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { asksFirst } from './europe';
 import { menu } from './menu';
 import { products } from './products';
 import { sameAs, site, social } from './site';
@@ -105,5 +106,25 @@ describe('site', () => {
     expect(site.facebook).toBe('https://www.facebook.com/logichuddle');
     expect(social.map((s) => s.label)).toEqual(['LinkedIn', 'X', 'Medium', 'Facebook']);
     expect(sameAs).toEqual([site.linkedin, site.x, site.medium, site.facebook]);
+  });
+});
+
+describe('analytics', () => {
+  it('has either no Google Analytics ID or a real-looking one', () => {
+    expect(site.analyticsId).toMatch(/^(G-[A-Z0-9]{6,})?$/);
+  });
+
+  it('asks first in Europe, and when the country is unknown', () => {
+    for (const c of ['DE', 'GB', 'CH', 'NO', undefined, 'XX', 'T1'])
+      expect(asksFirst(c), String(c)).toBe(true);
+    for (const c of ['IN', 'US', 'AE']) expect(asksFirst(c), c).toBe(false);
+  });
+
+  it('never sends what people type or pick in the contact form', () => {
+    const calls = [...read('src/scripts/contact.ts').matchAll(/count\(([^;]*)\);/g)].map((m) => m[1]);
+    expect(calls).toEqual([
+      "'contact_form_step', { step: `Question ${at + 1}` }",
+      "ok ? 'generate_lead' : 'contact_form_failed'",
+    ]);
   });
 });
