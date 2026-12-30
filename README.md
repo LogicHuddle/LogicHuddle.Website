@@ -17,6 +17,7 @@ npm run build    # outputs to dist/
 - `src/components/home/` holds the home page sections. The building in the hero is drawn by `src/scripts/building.js`.
 - `src/scripts/motion.js` runs the one animation loop that every page shares.
 - `src/styles/site.css` styles every page, and `building.css` the home hero.
+- `functions/api/contact.ts` sends the Contact form. It needs a key: see `docs/deploy.md`. The answers people tap are in `src/data/enquiry.ts`.
 - `public/_redirects` sends old addresses to their new pages (Cloudflare Pages).
 
 ## Deploy

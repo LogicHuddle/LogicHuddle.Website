@@ -99,3 +99,15 @@ These are still placeholders from the design. Change them in `src/data/site.ts` 
 3. Watch **Build and deploy**. When **deploy** is green, refresh the production URL.
 
 To roll back, open the Pages project → **Deployments**, find the previous production deployment, and choose **Rollback**.
+
+## The Contact form
+
+The form posts to `/api/contact`, which is `functions/api/contact.ts`. Cloudflare Pages runs it and emails the enquiry to hello@logichuddle.com through [Resend](https://resend.com). A reply goes straight to the visitor.
+
+1. Make a Resend account and verify `logichuddle.com` there. Resend lists the DNS records to add. They sit beside the Google Workspace records and do not replace them.
+2. Create an API key in Resend that can only send.
+3. In Cloudflare open the Pages project, then **Settings**, then **Variables and Secrets**. Add `RESEND_API_KEY` as a **Secret**. Never put it in the code.
+4. Optional: `CONTACT_FROM` changes the sender (default `website@logichuddle.com`) and `CONTACT_TO` changes who gets it.
+5. Deploy again, then send yourself a test from the live Contact page.
+
+The function is published only when `wrangler pages deploy dist` runs from the project folder, or when Cloudflare builds from Git. Dragging `dist/` into the dashboard leaves it out, and Send will not work. Until it is set up, visitors are told it did not go through and get a link that opens the same message in their own email.

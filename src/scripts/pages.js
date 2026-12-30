@@ -92,36 +92,3 @@ if (rc) {
   const u = rc.closest('ul');
   u.scrollLeft = rc.parentElement.offsetLeft - 20;
 }
-const form = $('form.cf'),
-  pick = new URLSearchParams(location.search).get('problem');
-if (form && pick)
-  $$('option', form).forEach((o) => {
-    if (o.dataset.p === pick) o.selected = true;
-  });
-if (form)
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form),
-      L = [
-        ['Name', 'name'],
-        ['Work email', 'email'],
-        ['Company', 'company'],
-        ['The problem', 'problem'],
-        ["What's happening", 'message'],
-      ]
-        .filter(([, k]) => d.get(k))
-        .map(([l, k]) => l + ': ' + d.get(k))
-        .join('\n');
-    const u =
-      'mailto:' +
-      form.dataset.email +
-      '?subject=' +
-      encodeURIComponent('Two-week start') +
-      '&body=' +
-      encodeURIComponent(L);
-    const o = $('.draft');
-    o.hidden = false;
-    $('a', o).href = u;
-    $('pre', o).textContent = L;
-    $('a', o).focus();
-  });

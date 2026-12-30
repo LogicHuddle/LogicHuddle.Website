@@ -1748,66 +1748,198 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   gap: clamp(32px, 6vw, 110px);
   padding: 0 var(--pad) clamp(56px, 9vh, 96px);
 }
-.cf {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  background: #fff;
-  color: var(--inv);
+/* Contact: tap answers on the left, the email writes itself on the right */
+.tap,
+.mail {
   border-radius: 14px;
   padding: clamp(20px, 2.4vw, 36px);
 }
-.cf label {
+.tap {
+  background: #fff;
+  color: var(--inv);
+}
+.tap fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.tap fieldset + fieldset {
+  margin-top: 30px;
+}
+.tap legend {
+  padding: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.tap .hint {
+  color: #5c5b55;
+}
+.hint {
+  font-size: 14px;
+}
+.tap label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  border: 1px solid #b9b6ab;
+  border-radius: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.tap input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tap label:has(:checked) {
+  background: var(--accent);
+  border-color: var(--inv);
+  box-shadow: inset 0 0 0 1px var(--inv);
+}
+.tap label:has(:focus-visible) {
+  outline: 3px solid var(--inv);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .tap label:not(:has(:checked)):hover {
+    background: var(--cream);
+  }
+}
+.tp {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tp label {
+  padding: 8px 14px;
+}
+.tp label::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 8px;
+  margin: -4px 2px 0 auto;
+  border: solid var(--inv);
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+.tp label:has(:checked)::after {
+  opacity: 1;
+}
+.tc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tc label {
+  padding: 0 18px;
+}
+.mail {
+  align-self: start;
+  background: var(--card);
+  color: var(--inv);
+}
+.mail-s:focus {
+  outline: none;
+}
+@media (min-width: 821px) {
+  .mail {
+    position: sticky;
+    top: 96px;
+  }
+}
+.mail-t {
+  min-height: 14em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.mail-f {
   display: grid;
   gap: 6px;
+  margin: 22px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid #cdcabf;
   font-weight: 500;
   font-size: 15px;
 }
-.cf .full {
-  grid-column: 1/-1;
-}
-.cf input,
-.cf select,
-.cf textarea {
-  font: inherit;
-  font-weight: 400;
-  font-size: 16px;
-  color: var(--inv);
-  background: var(--cream);
+.mail-f input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
   border: 1px solid #8d8a80;
   border-radius: 10px;
-  padding: 12px 14px;
-  min-height: 50px;
-  width: 100%;
+  background: #fff;
+  color: var(--inv);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
 }
-.cf :is(input, select, textarea):focus-visible {
+.mail-f input:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 1px;
 }
-.cf button {
+.mail .btn {
+  width: 100%;
+  justify-content: center;
   border: 0;
   cursor: pointer;
-  justify-self: start;
 }
-.draft {
-  grid-column: 1/-1;
-  background: var(--card);
-  border-radius: 10px;
-  padding: 16px 18px;
+.mail .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
-.draft pre {
-  font: inherit;
-  font-size: 15px;
-  white-space: pre-wrap;
-  margin: 8px 0 14px;
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.mail-s:empty {
+  display: none;
+}
+.mail-s b,
+.mail-x b {
+  font-weight: 600;
+}
+.mail-s b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.mail-x {
+  margin-top: 16px;
+}
+.mail-x a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 500;
+}
+.mail .hint {
+  margin-top: 10px;
+  color: #55544e;
+}
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(24px, 4vw, 64px);
+  padding: 0 var(--pad) clamp(56px, 9vh, 96px);
+}
+@media (max-width: 820px) {
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .info h2 {
   font-size: 19px;
   letter-spacing: -0.03em;
   margin-bottom: 8px;
-}
-.info div + div {
-  margin-top: 32px;
 }
 .info p {
   color: var(--ink-2);
@@ -1963,9 +2095,6 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   }
   .gal figure:first-child {
     grid-column: span 2;
-  }
-  .cf {
-    grid-template-columns: 1fr;
   }
   .cmd {
     padding-left: 14px;

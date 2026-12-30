@@ -1,7 +1,11 @@
 ---
+import FloorMark from '../components/FloorMark.astro';
 import Page from '../layouts/Page.astro';
+import { callTimes, mailLink, somethingElse, teamSizes, writeEmail } from '../data/enquiry';
 import { site } from '../data/site';
 import { solutions } from '../data/solutions';
+
+const first = writeEmail({ problems: [] });
 ---
 
 <Page
@@ -10,72 +14,94 @@ import { solutions } from '../data/solutions';
 >
   <header class="ph" data-g="dark">
     <h1>Tell us what's slowing you down</h1>
-    <p>A few lines is enough. We reply within a day, and the first call is free.</p>
+    <p>Tap what fits, add your email and press send. We reply within a day, and the first call is free.</p>
   </header>
-  <div class="cg2">
-    <form class="cf" data-email={site.email}>
-      <label>
-        Name
-        <input name="name" autocomplete="name" required />
-      </label>
-      <label>
-        Work email
-        <input type="email" name="email" autocomplete="email" required />
-      </label>
-      <label class="full">
-        Company
-        <input name="company" autocomplete="organization" />
-      </label>
-      <label class="full">
-        Which one sounds like you?
-        <select name="problem" required>
-          <option value="">Pick one</option>
-          {solutions.map((s) => (
-            <option data-p={s.slug}>"{s.quote}"</option>
+  <form class="cg2" id="ask" method="post" action="/api/contact" data-email={site.email}>
+    <div class="tap">
+      <fieldset>
+        <legend>What sounds like your work?</legend>
+        <p class="hint">Pick as many as you like.</p>
+        <div class="tp">
+          {solutions.map((s, i) => (
+            <label>
+              <input type="checkbox" name="problem" value={s.quote} data-p={s.slug} />
+              <FloorMark floor={i} />
+              <span>"{s.quote}"</span>
+            </label>
           ))}
-          <option>Something else</option>
-        </select>
-      </label>
-      <label class="full">
-        What's happening?<textarea name="message" rows="5"></textarea>
-      </label>
-      <button class="btn" type="submit">
-        Write my email
-      </button>
-      <div class="draft" hidden>
-        <b>Your email is ready</b>
-        <pre></pre>
-        <a class="btn" href="#">
-          Open it in your email app
-        </a>
+          <label>
+            <input type="checkbox" name="problem" value={somethingElse} />
+            <span>{somethingElse}</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How many people are you?</legend>
+        <div class="tc">
+          {teamSizes.map((t) => (
+            <label>
+              <input type="radio" name="team" value={t} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>When should we talk?</legend>
+        <div class="tc">
+          {callTimes.map((t) => (
+            <label>
+              <input type="radio" name="call" value={t} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+    <section class="mail" aria-label="Your message">
+      <div class="mail-w">
+        <p class="mail-t">{first}</p>
+        <label class="mail-f">
+          Your work email
+          <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required />
+        </label>
+        {/* People never see this one. Programs that fill in every box do. */}
+        <label class="trap" aria-hidden="true">
+          Leave this empty
+          <input name="leave_empty" tabindex="-1" autocomplete="off" />
+        </label>
+        <button class="btn" type="submit">
+          Send
+        </button>
+        <p class="hint">We only use it to reply to you.</p>
       </div>
-    </form>
-    <div class="info">
-      <div>
-        <h2>Or write to us</h2>
-        <a href={site.mailto}>{site.email}</a>
-      </div>
-      <div>
-        <h2>Visit</h2>
-        <p>JP Nagar 8th Phase, Bengaluru 560076</p>
-        <a href={site.mapsSearch}>Open the map</a>
-      </div>
-      <div>
-        <h2>Hours</h2>
-        <p>Monday to Friday, 10 to 7</p>
-      </div>
-      <div>
-        <h2>What happens next</h2>
-        <p>
-          We reply within a day and set up a free call. If it is a fit, we agree one problem and a fixed
-          price.
-        </p>
-      </div>
+      <div class="mail-s" role="status" tabindex="-1"></div>
+      <p class="mail-x" hidden>
+        <b>It didn't go through.</b> Your message is still here.{' '}
+        <a href={mailLink(site.email, first)}>Send it from your own email</a>
+      </p>
+    </section>
+  </form>
+  <div class="info">
+    <div>
+      <h2>Visit</h2>
+      <p>JP Nagar 8th Phase, Bengaluru 560076</p>
+      <a href={site.mapsSearch}>Open the map</a>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <p>Monday to Friday, 10 to 7</p>
+    </div>
+    <div>
+      <h2>What happens next</h2>
+      <p>
+        We reply within a day and set up a free call. If it is a fit, we agree one problem and a fixed price.
+      </p>
     </div>
   </div>
 
   <Fragment slot="closing" />
 </Page>
 <script>
-  import '../scripts/pages.js';
+  import '../scripts/contact.ts';
 </script>
