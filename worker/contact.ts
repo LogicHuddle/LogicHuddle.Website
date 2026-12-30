@@ -4,7 +4,13 @@ import { readEnquiry, subject, writeEmail } from '../src/data/enquiry';
 import { site } from '../src/data/site';
 import { solutions } from '../src/data/solutions';
 
+interface Limit {
+  limit(o: { key: string }): Promise<{ success: boolean }>;
+}
+
 export interface Env {
+  PER_PERSON?: Limit;
+  EVERYONE?: Limit;
   RESEND_API_KEY?: string;
   CONTACT_FROM?: string;
   CONTACT_TO?: string;
@@ -42,6 +48,14 @@ export async function sendEnquiry(request: Request, env: Env): Promise<Response>
     return answer(503, false, sorry);
   }
 
+  // one visitor, one address, then everyone: stop at the first that has sent too many
+  const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const allowed =
+    (await within(env.PER_PERSON, `ip:${visitor}`)) &&
+    (await within(env.PER_PERSON, `email:${enquiry.email!.toLowerCase()}`)) &&
+    (await within(env.EVERYONE, 'all'));
+  if (!allowed) return answer(429, false, sorry);
+
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -62,3 +76,6 @@ export async function sendEnquiry(request: Request, env: Env): Promise<Response>
   }
   return answer(502, false, sorry);
 }
+
+const within = async (limit: Limit | undefined, key: string) =>
+  !limit || (await limit.limit({ key })).success;

@@ -85,6 +85,17 @@ describe('sending', () => {
     expect((await post(good, undefined, 'https://other.example')).status).toBe(403);
     expect(f).not.toHaveBeenCalled();
   });
+  it('stops when one visitor, one address or everyone sends too much', async () => {
+    const f = resend();
+    const after = (blocked: string) => ({
+      limit: async ({ key }: { key: string }) => ({ success: !key.startsWith(blocked) }),
+    });
+    for (const blocked of ['ip:', 'email:asha@example.com', 'all']) {
+      const env = { RESEND_API_KEY: 'test', PER_PERSON: after(blocked), EVERYONE: after(blocked) };
+      expect((await post(good, env)).status).toBe(429);
+    }
+    expect(f).not.toHaveBeenCalled();
+  });
   it('says so when it could not send', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     resend(422);

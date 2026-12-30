@@ -19,6 +19,14 @@ The form posts to `/api/contact`. `worker/contact.ts` emails the enquiry to hell
 
 Until the key is set, visitors are told it did not go through and get a link that opens the same message in their own email.
 
+### What keeps junk out
+
+- People can only send the answers we offer, never their own text or links.
+- Only our own pages can post to it, and a hidden box catches simple bots.
+- One visitor or one email address can send about 3 times a minute, and everyone together about 10. The numbers are in `wrangler.jsonc`. Cloudflare counts them separately in each of its locations.
+
+If bots still get through, add Cloudflare Turnstile, a free check that most people never notice.
+
 ## Undo a release
 
 In Cloudflare open the Worker, then **Deployments**, and roll back to the earlier version. Then revert the change on GitHub, or the next merge will publish it again.
