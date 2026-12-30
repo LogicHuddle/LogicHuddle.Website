@@ -1,0 +1,42 @@
+---
+// Five fold-out panels, one open at a time: what goes in, and what you get back.
+import { solutions, solutionUrl } from '../../data/solutions';
+---
+
+<section class="solve" id="solve" data-g="light">
+  <h2>Which one sounds like you?</h2>
+  <p>Open one to see what goes in and what you get back.</p>
+  <ul class="fd">
+    {solutions.map((s, i) => (
+      <li class:list={['fp', { open: i === 0 }]}>
+        <button class="fb" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`fp${i}`}>
+          <span>{s.problem}</span>
+        </button>
+        <div class="fo" id={`fp${i}`}>
+          <div class="fw">
+            <h3>
+              <span>"{s.quote}"</span>
+            </h3>
+            <p>{s.panel.line}</p>
+            <a class="fl" href={solutionUrl(s.slug)}>
+              See {s.name}
+            </a>
+          </div>
+          <div class="fg">
+            <ul aria-label="What goes in">
+              {s.panel.goesIn.map((x, k) => (
+                <li style={`--k:${k}`}>{x}</li>
+              ))}
+            </ul>
+            <i class="arr" aria-hidden="true"></i>
+            <p class="gt">
+              <small>{s.name}</small>
+              <b>{s.panel.result}</b>
+              <span>{s.panel.note}</span>
+            </p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

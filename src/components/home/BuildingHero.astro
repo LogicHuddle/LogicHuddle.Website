@@ -1,0 +1,62 @@
+---
+// The logo stands up into a building. Its five floors light up one by one, one for each fix.
+import { solutions } from '../../data/solutions';
+---
+
+<section class="film bld" data-g="sand" aria-label="Five everyday problems and how each one is fixed">
+  <div class="stage">
+    <canvas
+      role="img"
+      aria-label="The LogicHuddle mark stands up into a building. The black H is your business. The orange L is the AI fitted around it. Its five floors light up one by one, one for each fix."
+    ></canvas>
+    {solutions.map((s) => (
+      <div class="flr" aria-hidden="true">
+        {s.name}
+      </div>
+    ))}
+    <div class="tag h" aria-hidden="true">
+      Your business
+    </div>
+    <div class="tag l" aria-hidden="true">
+      The AI we add
+    </div>
+    <div class="beats">
+      <div class="beat">
+        <h1>What's slowing your business down?</h1>
+        <p>We're an AI studio in Bengaluru. We fix five everyday problems, starting with one in two weeks.</p>
+        <a class="btn" href="/contact/">
+          Book a two-week start
+        </a>
+        <ul class="names">
+          {solutions.map((s) => (
+            <li>{s.name}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="beat">
+        <h2>The black part is your business.</h2>
+        <p>The orange part is the AI we fit around it. We take one problem at a time, floor by floor.</p>
+      </div>
+      {solutions.map((s) => (
+        <div class="beat">
+          <h2>"{s.quote}"</h2>
+          <p class="fix">The fix: {s.name}</p>
+          <p>{s.fix}</p>
+        </div>
+      ))}
+      <div class="beat">
+        <h2>Start with one floor.</h2>
+        <p>
+          One fix live in two weeks, for a fixed price agreed before we start. If it doesn't help, you don't
+          continue.
+        </p>
+        <a class="btn" href="/contact/">
+          Book a two-week start
+        </a>
+      </div>
+    </div>
+    <button class="pause" type="button" aria-pressed="false">
+      Pause motion
+    </button>
+  </div>
+</section>
