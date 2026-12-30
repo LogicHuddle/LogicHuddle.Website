@@ -5,7 +5,7 @@ The site runs on Cloudflare as the Worker `logichuddle-website`. Cloudflare is c
 - **Merging to `main` publishes the site.** `main` is protected, so changes go in through a pull request.
 - Pushing any other branch runs a test build. It shows as a check on the pull request and does not change the live site.
 
-`wrangler.jsonc` says what is published: the pages in `dist/`, and `worker/`, which sends the Contact form. In the Cloudflare dashboard the Worker's build command must be `npm run build`. The deploy command is `npx wrangler deploy`, and the command for other branches is `npx wrangler versions upload`.
+`wrangler.jsonc` says what is published: the pages in `dist/`, and `worker/`, which sends the Contact form. In the Cloudflare dashboard the Worker's build command must be `npm run build`. The deploy command is `npx wrangler deploy`, and the command for other branches is `npx wrangler preview`, which reads the `previews` part of `wrangler.jsonc`.
 
 ## The Contact form
 
