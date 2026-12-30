@@ -1,4 +1,5 @@
 ---
+import FloorMark from './FloorMark.astro';
 import LogoMark from './LogoMark.astro';
 import ProblemsPanel from './ProblemsPanel.astro';
 import { menu } from '../data/menu';
@@ -7,10 +8,15 @@ import { solutions, solutionUrl } from '../data/solutions';
 
 const here = Astro.url.pathname;
 const current = (href: string) => (here.startsWith(href) ? 'page' : undefined);
-const under: Record<string, { href: string; label: string }[]> = {
-  '/problems/': solutions.map((s) => ({ href: solutionUrl(s.slug), label: s.name })),
-  '/products/': products.map((p) => ({ href: p.href, label: p.name })),
-};
+// The phone menu lists every page: the five problems first, then the rest.
+const rest = [
+  ...menu
+    .filter((m) => m.href !== '/problems/')
+    .flatMap((m) =>
+      m.href === '/products/' ? [m, ...products.map((p) => ({ href: p.href, label: p.name }))] : [m],
+    ),
+  { href: '/contact/', label: 'Contact' },
+];
 ---
 
 <header class:list={['nav', { solid: here !== '/' }]}>
@@ -20,12 +26,12 @@ const under: Record<string, { href: string; label: string }[]> = {
   </a>
   <nav class="links" aria-label="Main">
     {menu.map((m) => (
-      <Fragment>
+      <div class="mi">
         <a href={m.href} aria-current={current(m.href)}>
           {m.label}
         </a>
         {m.href === '/problems/' && <ProblemsPanel />}
-      </Fragment>
+      </div>
     ))}
   </nav>
   <div class="r">
@@ -38,23 +44,33 @@ const under: Record<string, { href: string; label: string }[]> = {
   </div>
 </header>
 <nav id="menu" aria-label="Phone menu" hidden>
-  <ul>
-    {menu.map((m) => (
+  <a class="mh" href="/problems/">
+    What we solve
+  </a>
+  <ul class="m5">
+    {solutions.map((s, i) => (
       <li>
-        <a href={m.href}>{m.label}</a>
-        {under[m.href] && (
-          <ul>
-            {under[m.href].map((u) => (
-              <li>
-                <a href={u.href}>{u.label}</a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <a
+          class="mrow"
+          href={solutionUrl(s.slug)}
+          aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}
+        >
+          <FloorMark floor={i} />
+          <span>
+            <b>"{s.quote}"</b>
+            <small>Our fix: {s.name}</small>
+          </span>
+        </a>
       </li>
     ))}
-    <li>
-      <a href="/contact/">Contact</a>
-    </li>
+  </ul>
+  <ul class="mm">
+    {rest.map((m) => (
+      <li>
+        <a class="mh" href={m.href} aria-current={here === m.href ? 'page' : undefined}>
+          {m.label}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>

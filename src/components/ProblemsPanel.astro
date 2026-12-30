@@ -1,5 +1,6 @@
 ---
-// Opens under "What we solve": the five problems in people's own words, and where to start.
+// Opens under "What we solve": the five problems in people's own words, one floor of the building each.
+import FloorMark from './FloorMark.astro';
 import { solutions, solutionUrl } from '../data/solutions';
 const here = Astro.url.pathname;
 ---
@@ -25,28 +26,25 @@ const here = Astro.url.pathname;
 </button>
 <div class="pm" id="pm">
   <div class="pm-in">
-    <div>
-      <div class="pm-h">
-        <b>Problems we solve</b>
-        <a href="/problems/">See them all</a>
-      </div>
-      <ul>
-        {solutions.map((s) => (
-          <li>
-            <a href={solutionUrl(s.slug)} aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}>
+    <ul>
+      {solutions.map((s, i) => (
+        <li>
+          <a
+            class="mrow"
+            href={solutionUrl(s.slug)}
+            aria-current={here === solutionUrl(s.slug) ? 'page' : undefined}
+          >
+            <FloorMark floor={i} />
+            <span>
               <b>"{s.quote}"</b>
-              <span>Our fix: {s.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <aside>
-      <b>Start with two weeks.</b>
-      <p>Week one we learn the problem. Week two we build one fix and put it live.</p>
-      <a class="btn" href="/contact/">
-        Book a two-week start
-      </a>
-    </aside>
+              <small>Our fix: {s.name}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="pm-all" href="/problems/">
+      See all five side by side
+    </a>
   </div>
 </div>
