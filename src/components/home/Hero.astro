@@ -42,10 +42,12 @@ const chips = [
 ];
 ---
 <div class="hero">
+  <!-- One H1 for the page. Desktop + phone titles below are visual only. -->
+  <h1 class="hero__h" id="hero-title">What's slowing your business down?</h1>
   <div class="hc-wrap">
-    <section class="hc" aria-labelledby="hc-title">
+    <section class="hc" aria-labelledby="hero-title">
       <div class="hc__top">
-        <h1 id="hc-title">What's slowing your business <em>down?</em></h1>
+        <p class="hc__title" aria-hidden="true">What's slowing your business <em>down?</em></p>
         <div class="hc__side">
           <p class="hc__sub">Week one we learn the problem. Week two we build and deploy one fix: AI put into the work you already do.</p>
           <p class="hc__fixes">
@@ -94,11 +96,11 @@ const chips = [
     </section>
   </div>
 
-  <section class="hm" aria-labelledby="hm-title">
+  <section class="hm" aria-labelledby="hero-title">
     <div class="dots" aria-hidden="true"></div>
     <div class="hm__mid">
       <span class="hm__tag"><i></i>AI Studio, Bengaluru</span>
-      <p class="hm__title" id="hm-title">What's slowing your business <em>down?</em></p>
+      <p class="hm__title" aria-hidden="true">What's slowing your business <em>down?</em></p>
       <p class="hm__sub">Pick the problem that sounds like yours. Week one we learn it. Week two we build and deploy one fix.</p>
       <div class="hm__acts">
         <a class="cta cta--or" href="/contact">Book a two-week start</a>

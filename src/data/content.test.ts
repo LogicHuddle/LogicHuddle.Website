@@ -90,4 +90,15 @@ describe('phone hero copy', () => {
     expect(hero).toContain('data-replay');
     expect(hero).toContain('class="hm"');
   });
+
+  it('keeps a single H1; desktop and phone titles are visual only', () => {
+    const hero = readFileSync(
+      resolve(import.meta.dirname, '../components/home/Hero.astro'),
+      'utf8',
+    );
+    expect(hero.match(/<h1\b/g)).toHaveLength(1);
+    expect(hero).toContain('id="hero-title"');
+    expect(hero).toContain('class="hc__title" aria-hidden="true"');
+    expect(hero).toContain('class="hm__title" aria-hidden="true"');
+  });
 });
