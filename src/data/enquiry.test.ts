@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { onRequestPost } from '../../functions/api/contact';
+import worker from '../../worker/index';
 import { mailLink, writeEmail } from './enquiry';
 
+const assets = { fetch: async () => new Response('a page') };
 const url = 'https://logichuddle.com/api/contact';
 const post = (
   fields: [string, string][],
@@ -11,7 +12,7 @@ const post = (
   const body = new FormData();
   fields.forEach(([k, v]) => body.append(k, v));
   const request = new Request(url, { method: 'POST', body, headers: { origin, accept: 'application/json' } });
-  return onRequestPost({ request, env });
+  return worker.fetch(request, { ...env, ASSETS: assets });
 };
 const resend = (status = 200) => {
   const f = vi.fn(async (_url: string, _init: RequestInit) => new Response('{}', { status }));
@@ -89,5 +90,13 @@ describe('sending', () => {
     resend(422);
     expect((await post(good)).status).toBe(502);
     expect((await post(good, {})).status).toBe(503);
+  });
+
+  it('serves pages for everything else, and only takes posts', async () => {
+    const env = { ASSETS: assets };
+    expect(await (await worker.fetch(new Request('https://logichuddle.com/about/'), env)).text()).toBe(
+      'a page',
+    );
+    expect((await worker.fetch(new Request(url), env)).status).toBe(405);
   });
 });

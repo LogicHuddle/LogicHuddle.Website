@@ -1,16 +1,16 @@
-// Cloudflare Pages runs this at /api/contact. It emails the enquiry to us through Resend.
+// Runs at /api/contact (see index.ts). It emails the enquiry to us through Resend.
 // Set RESEND_API_KEY as a secret in Cloudflare. CONTACT_FROM must be on a domain verified in Resend.
-import { readEnquiry, subject, writeEmail } from '../../src/data/enquiry';
-import { site } from '../../src/data/site';
-import { solutions } from '../../src/data/solutions';
+import { readEnquiry, subject, writeEmail } from '../src/data/enquiry';
+import { site } from '../src/data/site';
+import { solutions } from '../src/data/solutions';
 
-interface Env {
+export interface Env {
   RESEND_API_KEY?: string;
   CONTACT_FROM?: string;
   CONTACT_TO?: string;
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
+export async function sendEnquiry(request: Request, env: Env): Promise<Response> {
   const wantsJson = request.headers.get('accept')?.includes('application/json');
   const answer = (status: number, sent: boolean, text: string) =>
     wantsJson

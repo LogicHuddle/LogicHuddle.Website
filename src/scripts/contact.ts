@@ -1,4 +1,4 @@
-// Contact: one question at a time. Every tap rewrites the message, and Send posts it to functions/api/contact.ts.
+// Contact: one question at a time. Every tap rewrites the message, and Send posts it to worker/contact.ts.
 import { mailLink, writeEmail } from '../data/enquiry';
 
 const form = document.querySelector<HTMLFormElement>('#ask');
