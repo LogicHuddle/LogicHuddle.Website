@@ -14,12 +14,25 @@ const first = writeEmail({ problems: [] });
 >
   <header class="ph" data-g="dark">
     <h1>Tell us what's slowing you down</h1>
-    <p>Tap what fits, add your email and press send. We reply within a day, and the first call is free.</p>
+    <p>Four quick questions, mostly taps. We reply within a day.</p>
   </header>
-  <form class="cg2" id="ask" method="post" action="/api/contact" data-email={site.email}>
-    <div class="tap">
-      <fieldset>
-        <legend>What sounds like your work?</legend>
+  <div class="cg2">
+    {/* With script this is one question at a time. Without it, all four show as one plain form. */}
+    <form class="wzd" id="ask" method="post" action="/api/contact" data-email={site.email}>
+      <div class="ask-h" hidden>
+        <button class="ask-b" type="button">
+          Back
+        </button>
+        <p class="ask-n" aria-live="polite"></p>
+        <div class="ask-p" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+      </div>
+      <fieldset class="step">
+        <legend tabindex="-1">What sounds like your work?</legend>
         <p class="hint">Pick as many as you like.</p>
         <div class="tp">
           {solutions.map((s, i) => (
@@ -35,9 +48,9 @@ const first = writeEmail({ problems: [] });
           </label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend>How many people are you?</legend>
-        <div class="tc">
+      <fieldset class="step">
+        <legend tabindex="-1">How many people are you?</legend>
+        <div class="tp">
           {teamSizes.map((t) => (
             <label>
               <input type="radio" name="team" value={t} />
@@ -46,9 +59,10 @@ const first = writeEmail({ problems: [] });
           ))}
         </div>
       </fieldset>
-      <fieldset>
-        <legend>When should we talk?</legend>
-        <div class="tc">
+      <fieldset class="step">
+        <legend tabindex="-1">When should we talk?</legend>
+        <p class="hint">The first call is free.</p>
+        <div class="tp">
           {callTimes.map((t) => (
             <label>
               <input type="radio" name="call" value={t} />
@@ -57,46 +71,68 @@ const first = writeEmail({ problems: [] });
           ))}
         </div>
       </fieldset>
-    </div>
-    <section class="mail" aria-label="Your message">
-      <div class="mail-w">
-        <p class="mail-t">{first}</p>
-        <label class="mail-f">
-          Your work email
-          <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required />
-        </label>
-        {/* People never see this one. Programs that fill in every box do. */}
-        <label class="trap" aria-hidden="true">
-          Leave this empty
-          <input name="leave_empty" tabindex="-1" autocomplete="off" />
-        </label>
-        <button class="btn" type="submit">
-          Send
-        </button>
-        <p class="hint">We only use it to reply to you.</p>
-      </div>
+      <fieldset class="step">
+        <legend tabindex="-1">Where should we reply?</legend>
+        <div class="last">
+          <div>
+            <label class="mail-f">
+              Your work email
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                maxlength="200"
+                required
+              />
+            </label>
+            {/* People never see this one. Programs that fill in every box do. */}
+            <label class="trap" aria-hidden="true">
+              Leave this empty
+              <input name="leave_empty" tabindex="-1" autocomplete="off" />
+            </label>
+            <p class="hint">We only use it to reply to you.</p>
+
+            <button class="btn" type="submit">
+              Send
+            </button>
+            <p class="mail-x" role="alert" hidden>
+              <b>It didn't go through.</b> Your answers are still here.{' '}
+              <a href={mailLink(site.email, first)}>Send it from your own email</a>
+            </p>
+          </div>
+          <div class="msg">
+            <b>What we'll receive</b>
+            <p class="mail-t">{first}</p>
+          </div>
+        </div>
+      </fieldset>
+      <button class="btn ask-go" type="button" hidden>
+        Next
+      </button>
       <div class="mail-s" role="status" tabindex="-1"></div>
-      <p class="mail-x" hidden>
-        <b>It didn't go through.</b> Your message is still here.{' '}
-        <a href={mailLink(site.email, first)}>Send it from your own email</a>
-      </p>
-    </section>
-  </form>
-  <div class="info">
-    <div>
-      <h2>Visit</h2>
-      <p>JP Nagar 8th Phase, Bengaluru 560076</p>
-      <a href={site.mapsSearch}>Open the map</a>
-    </div>
-    <div>
-      <h2>Hours</h2>
-      <p>Monday to Friday, 10 to 7</p>
-    </div>
-    <div>
-      <h2>What happens next</h2>
-      <p>
-        We reply within a day and set up a free call. If it is a fit, we agree one problem and a fixed price.
-      </p>
+    </form>
+    <div class="info">
+      <div>
+        <h2>Or write to us</h2>
+        <a href={site.mailto}>{site.email}</a>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p>JP Nagar 8th Phase, Bengaluru 560076</p>
+        <a href={site.mapsSearch}>Open the map</a>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p>Monday to Friday, 10 to 7</p>
+      </div>
+      <div>
+        <h2>What happens next</h2>
+        <p>
+          We reply within a day and set up a free call. If it is a fit, we agree one problem and a fixed
+          price.
+        </p>
+      </div>
     </div>
   </div>
 
