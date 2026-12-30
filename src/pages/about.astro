@@ -1,88 +1,92 @@
 ---
-import '../styles/page.css';
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
-import Clock from '../components/Clock.astro';
-import PageHero from '../components/pages/PageHero.astro';
-import { problems } from '../data/problems';
-import { beliefs } from '../data/pages';
-
-const options = problems.map((p) => ({ value: p.title, label: p.title }));
-const invoices = [
-  { who: 'Northline Freight', amt: '₹57,230', state: 'Matched' },
-  { who: 'Shree Packaging', amt: '₹18,400', state: 'Matched' },
-  { who: 'Apex Tools', amt: '₹9,120', state: 'Check' },
-];
-const oneStudio = [
-  { title: 'One contact', text: 'From first call to launch' },
-  { title: 'Fast decisions', text: 'Nobody to wait on' },
-  { title: 'Built with AI', text: 'The way we build for you' },
-];
+import Page from '../layouts/Page.astro';
 ---
-<Base title="About | LogicHuddle – AI studio in Bengaluru" description="An AI studio in Bengaluru. We help companies put AI into the work they already do, working inside your team from the first two weeks.">
-  <Nav />
-  <main id="main" class="pg">
-    <div class="w">
-      <PageHero
-        eyebrow="About"
-        title="An AI studio in Bengaluru."
-        lede="We help companies put AI into the work they already do, working inside your team from the first two weeks."
-      />
-      <div class="studio">
-        <article>
-          <span class="m">1 · Design</span>
-          <h2>The screen your team will use</h2>
-          <div class="inv" aria-label="Sample invoice list">
-            <p class="m">Invoices · Today</p>
-            <ul>
-              {invoices.map((i) => (
-                <li><span>{i.who}</span><b>{i.amt}</b><em class:list={{ chk: i.state === 'Check' }}>{i.state}</em></li>
-              ))}
-            </ul>
-            <span class="inv__btn">Approve 2</span>
-          </div>
-        </article>
-        <article>
-          <span class="m">2 · Build</span>
-          <h2>The agent behind it, tested</h2>
-          <pre><code>agent.read(invoice_pdf)
-agent.match(purchase_order)
-evals.run(cases=240)
-✓ 240 / 240 passed</code></pre>
-        </article>
-        <article>
-          <span class="m">3 · Ship</span>
-          <h2>Live in your team.</h2>
-          <p>38 invoices handled today.</p>
-        </article>
-      </div>
-      <section class="block" aria-labelledby="bel-h">
-        <span class="m">What we believe</span>
-        <h2 id="bel-h">How we think about AI.</h2>
-        <div class="beliefs">
-          {beliefs.map((b) => (
-            <article><span class="m">{b.n}</span><div><h3>{b.title}</h3><p>{b.text}</p></div></article>
-          ))}
-        </div>
-      </section>
-      <section class="block" aria-labelledby="one-h">
-        <span class="m">Working with us</span>
-        <h2 id="one-h">One studio, start to finish.</h2>
-        <p class="pg__lede">No account managers and no handoffs. The studio you talk to is the studio that builds your prototype, with AI doing the heavy lifting.</p>
-        <div class="cards">
-          {oneStudio.map((o) => <article><h3>{o.title}</h3><p>{o.text}</p></article>)}
-        </div>
-      </section>
-      <section class="block hours" aria-labelledby="hrs-h">
-        <h2 id="hrs-h">Studio time, Bengaluru</h2>
-        <Clock />
-        <p>Working with teams in India and abroad.</p>
-        <p>Our hours overlap with India, the Gulf and Europe, and we keep a few hours for US mornings.</p>
-      </section>
+
+<Page
+  title="About | LogicHuddle – AI studio in Bengaluru"
+  description="An AI studio in Bengaluru. We help companies put AI into the work they already do."
+>
+  <header class="ph ab" data-g="dark">
+    <div>
+      <h1>An AI studio in Bengaluru</h1>
+      <p>
+        We help companies put AI into the work they already do. We work inside your team from the first two
+        weeks.
+      </p>
     </div>
-    <Contact options={options} />
-  </main>
-  <Footer />
-</Base>
+    <svg class="big" viewBox="10 8 80 84" aria-hidden="true">
+      <path style="--i:0;--y:0;transform-origin:50% 0" fill="#F7931E" d="M14 12h16v76H14z" />
+      <path style="--i:2;--x:0;transform-origin:0 50%" fill="#F7931E" d="M30 72h56v16H30z" />
+      <path style="--i:4;--y:0;transform-origin:50% 100%" fill="currentColor" d="M36 12h15v54H36z" />
+      <path style="--i:6;--x:0;transform-origin:0 50%" fill="currentColor" d="M51 31h20v15H51z" />
+      <path style="--i:7;--y:0;transform-origin:50% 100%" fill="currentColor" d="M71 12h15v54H71z" />
+    </svg>
+  </header>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>What we believe</h2>
+    <ul class="bel">
+      <li>
+        <h3>Start with the problem</h3>
+        <p>
+          We begin with the work that slows you down, then pick the tool. Most problems need less AI than you
+          think.
+        </p>
+      </li>
+      <li>
+        <h3>Working software first</h3>
+        <p>Two weeks on your data tells you more than a month of slides. You judge what runs.</p>
+      </li>
+      <li>
+        <h3>People stay in charge</h3>
+        <p>AI does the routine work. Your team makes the calls that matter, and gets time back for them.</p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec sp" data-g="dark" data-rise>
+    <div>
+      <h2>One studio, start to finish</h2>
+      <p class="ld">
+        No account managers and no handoffs. The studio you talk to is the studio that builds it.
+      </p>
+    </div>
+    <article class="case mk1">
+      <img
+        src="/img/t-tide-clock.webp"
+        width="1304"
+        height="815"
+        alt="A page made with Tailor for a clock that shows the tide"
+      />
+      <h3>We make our own tools too</h3>
+      <p class="now">
+        Tailor designs and builds animated one-page websites. It is free, and anyone with Claude Code can use
+        it. The clock maker here is invented.
+      </p>
+      <a class="lnk" href="/products/tailor/">
+        See Tailor
+      </a>
+    </article>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>When to reach us</h2>
+    <p class="ld">
+      Monday to Friday, 10 to 7, in Bengaluru. Our hours overlap with the Gulf and Europe, and we keep a few
+      hours for US mornings.
+    </p>
+    <div class="day">
+      <div class="db">
+        <div class="ticks" aria-hidden="true"></div>
+        <i class="mk" aria-hidden="true"></i>
+        <ol aria-hidden="true">
+          <li>10 am</li>
+          <li>1 pm</li>
+          <li>4 pm</li>
+          <li>7 pm</li>
+        </ol>
+      </div>
+      <p class="st"></p>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../scripts/pages.js';
+</script>
