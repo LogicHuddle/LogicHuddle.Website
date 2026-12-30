@@ -60,6 +60,10 @@ describe('pages', () => {
     expect(read('public/_redirects')).toMatch(/^\/services\/ \/problems\/ 301$/m);
   });
 
+  it('never asks browsers to keep files for long, because "not found" answers would be kept too', () => {
+    expect(read('public/_headers')).not.toMatch(/^\s+Cache-Control:/im);
+  });
+
   it('has one H1 in the home hero', () => {
     expect(read('src/components/home/BuildingHero.astro').match(/<h1\b/g)).toHaveLength(1);
   });
