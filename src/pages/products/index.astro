@@ -36,6 +36,56 @@ import { products } from '../../data/products';
       </article>
     ))}
   </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Use a tool, or work with us?</h2>
+    <p class="ld">It depends on who does the work.</p>
+    <ul class="rows">
+      <li>
+        <h3>You want to do it yourself</h3>
+        <p>
+          Use a product. You install it, run it when you like and keep what it makes.{' '}
+          <a href="/products/tailor/">Tailor</a>
+          is the first one, for making a one-page website.
+        </p>
+      </li>
+      <li>
+        <h3>You want a problem at work fixed</h3>
+        <p>
+          Work with us. We fix things like <a href="/problems/documents/">typing invoices</a> or
+          <a href="/problems/operations/">chasing people</a>, starting with one fix in two weeks.
+        </p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>Is Tailor free?</summary>
+        <p>
+          Yes. Tailor is free and open source. It works inside Claude Code, which is a separate product made
+          by Anthropic.
+        </p>
+      </details>
+      <details>
+        <summary>How long does a website take?</summary>
+        <p>
+          You get a first design in about 20 minutes. Finishing and checking it takes about two hours more.
+        </p>
+      </details>
+      <details>
+        <summary>Can I host the website anywhere?</summary>
+        <p>Yes. You can export it as plain HTML, Astro or Next.js, and put it wherever you like.</p>
+      </details>
+      <details>
+        <summary>What do I need to run it?</summary>
+        <p>
+          Claude Code, Node 22 or newer, and Chrome, Edge, Brave or Chromium. The Tailor page has the two
+          lines that install it.
+        </p>
+      </details>
+    </div>
+  </section>
 
   <Closing
     slot="closing"

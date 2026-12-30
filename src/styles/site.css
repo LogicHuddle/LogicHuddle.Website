@@ -1459,6 +1459,9 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   font-weight: 500;
   padding: 8px 0;
 }
+.rows h3 a {
+  padding: 12px 0;
+}
 /* order flow */
 .flow {
   margin-top: clamp(24px, 4vh, 40px);
