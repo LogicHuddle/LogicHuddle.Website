@@ -1,34 +1,142 @@
 ---
-import '../../styles/home.css';
-import '../../styles/page.css';
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
-import Contact from '../../components/Contact.astro';
-import { problems } from '../../data/problems';
-
-const options = problems.map((p) => ({ value: p.title, label: p.title }));
+import Page from '../../layouts/Page.astro';
+import ProblemRuler from '../../components/ProblemRuler.astro';
 ---
-<Base title="Problems | LogicHuddle – AI studio in Bengaluru" description="Eleven problems we start with. Week one we learn one. Week two we build and deploy a fix.">
-  <Nav />
-  <main id="main" class="pg">
-    <div class="w">
-      <header class="pg__hero">
-        <p class="m pg__crumb">Problems</p>
-        <h1>List of all 11 problems.</h1>
-        <p class="pg__lede">Four of these have a page. The rest book a two-week start with that problem already selected.</p>
-      </header>
-      <div class="list">
-        {problems.map((p) => (
-          <a href={p.href}>
-            <span class="m">P/{p.n} · {p.group}</span>
-            <b>{p.title}</b>
-            <p>{p.lede}</p>
+
+<Page
+  title="What we solve | LogicHuddle – AI studio in Bengaluru"
+  description="Five everyday problems that slow companies down, and how we fix each one."
+>
+  <header class="ph" data-g="dark">
+    <h1>What we solve</h1>
+    <p>
+      Find the sentence you have said at work. We start with that one problem, and put one fix live in two
+      weeks.
+    </p>
+  </header>
+  <ProblemRuler quotes />
+  <section class="sec" data-g="dark" data-rise>
+    <h2>Today, and after the fix</h2>
+    <p class="ld">Examples of each problem.</p>
+    <ul class="tf" data-seq>
+      <li class="sq">
+        <div>
+          <h3>"Who still hasn't paid us?"</h3>
+          <a href="/problems/company-brain/">Our fix: Company Brain</a>
+        </div>
+        <p class="now">
+          <small>Today</small>Let me check and get back to you.
+        </p>
+        <p class="aft">
+          <small>After the fix</small>
+          <b>3 customers owe you ₹84,500.</b> Found in Tally, email and call notes.
+        </p>
+      </li>
+      <li class="sq">
+        <div>
+          <h3>"I spend my whole day typing invoices."</h3>
+          <a href="/problems/documents/">Our fix: Document Operations</a>
+        </div>
+        <p class="now">
+          <small>Today</small>Which order is this bill for?
+        </p>
+        <p class="aft">
+          <small>After the fix</small>
+          <b>Northline Freight, ₹57,230.</b> Matched to order PO-7781 and entered.
+        </p>
+      </li>
+      <li class="sq">
+        <div>
+          <h3>"I'm always chasing someone."</h3>
+          <a href="/problems/operations/">Our fix: Agentic Workflows</a>
+        </div>
+        <p class="now">
+          <small>Today</small>Nobody told me it was waiting.
+        </p>
+        <p class="aft">
+          <small>After the fix</small>
+          <b>One order needs your yes.</b> You get one message, and approve it.
+        </p>
+      </li>
+      <li class="sq">
+        <div>
+          <h3>"Nobody wants to touch the old system."</h3>
+          <a href="/problems/old-software/">Our fix: Software Factory</a>
+        </div>
+        <p class="now">
+          <small>Today</small>Please don't restart it.
+        </p>
+        <p class="aft">
+          <small>After the fix</small>
+          <b>It opens on any laptop or phone.</b> Every change is tested first.
+        </p>
+      </li>
+      <li class="sq">
+        <div>
+          <h3>"We pay for AI, but nobody really uses it."</h3>
+          <a href="/problems/your-people/">Our fix: AI Enablement</a>
+        </div>
+        <p class="now">
+          <small>Today</small>I don't know what to ask it.
+        </p>
+        <p class="aft">
+          <small>After the fix</small>
+          <b>The reply is drafted.</b> You check it and send it.
+        </p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>Also heard at work</h2>
+    <p class="ld">We fix these too.</p>
+    <ul class="rows">
+      <li>
+        <h3>"We build the same report by hand every week."</h3>
+        <p>
+          <a class="cov" href="/problems/operations/">
+            Our fix: Agentic Workflows
           </a>
-        ))}
-      </div>
-    </div>
-    <Contact options={options} />
-  </main>
-  <Footer />
-</Base>
+        </p>
+      </li>
+      <li>
+        <h3>"Support answers the same questions all day."</h3>
+        <p>
+          <a class="cov" href="/problems/operations/">
+            Our fix: Agentic Workflows
+          </a>
+        </p>
+      </li>
+      <li>
+        <h3>"Leads go cold because follow-ups slip."</h3>
+        <p>
+          <a class="cov" href="/problems/operations/">
+            Our fix: Agentic Workflows
+          </a>
+        </p>
+      </li>
+      <li>
+        <h3>"Our engineers spend days on routine code."</h3>
+        <p>
+          <a class="cov" href="/problems/old-software/">
+            Our fix: Software Factory
+          </a>
+        </p>
+      </li>
+      <li>
+        <h3>"Our AI gives a different answer every time."</h3>
+        <p>
+          Our fix: Regular testing, so it stays accurate. <a href="/contact/">Ask us about this</a>
+        </p>
+      </li>
+      <li>
+        <h3>"We know we need AI. We don't know where to start."</h3>
+        <p>
+          Our fix: Finding where time goes, and what to fix first. <a href="/contact/">Ask us about this</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+</Page>
+<script>
+  import '../../scripts/pages.js';
+</script>
