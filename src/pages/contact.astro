@@ -20,9 +20,6 @@ const first = writeEmail({ problems: [] });
     {/* With script this is one question at a time. Without it, all four show as one plain form. */}
     <form class="wzd" id="ask" method="post" action="/api/contact" data-email={site.email}>
       <div class="ask-h" hidden>
-        <button class="ask-b" type="button">
-          Back
-        </button>
         <p class="ask-n" aria-live="polite"></p>
         <div class="ask-p" aria-hidden="true">
           <i></i>
@@ -92,14 +89,6 @@ const first = writeEmail({ problems: [] });
               <input name="leave_empty" tabindex="-1" autocomplete="off" />
             </label>
             <p class="hint">We only use it to reply to you.</p>
-
-            <button class="btn" type="submit">
-              Send
-            </button>
-            <p class="mail-x" role="alert" hidden>
-              <b>It didn't go through.</b> Your answers are still here.{' '}
-              <a href={mailLink(site.email, first)}>Send it from your own email</a>
-            </p>
           </div>
           <div class="msg">
             <b>What we'll receive</b>
@@ -107,9 +96,21 @@ const first = writeEmail({ problems: [] });
           </div>
         </div>
       </fieldset>
-      <button class="btn ask-go" type="button" hidden>
-        Next
-      </button>
+      <div class="ask-f">
+        <button class="btn ask-b" type="button" hidden>
+          Back
+        </button>
+        <button class="btn ask-go" type="button" hidden>
+          Next
+        </button>
+        <button class="btn" type="submit">
+          Send
+        </button>
+      </div>
+      <p class="mail-x" role="alert" hidden>
+        <b>It didn't go through.</b> Your answers are still here.{' '}
+        <a href={mailLink(site.email, first)}>Send it from your own email</a>
+      </p>
       <div class="mail-s" role="status" tabindex="-1"></div>
     </form>
     <div class="info">

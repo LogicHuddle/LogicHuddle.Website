@@ -1776,20 +1776,6 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   color: #5c5b55;
   font-size: 15px;
 }
-.ask-b {
-  order: 3;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
 .ask-p {
   display: flex;
   gap: 5px;
@@ -1812,8 +1798,7 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   min-width: 0;
 }
 .step[hidden],
-.wzd .btn[hidden],
-.ask-b[hidden] {
+.wzd .btn[hidden] {
   display: none;
 }
 .wzd:not(.wiz) .step + .step {
@@ -1860,13 +1845,23 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
   opacity: 0.6;
   cursor: default;
 }
-.ask-go {
-  align-self: flex-start;
+/* Back and Next sit side by side */
+.ask-f {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+.wiz .ask-f {
   margin-top: auto;
+}
+.ask-f[hidden] {
+  display: none;
+}
+.ask-f .btn {
   min-width: 120px;
   justify-content: center;
 }
-.wzd .ask-go.quiet {
+.wzd :is(.ask-b, .ask-go.quiet) {
   background: none;
   box-shadow: inset 0 0 0 1px #8d8a80;
 }
@@ -1894,10 +1889,8 @@ html:not(.js) :is(.pm, .pm-b, .clk) {
     margin: 18px 0 0;
   }
 }
-.last .btn {
-  margin-top: 18px;
-  min-width: 120px;
-  justify-content: center;
+.wiz .last {
+  margin-bottom: 28px;
 }
 .msg {
   margin: 22px 0;

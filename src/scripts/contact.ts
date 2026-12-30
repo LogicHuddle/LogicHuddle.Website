@@ -52,6 +52,7 @@ if (form) {
     el('.ask-n').textContent = `Question ${n + 1} of ${steps.length}`;
     back.hidden = n === 0;
     go.hidden = n === last;
+    send.hidden = n !== last;
     // the email box is checked only when it is on screen
     form.noValidate = n !== last;
     failed.hidden = true;
@@ -113,7 +114,7 @@ if (form) {
     const b = document.createElement('b');
     b.textContent = 'Sent. Thank you.';
     done.replaceChildren(b, `We'll reply to ${body.get('email')} within a day.`);
-    steps[last].hidden = el('.ask-h').hidden = true;
+    steps[last].hidden = el('.ask-h').hidden = el('.ask-f').hidden = true;
     form.classList.add('sent');
     done.focus();
   });
