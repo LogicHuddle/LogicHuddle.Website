@@ -1,6 +1,7 @@
 ---
 import { breadcrumbs, graph, studio } from '../data/schema';
 import Page from '../layouts/Page.astro';
+import { solutions, solutionUrl } from '../data/solutions';
 ---
 
 <Page
@@ -25,23 +26,17 @@ import Page from '../layouts/Page.astro';
     </svg>
   </header>
   <section class="sec lt" data-g="light" data-rise>
-    <h2>What we believe</h2>
-    <ul class="bel">
-      <li>
-        <h3>Start with the problem</h3>
-        <p>
-          We begin with the work that slows you down, then pick the tool. Most problems need less AI than you
-          think.
-        </p>
-      </li>
-      <li>
-        <h3>Working software first</h3>
-        <p>Two weeks on your data tells you more than a month of slides. You judge what runs.</p>
-      </li>
-      <li>
-        <h3>People stay in charge</h3>
-        <p>AI does the routine work. Your team makes the calls that matter, and gets time back for them.</p>
-      </li>
+    <h2>What we help with</h2>
+    <p class="ld">Five problems we hear at work, and what we do about each one.</p>
+    <ul class="rows">
+      {solutions.map((s) => (
+        <li>
+          <h3>
+            <a href={solutionUrl(s.slug)}>{s.problem}</a>
+          </h3>
+          <p>{`Our fix is ${s.name}. ${s.text}`}</p>
+        </li>
+      ))}
     </ul>
   </section>
   <section class="sec sp" data-g="dark" data-rise>
@@ -67,6 +62,59 @@ import Page from '../layouts/Page.astro';
         See Tailor
       </a>
     </article>
+  </section>
+  <section class="sec lt" data-g="light" data-rise>
+    <h2>What we believe</h2>
+    <ul class="bel">
+      <li>
+        <h3>Start with the problem</h3>
+        <p>
+          We begin with the work that slows you down, then pick the tool. Most problems need less AI than you
+          think.
+        </p>
+      </li>
+      <li>
+        <h3>Working software first</h3>
+        <p>Two weeks on your data tells you more than a month of slides. You judge what runs.</p>
+      </li>
+      <li>
+        <h3>People stay in charge</h3>
+        <p>AI does the routine work. Your team makes the calls that matter, and gets time back for them.</p>
+      </li>
+    </ul>
+  </section>
+  <section class="sec ask" data-g="dark" data-rise>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details open>
+        <summary>Do you only work with companies in Bengaluru?</summary>
+        <p>
+          No. Our studio is in JP Nagar, Bengaluru, and our day overlaps with the Gulf and Europe. We also
+          keep a few hours for US mornings.
+        </p>
+      </details>
+      <details>
+        <summary>Do we need our own AI engineers?</summary>
+        <p>
+          No. Our engineers can join your team and build around how you work. If you have engineers, we work
+          alongside them.
+        </p>
+      </details>
+      <details>
+        <summary>Will you work with the software we already have?</summary>
+        <p>
+          Yes. We can work inside the system you already run, with the access you give us. That includes
+          Tally, email and shared files.
+        </p>
+      </details>
+      <details>
+        <summary>What does it cost to start?</summary>
+        <p>
+          A fixed price for the first two weeks, agreed before we start. If it doesn't help, you don't
+          continue.
+        </p>
+      </details>
+    </div>
   </section>
   <section class="sec lt" data-g="light" data-rise>
     <h2>When to reach us</h2>
