@@ -1,10 +1,12 @@
 ---
+import { breadcrumbs, graph } from '../data/schema';
 import Page from '../layouts/Page.astro';
 ---
 
 <Page
-  title="How we work | LogicHuddle – AI studio in Bengaluru"
-  description="Every project starts with one problem and two weeks. A fixed price, agreed before we start."
+  title="One fix live in two weeks: how we work | LogicHuddle"
+  description="Every AI project starts with one problem and two weeks, for a fixed price agreed before we start. If it doesn't help, you don't continue."
+  jsonLd={graph(breadcrumbs(['How we work', '/how-we-work/']))}
 >
   <header class="ph" data-g="dark">
     <h1>Start small. Grow when it works.</h1>

@@ -21,12 +21,8 @@ function sitemapAlias() {
 export default defineConfig({
   site: 'https://logichuddle.com',
   integrations: [
-    sitemap({
-      serialize(item) {
-        item.lastmod = new Date();
-        return item;
-      },
-    }),
+    // no lastmod: stamping every page with the build date would be untrue, and search engines then ignore it
+    sitemap(),
     sitemapAlias(),
   ],
   build: { inlineStylesheets: 'auto' },

@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import { solutions, solutionUrl } from '../data/solutions';
+---
+
+<Page
+  title="Page not found | LogicHuddle"
+  description="This page does not exist. Here is where to go instead."
+  noindex
+>
+  <header class="ph" data-g="dark">
+    <h1>We can't find that page</h1>
+    <p>It may have moved. One of these might be what you were after.</p>
+  </header>
+  <section class="sec" data-g="dark" style="padding-top:0">
+    <ul class="nf">
+      {solutions.map((s) => (
+        <li>
+          <a href={solutionUrl(s.slug)}>"{s.quote}"</a>
+        </li>
+      ))}
+      <li>
+        <a href="/">Go to the home page</a>
+      </li>
+    </ul>
+  </section>
+</Page>

@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, graph, studio } from '../data/schema';
 import FloorMark from '../components/FloorMark.astro';
 import Page from '../layouts/Page.astro';
 import { callTimes, mailLink, somethingElse, teamSizes, writeEmail } from '../data/enquiry';
@@ -9,8 +10,9 @@ const first = writeEmail({ problems: [] });
 ---
 
 <Page
-  title="Contact | LogicHuddle – AI studio in Bengaluru"
-  description="Tell us what's slowing you down. We reply within a day, and the first call is free."
+  title="Contact LogicHuddle | AI studio in JP Nagar, Bengaluru"
+  description="Four quick questions, mostly taps. Tell us what's slowing your business down. We reply within a day, and the first call is free."
+  jsonLd={graph(studio, breadcrumbs(['Contact', '/contact/']))}
 >
   <header class="ph" data-g="dark">
     <h1>Tell us what's slowing you down</h1>

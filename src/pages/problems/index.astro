@@ -1,12 +1,14 @@
 ---
+import { breadcrumbs, graph } from '../../data/schema';
 import Page from '../../layouts/Page.astro';
 import ProblemRuler from '../../components/ProblemRuler.astro';
 import { solutions, solutionUrl } from '../../data/solutions';
 ---
 
 <Page
-  title="What we solve | LogicHuddle – AI studio in Bengaluru"
-  description="Five everyday problems that slow companies down, and how we fix each one."
+  title="Business problems we fix with AI | LogicHuddle"
+  description="Late answers, typing invoices, chasing people, old software and AI nobody uses. See what each one looks like today, and after the fix."
+  jsonLd={graph(breadcrumbs(['What we solve', '/problems/']))}
 >
   <header class="ph" data-g="dark">
     <h1>What we solve</h1>

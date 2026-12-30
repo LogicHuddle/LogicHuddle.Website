@@ -1,0 +1,11 @@
+# The workers.dev address is a copy of the site. Only logichuddle.com should be in search results.
+https://logichuddle-website.siddharth-5d1.workers.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# These file names change whenever the file does, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

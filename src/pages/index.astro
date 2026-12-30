@@ -5,31 +5,13 @@ import BuildingHero from '../components/home/BuildingHero.astro';
 import ProblemPanels from '../components/home/ProblemPanels.astro';
 import TailorDemo from '../components/home/TailorDemo.astro';
 import TradesAndStart from '../components/home/TradesAndStart.astro';
-import { site, sameAs } from '../data/site';
-
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['Organization', 'ProfessionalService'],
-  name: site.name,
-  url: site.url,
-  logo: new URL(site.logoPath, site.url).href,
-  email: site.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.streetAddress,
-    addressLocality: site.addressLocality,
-    postalCode: site.postalCode,
-    addressCountry: site.addressCountry,
-  },
-  areaServed: 'IN',
-  sameAs,
-};
+import { graph, studio, website } from '../data/schema';
 ---
 
 <Page
-  title="LogicHuddle | AI studio in Bengaluru"
-  description="What's slowing your business down? We fix five everyday problems, starting with one in two weeks. An AI studio in Bengaluru."
-  jsonLd={orgJsonLd}
+  title="AI automation studio in Bengaluru | LogicHuddle"
+  description="We're an AI studio in Bengaluru. We fix late answers, invoice typing, chasing people, old software and AI nobody uses, starting with one problem in two weeks."
+  jsonLd={graph(studio, website)}
 >
   <BuildingHero />
   <ProblemPanels />

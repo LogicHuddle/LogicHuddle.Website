@@ -64,6 +64,22 @@ describe('pages', () => {
     expect(read('src/components/home/BuildingHero.astro').match(/<h1\b/g)).toHaveLength(1);
   });
 
+  it('gives every page its own search title and description, short enough to show in full', () => {
+    const files = readdirSync(resolve(root, 'src/pages'), { recursive: true, encoding: 'utf8' }).filter((f) =>
+      f.endsWith('.astro'),
+    );
+    const seen = new Set<string>();
+    for (const file of files) {
+      const page = read(`src/pages/${file}`);
+      const title = page.match(/title="([^"]+)"/)![1];
+      const description = page.match(/description="([^"]+)"/)![1];
+      expect(title.length, file).toBeLessThanOrEqual(60);
+      expect(description.length, file).toBeLessThanOrEqual(160);
+      expect(seen.has(title) || seen.has(description), file).toBe(false);
+      seen.add(title).add(description);
+    }
+  });
+
   it('links between pages with the trailing slash the host serves', () => {
     const files = readdirSync(resolve(root, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) =>
       f.endsWith('.astro'),

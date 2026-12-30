@@ -1,11 +1,13 @@
 ---
+import { breadcrumbs, graph, tailorApp } from '../../data/schema';
 import Page from '../../layouts/Page.astro';
 import Closing from '../../components/Closing.astro';
 ---
 
 <Page
-  title="Tailor | Websites made for one business at a time"
-  description="Give Tailor a name, a link or an idea. It designs and builds an animated one-page website. Free and open source."
+  title="Tailor: free AI website builder for Claude Code"
+  description="Give Tailor a name, a link or an idea. It designs and builds an animated one-page website, with no template. Free and open source, for Claude Code."
+  jsonLd={graph(tailorApp, breadcrumbs(['Products', '/products/'], ['Tailor', '/products/tailor/']))}
 >
   <section class="th" data-g="dark">
     <div>
