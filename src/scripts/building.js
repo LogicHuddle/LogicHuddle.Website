@@ -179,13 +179,13 @@ function draw(p, t, intro) {
     az = mix(mix(0, 0.1, intro), 0.74, turn) + (calm ? 0 : Math.sin(t * 0.8) * 0.035);
   cam = { c: Math.cos(az), s: Math.sin(az), se: Math.sin(el), ce: Math.cos(el) };
   if (phone) {
-    cam.k = W * 0.0084 * mix(1, 0.9, drop);
+    cam.k = Math.min(W * 0.0084, H * 0.0042) * mix(1, 0.9, drop);
     cam.x = W * 0.5;
     cam.y = H * mix(0.31, 0.365, drop);
   } else {
     cam.k = Math.min(CW * 0.0062, H * 0.0084) * mix(1, 0.74, drop);
-    cam.x = PL + CW * mix(0.72, 0.64, drop);
-    cam.y = H * mix(0.53, 0.67, drop);
+    cam.x = PL + CW * mix(0.72, W <= 1180 ? 0.7 : 0.61, drop);
+    cam.y = H * mix(0.53, 0.63, drop);
   }
   cx.setTransform(D, 0, 0, D, 0, 0);
   cx.clearRect(0, 0, W, CH);
@@ -234,13 +234,15 @@ function draw(p, t, intro) {
   }
   lab(th, P(61, 38, hh), -0.5, -0.5);
   th.style.opacity = tl.style.opacity = 1 - nm;
+  // No room beside the building on phones and tablets: show only the floor being lit, on the building.
+  const one = W <= 1180;
   fls.forEach((e, i) => {
     const fh = (hh - 3) / 5,
-      q = phone ? P(86, 66, 2.4 + (i + 0.3) * fh) : P(86, 12, 2.4 + (i + 0.3) * fh);
+      q = one ? P(86, 66, 2.4 + (i + 0.3) * fh) : P(86, 12, 2.4 + (i + 0.3) * fh);
     put(e, 'opacity', nm.toFixed(3));
     const k = 'flr' + (i === hot ? ' on' : on > i + 0.6 ? ' lit' : '');
     if (e.className !== k) e.className = k;
-    const x = phone ? cl(q[0] - FW[i] / 2, 10, W - FW[i] - 10) : Math.min(q[0] + 16, W - PL - FW[i]);
+    const x = one ? cl(q[0] - FW[i] / 2, 10, W - FW[i] - 10) : Math.min(q[0] + 16, W - PL - Math.max(...FW));
     e.style.transform = `translate3d(${x.toFixed(1)}px,${(q[1] - 14).toFixed(1)}px,0)`;
   });
   const lp = P(58 + o[0], 80 + o[1], hl);
@@ -271,6 +273,9 @@ const F0 = 0.26,
     ]),
     [0.905, 0.93, 2, 3],
   ];
+// When each part of a floor's story appears, as a share of that floor's scroll.
+const STEP_AT = [0.02, 0.1, 0.24, 0.34];
+const steps = $$('.beat.ex').map((b) => $$('.st0', b));
 add({
   reset() {
     [stage, cases].forEach((e) => put(e, 'transform', 'none'));
@@ -314,6 +319,17 @@ add({
       if (k !== key) {
         key = k;
         draw(cur, clock, intro);
+        // inside a floor: what people say today, then the fix, then what it gives you
+        steps.forEach((list, f) => {
+          const q = (cur - F0 - f * FS) / FS;
+          if (q < -0.1 || q > 1.1) return;
+          list.forEach((e, n) => {
+            const at = STEP_AT[n],
+              v = calm ? 1 : sm(at, at + 0.12, q);
+            put(e, 'opacity', v.toFixed(3));
+            put(e, 'transform', `translate3d(0,${((1 - v) * 22).toFixed(1)}px,0)`);
+          });
+        });
         beats.forEach((b, i) => {
           const [a, a2, z, z2] = R[i],
             o = Math.min(i ? sm(a, a2, cur) : 1, 1 - sm(z, z2, cur));

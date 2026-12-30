@@ -38,10 +38,25 @@ import { solutions } from '../../data/solutions';
         <p>The orange part is the AI we fit around it. We take one problem at a time, floor by floor.</p>
       </div>
       {solutions.map((s) => (
-        <div class="beat">
+        <div class="beat ex">
           <h2>"{s.quote}"</h2>
-          <p class="fix">The fix: {s.name}</p>
-          <p>{s.fix}</p>
+          <div class="td">
+            {s.today.map((t) => (
+              <p class="st0">
+                <small>{t.who}</small>
+                {t.says}
+              </p>
+            ))}
+          </div>
+          <div class="st0 fxd">
+            <p class="fix">The fix: {s.name}</p>
+            <p>{s.fix}</p>
+          </div>
+          <div class="st0 rs0">
+            <small>After the fix, an example</small>
+            <b>{s.after.title}</b>
+            <span>{s.after.text}</span>
+          </div>
         </div>
       ))}
       <div class="beat">

@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import ProblemRuler from '../../components/ProblemRuler.astro';
+import { solutions, solutionUrl } from '../../data/solutions';
 ---
 
 <Page
@@ -19,71 +20,22 @@ import ProblemRuler from '../../components/ProblemRuler.astro';
     <h2>Today, and after the fix</h2>
     <p class="ld">Examples of each problem.</p>
     <ul class="tf" data-seq>
-      <li class="sq">
-        <div>
-          <h3>"Who still hasn't paid us?"</h3>
-          <a href="/problems/company-brain/">Our fix: Company Brain</a>
-        </div>
-        <p class="now">
-          <small>Today</small>Let me check and get back to you.
-        </p>
-        <p class="aft">
-          <small>After the fix</small>
-          <b>3 customers owe you ₹84,500.</b> Found in Tally, email and call notes.
-        </p>
-      </li>
-      <li class="sq">
-        <div>
-          <h3>"I spend my whole day typing invoices."</h3>
-          <a href="/problems/documents/">Our fix: Document Operations</a>
-        </div>
-        <p class="now">
-          <small>Today</small>Which order is this bill for?
-        </p>
-        <p class="aft">
-          <small>After the fix</small>
-          <b>Northline Freight, ₹57,230.</b> Matched to order PO-7781 and entered.
-        </p>
-      </li>
-      <li class="sq">
-        <div>
-          <h3>"I'm always chasing someone."</h3>
-          <a href="/problems/operations/">Our fix: Agentic Workflows</a>
-        </div>
-        <p class="now">
-          <small>Today</small>Nobody told me it was waiting.
-        </p>
-        <p class="aft">
-          <small>After the fix</small>
-          <b>One order needs your yes.</b> You get one message, and approve it.
-        </p>
-      </li>
-      <li class="sq">
-        <div>
-          <h3>"Nobody wants to touch the old system."</h3>
-          <a href="/problems/old-software/">Our fix: Software Factory</a>
-        </div>
-        <p class="now">
-          <small>Today</small>Please don't restart it.
-        </p>
-        <p class="aft">
-          <small>After the fix</small>
-          <b>It opens on any laptop or phone.</b> Every change is tested first.
-        </p>
-      </li>
-      <li class="sq">
-        <div>
-          <h3>"We pay for AI, but nobody really uses it."</h3>
-          <a href="/problems/your-people/">Our fix: AI Enablement</a>
-        </div>
-        <p class="now">
-          <small>Today</small>I don't know what to ask it.
-        </p>
-        <p class="aft">
-          <small>After the fix</small>
-          <b>The reply is drafted.</b> You check it and send it.
-        </p>
-      </li>
+      {solutions.map((s) => (
+        <li class="sq">
+          <div>
+            <h3>"{s.quote}"</h3>
+            <a href={solutionUrl(s.slug)}>Our fix: {s.name}</a>
+          </div>
+          <p class="now">
+            <small>Today</small>
+            {s.today.at(-1)?.says}
+          </p>
+          <p class="aft">
+            <small>After the fix</small>
+            <b>{s.after.title}</b> {s.after.text}
+          </p>
+        </li>
+      ))}
     </ul>
   </section>
   <section class="sec lt" data-g="light" data-rise>
