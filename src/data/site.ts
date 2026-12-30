@@ -12,7 +12,7 @@ export const site = {
   hours: 'Mon to Fri, 10 to 7',
   url: 'https://logichuddle.com',
   /** Google Analytics measurement ID, like G-ABC1234567. Nothing is counted while it is empty. */
-  analyticsId: '',
+  analyticsId: 'G-SB4YT84T43',
   linkedin: 'https://www.linkedin.com/company/logichuddle/',
   x: 'https://x.com/logichuddle',
   medium: 'https://medium.com/logichuddle',
