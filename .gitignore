@@ -6,3 +6,6 @@ dist/
 .DS_Store
 .wrangler/
 .superpowers/
+
+# Design drafts and Tailor Studio files. The site itself is in src/.
+/sites/
