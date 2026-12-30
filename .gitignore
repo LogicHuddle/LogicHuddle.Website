@@ -9,3 +9,9 @@ dist/
 
 # Design drafts and Tailor Studio files. The site itself is in src/.
 /sites/
+
+# Local AI tool folders
+/.agents/
+/.cursor/
+/.impeccable/
+/skills-lock.json
