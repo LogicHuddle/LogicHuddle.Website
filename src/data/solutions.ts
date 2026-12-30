@@ -47,7 +47,7 @@ export const solutions: Solution[] = [
     problem: 'Typing all day',
     quote: 'I spend my whole day typing invoices.',
     headline: 'Stop typing bills by hand.',
-    text: 'It reads each bill, checks it against the order and enters it in Tally. You approve.',
+    text: 'It reads each invoice, checks it against the order and enters it in Tally. You approve.',
     fix: 'Reads every bill and types it in for you, once you say yes.',
     today: [
       { who: 'Accounts', says: 'Is that a 1 or a 7?' },
@@ -87,7 +87,7 @@ export const solutions: Solution[] = [
     problem: 'Stuck on old software',
     quote: 'Nobody wants to touch the old system.',
     headline: 'Get off the old system safely.',
-    text: 'We move you to new software one part at a time. Your business keeps running the whole way.',
+    text: 'We move you off old, legacy software one part at a time. Your business keeps running the whole way.',
     fix: 'Moves you to new software one part at a time, while your business keeps running.',
     today: [
       { who: 'IT', says: 'I have to type it into both systems.' },
@@ -107,7 +107,7 @@ export const solutions: Solution[] = [
     problem: 'AI nobody uses',
     quote: 'We pay for AI, but nobody really uses it.',
     headline: 'Get your team using AI.',
-    text: 'We work inside your team, find where AI saves each person time, and stay until it sticks.',
+    text: 'Hands-on AI training inside your team. We find where AI saves each person time, and stay until it sticks.',
     fix: 'Teaches each person to use AI in their own job, so the tools get used.',
     today: [
       { who: 'Sales', says: 'I tried it once.' },

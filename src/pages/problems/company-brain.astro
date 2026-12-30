@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, graph, service } from '../../data/schema';
 import Page from '../../layouts/Page.astro';
 import SolutionHero from '../../components/SolutionHero.astro';
 import { solutionBySlug } from '../../data/solutions';
@@ -7,8 +8,12 @@ const solution = solutionBySlug('company-brain');
 ---
 
 <Page
-  title="Company Brain | LogicHuddle – AI studio in Bengaluru"
-  description="Ask in plain words. It looks through your files, email and Tally, and shows you where it found the answer."
+  title="AI search for company files, email and Tally | LogicHuddle"
+  description="Ask your company's files, email and Tally a question in plain words. Company Brain finds the answer and shows you where it came from."
+  jsonLd={graph(
+    service(solution, 'AI search for company documents'),
+    breadcrumbs(['What we solve', '/problems/'], [solution.name, '/problems/company-brain/']),
+  )}
   problem={solution.slug}
 >
   <SolutionHero solution={solution}>

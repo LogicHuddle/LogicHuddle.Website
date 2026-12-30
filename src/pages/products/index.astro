@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, graph } from '../../data/schema';
 import Page from '../../layouts/Page.astro';
 import Closing from '../../components/Closing.astro';
 import OutArrow from '../../components/OutArrow.astro';
@@ -6,8 +7,9 @@ import { products } from '../../data/products';
 ---
 
 <Page
-  title="Products | LogicHuddle – AI studio in Bengaluru"
-  description="Tools made by LogicHuddle that you can use yourself."
+  title="AI tools you can use yourself | LogicHuddle"
+  description="Tools made by LogicHuddle that you can run on your own. The first is Tailor, which designs and builds a one-page website. Free and open source."
+  jsonLd={graph(breadcrumbs(['Products', '/products/']))}
 >
   <header class="ph" data-g="dark" style="padding-bottom:0">
     <h1>Products you can use yourself</h1>
